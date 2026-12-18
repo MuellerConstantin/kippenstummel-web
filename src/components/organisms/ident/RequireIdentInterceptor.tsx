@@ -77,6 +77,13 @@ export function RequireIdentInterceptor({
     );
   }, [enqueue, rejectQueue, t]);
 
+  const onSignOut = useCallback(() => {
+    store.dispatch(identSlice.actions.clearIdentity());
+    rejectQueue();
+    setIsDialogOpen(false);
+    setFormerIdentityRejected(false);
+  }, [store, rejectQueue]);
+
   useEffect(() => {
     const responseInterceptor = api.interceptors.response.use(
       (res) => res,
@@ -170,6 +177,7 @@ export function RequireIdentInterceptor({
           <RequestIdentDialog
             onConfirm={onConfirm}
             onCancel={onCancel}
+            onSignOut={onSignOut}
             formerIdentityRejected={formerIdentityRejected}
           />
         </AnimatedDialogModal>
@@ -180,6 +188,7 @@ export function RequireIdentInterceptor({
           onIsOpenChange={setIsDialogOpen}
           onConfirm={onConfirm}
           onCancel={onCancel}
+          onSignOut={onSignOut}
           formerIdentityRejected={formerIdentityRejected}
         />
       )}

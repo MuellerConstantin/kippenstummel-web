@@ -8,6 +8,7 @@ interface RequestIdentModalSheetProps {
   onIsOpenChange?: (isOpen: boolean) => void;
   onConfirm?: () => void;
   onCancel?: () => void;
+  onSignOut?: () => void;
   formerIdentityRejected?: boolean;
 }
 
@@ -29,6 +30,10 @@ export function RequestIdentModalSheet(props: RequestIdentModalSheetProps) {
             props.onConfirm,
           )}
           onCancel={chain(() => props.onIsOpenChange?.(false), props.onCancel)}
+          onSignOut={
+            props.onSignOut &&
+            chain(() => props.onIsOpenChange?.(false), props.onSignOut)
+          }
           formerIdentityRejected={props.formerIdentityRejected}
         />
       </div>

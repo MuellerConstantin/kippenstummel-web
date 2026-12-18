@@ -7,12 +7,14 @@ import { RequestIdentDialogContent } from "./RequestIdentDialogContent";
 interface RequestIdentDialogProps extends Omit<DialogProps, "children"> {
   onConfirm?: () => void;
   onCancel?: () => void;
+  onSignOut?: () => void;
   formerIdentityRejected?: boolean;
 }
 
 export function RequestIdentDialog({
   onCancel,
   onConfirm,
+  onSignOut,
   formerIdentityRejected,
   ...props
 }: RequestIdentDialogProps) {
@@ -31,6 +33,7 @@ export function RequestIdentDialog({
           <RequestIdentDialogContent
             onConfirm={chain(close, onConfirm)}
             onCancel={chain(close, onCancel)}
+            onSignOut={onSignOut && chain(close, onSignOut)}
             formerIdentityRejected={formerIdentityRejected}
           />
         </>

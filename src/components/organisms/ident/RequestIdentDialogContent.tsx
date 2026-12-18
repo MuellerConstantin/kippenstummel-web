@@ -13,12 +13,14 @@ import identSlice from "@/store/slices/ident";
 interface RequestIdentDialogContentProps {
   onConfirm?: () => void;
   onCancel?: () => void;
+  onSignOut?: () => void;
   formerIdentityRejected?: boolean;
 }
 
 export function RequestIdentDialogContent({
   onCancel,
   onConfirm,
+  onSignOut,
   formerIdentityRejected,
 }: RequestIdentDialogContentProps) {
   const t = useTranslations("RequestIdentDialog");
@@ -112,8 +114,17 @@ export function RequestIdentDialogContent({
   return (
     <div className="flex flex-col gap-4">
       {formerIdentityRejected && (
-        <div className="text-center text-sm text-amber-500">
-          {t("formerIdentityRejected")}
+        <div className="flex flex-col items-center gap-1 text-center text-sm text-amber-500">
+          <span>{t("formerIdentityRejected")}</span>
+          {onSignOut && (
+            <Link
+              onPress={onSignOut}
+              variant="secondary"
+              className="!cursor-pointer !text-xs"
+            >
+              {t("signOut")}
+            </Link>
+          )}
         </div>
       )}
       <div className="text-sm">{t("description")}</div>

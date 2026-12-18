@@ -385,6 +385,7 @@
     "captchaPlaceholder": "Enter CAPTCHA",
     "reload": "Reload CAPTCHA?",
     "formerIdentityRejected": "Your existing identity has been rejected. Continuing will create a new one and permanently replace the previous identity.",
+    "signOut": "Sign out instead",
     "confirm": "Confirm",
     "cancel": "Cancel",
     "disclaimer": "By confirming, you agree to our <tos>Terms of Service</tos> and <pp>Privacy Policy</pp>.",
