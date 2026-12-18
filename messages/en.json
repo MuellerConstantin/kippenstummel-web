@@ -691,9 +691,6 @@
       "3": "Confirm with „Add“"
     }
   },
-  "AdjustableLocationMarker": {
-    "tooltip": "Drag to move"
-  },
   "MessageBannerCarousel": {
     "messages": {
       "testSystem": {
@@ -759,10 +756,14 @@
     }
   },
   "CvmMapRegisterOverlay": {
-    "description": "Register vending machine"
+    "description": "Register vending machine",
+    "hint": "Drag the pin exactly onto the machine. It has to stay inside the circle.",
+    "confirm": "Register here"
   },
   "CvmMapRepositionOverlay": {
-    "description": "Reposition vending machine"
+    "description": "Reposition vending machine",
+    "hint": "Drag the pin exactly onto the machine. It has to stay inside the circle.",
+    "confirm": "Use this position"
   },
   "JumbotronCta": {
     "gettingStarted": "Find a cigarette vending machine now!",
@@ -783,5 +784,8 @@
   },
   "DialogHeader": {
     "close": "Close"
+  },
+  "ConfirmBottomNavigation": {
+    "cancel": "Cancel"
   }
 }

@@ -51,6 +51,11 @@ body {
   filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
 }
 
+/* MapLibre forces Helvetica on everything inside the map, overlays included. */
+.maplibregl-map {
+  font-family: inherit !important;
+}
+
 .dark .maplibregl-canvas {
   filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
 }

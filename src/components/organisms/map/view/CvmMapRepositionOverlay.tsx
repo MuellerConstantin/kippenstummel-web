@@ -1,4 +1,5 @@
 import { AdjustableLocationMarker } from "@/components/molecules/map/AdjustableLocationMarker";
+import { MapModeBanner } from "@/components/molecules/map/MapModeBanner";
 import { ConfirmBottomNavigation } from "../../navigation/ConfirmBottomNavigation";
 import { GeoCoordinates } from "@/lib/shared/types/geo";
 import { useTranslations } from "next-intl";
@@ -23,13 +24,12 @@ export function CvmMapRepositionOverlay({
 
   return (
     <>
-      <div className="absolute top-[calc(var(--map-inset-top,0px)+1.25rem)] left-1/2 z-[50000] w-fit -translate-x-1/2 px-2">
-        <div className="shadow-float mx-auto flex h-full max-w-fit gap-2 rounded-xl bg-white px-3 py-2 text-slate-900 dark:bg-slate-900 dark:text-white">
-          <MapPinned className="h-5 w-5 text-green-600" />
-          <div className="w-full font-semibold text-nowrap">
-            {t("description")}
-          </div>
-        </div>
+      <div className="pointer-events-none absolute bottom-[8.25rem] left-1/2 z-[50000] flex w-full -translate-x-1/2 justify-center px-3 sm:top-[calc(var(--map-inset-top,0px)+1.25rem)] sm:bottom-auto">
+        <MapModeBanner
+          icon={MapPinned}
+          title={t("description")}
+          hint={t("hint")}
+        />
       </div>
       <AdjustableLocationMarker
         reference={{
@@ -41,6 +41,7 @@ export function CvmMapRepositionOverlay({
       />
       <div className="pointer-events-auto absolute bottom-14 left-1/2 z-[50000] block h-fit w-fit -translate-x-1/2 px-2 sm:bottom-9 lg:bottom-8">
         <ConfirmBottomNavigation
+          confirmLabel={t("confirm")}
           onCancel={onCancel}
           onConfirm={() =>
             onReposition?.(state.currentPosition!, state.editorPosition!)

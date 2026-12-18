@@ -1,6 +1,6 @@
-import { MapPin } from "lucide-react";
 import { Cvm } from "@/lib/shared/types/cvm";
 import { Marker } from "react-map-gl/maplibre";
+import { MapPin } from "@/components/atoms/MapPin";
 
 interface SelectedMarkerProps {
   cvm: Cvm;
@@ -14,9 +14,9 @@ export function SelectedMarker(props: SelectedMarkerProps) {
       longitude={props.cvm.longitude}
       className="z-[20000]"
     >
-      <div className="relative z-[50] h-fit w-fit">
-        <MapPin className="h-[32px] w-[32px] fill-[#EA4335] text-[#A52714]" />
-      </div>
+      <MapPin tone="selected">
+        <span className="h-1.5 w-1.5 rounded-full bg-[#c4473d] dark:bg-[#a63a32]" />
+      </MapPin>
     </Marker>
   );
 }

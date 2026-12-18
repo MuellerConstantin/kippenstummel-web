@@ -1,15 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import {
-  Marker,
-  Popup,
-  Source,
-  Layer,
-  MarkerDragEvent,
-} from "react-map-gl/maplibre";
-import { MapPinPlusInside, Move } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { Marker, Source, Layer, MarkerDragEvent } from "react-map-gl/maplibre";
+import { Move } from "lucide-react";
+import { MapPin } from "@/components/atoms/MapPin";
 import * as turf from "@turf/turf";
 import { GeoCoordinates } from "@/lib/shared/types/geo";
 
@@ -24,10 +18,9 @@ interface AdjustableLocationMarkerProps {
 
 export function AdjustableLocationMarker(props: AdjustableLocationMarkerProps) {
   const { reference, onAdapt } = props;
-  const t = useTranslations("AdjustableLocationMarker");
 
   const [position, setPosition] = useState<GeoCoordinates>(props.position);
-  const [tooltipOpen, setTooltipOpen] = useState(true);
+  const [isDragging, setIsDragging] = useState(false);
 
   const circleGeoJSON = useMemo(() => {
     if (!reference) return null;
@@ -58,7 +51,7 @@ export function AdjustableLocationMarker(props: AdjustableLocationMarkerProps) {
       setPosition({ latitude: lngLat.lat, longitude: lngLat.lng });
     }
 
-    setTooltipOpen(false);
+    setIsDragging(false);
   };
 
   useEffect(() => {
@@ -73,32 +66,19 @@ export function AdjustableLocationMarker(props: AdjustableLocationMarkerProps) {
         longitude={position.longitude}
         latitude={position.latitude}
         draggable
-        onDragStart={() => setTooltipOpen(false)}
+        onDragStart={() => setIsDragging(true)}
         onDragEnd={handleDragEnd}
         anchor="bottom"
         className="z-[15000]"
       >
         <div
-          className="relative h-fit w-fit cursor-pointer"
-          onMouseDown={() => setTooltipOpen(false)}
+          className={`cursor-grab transition-transform duration-150 ${isDragging ? "-translate-y-2 scale-110 cursor-grabbing" : ""}`}
         >
-          <MapPinPlusInside className="h-[32px] w-[32px] fill-green-600 text-white dark:text-slate-600" />
+          <MapPin size="lg">
+            <Move className="h-3 w-3 stroke-[3] text-green-600" />
+          </MapPin>
         </div>
       </Marker>
-      {tooltipOpen && (
-        <Popup
-          longitude={position.longitude}
-          latitude={position.latitude}
-          closeButton={false}
-          offset={[-12, -32]}
-          anchor="bottom-right"
-        >
-          <div className="flex items-center justify-center gap-2">
-            <Move className="h-4 w-4 text-green-600" />
-            <span className="font-semibold">{t("tooltip")}</span>
-          </div>
-        </Popup>
-      )}
       {circleGeoJSON && (
         <Source id="reference-circle" type="geojson" data={circleGeoJSON}>
           <Layer
@@ -106,7 +86,7 @@ export function AdjustableLocationMarker(props: AdjustableLocationMarkerProps) {
             type="fill"
             paint={{
               "fill-color": "#16a34a",
-              "fill-opacity": 0.2,
+              "fill-opacity": 0.12,
             }}
           />
           <Layer
@@ -115,6 +95,7 @@ export function AdjustableLocationMarker(props: AdjustableLocationMarkerProps) {
             paint={{
               "line-color": "#16a34a",
               "line-width": 2,
+              "line-dasharray": [2, 2],
             }}
           />
         </Source>

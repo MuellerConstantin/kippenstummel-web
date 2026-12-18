@@ -691,9 +691,6 @@
       "3": "Bestätige mit „Hinzufügen“"
     }
   },
-  "AdjustableLocationMarker": {
-    "tooltip": "Zum Verschieben greifen"
-  },
   "MessageBannerCarousel": {
     "messages": {
       "testSystem": {
@@ -759,10 +756,14 @@
     }
   },
   "CvmMapRegisterOverlay": {
-    "description": "Automat registrieren"
+    "description": "Automat registrieren",
+    "hint": "Zieh die Markierung genau auf den Automaten. Sie muss innerhalb des Kreises bleiben.",
+    "confirm": "Hier registrieren"
   },
   "CvmMapRepositionOverlay": {
-    "description": "Automat neu positionieren"
+    "description": "Automat neu positionieren",
+    "hint": "Zieh die Markierung genau auf den Automaten. Sie muss innerhalb des Kreises bleiben.",
+    "confirm": "Position übernehmen"
   },
   "JumbotronCta": {
     "gettingStarted": "Jetzt Zigarettenautomat finden!",
@@ -783,5 +784,8 @@
   },
   "DialogHeader": {
     "close": "Schließen"
+  },
+  "ConfirmBottomNavigation": {
+    "cancel": "Abbrechen"
   }
 }
