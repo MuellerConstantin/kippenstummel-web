@@ -1,3 +1,4 @@
+import { flushSync } from "react-dom";
 import {
   Button,
   Text,
@@ -7,9 +8,9 @@ import {
   UNSTABLE_ToastRegion as AriaToastRegion,
   QueuedToast,
 } from "react-aria-components";
-import { motion, AnimatePresence, useMotionValue } from "motion/react";
+import { motion, useMotionValue } from "motion/react";
 import { tv } from "tailwind-variants";
-import { X } from "lucide-react";
+import { CircleAlert, CircleCheck, Info, TriangleAlert, X } from "lucide-react";
 
 export interface Toast {
   title: string;
@@ -20,39 +21,64 @@ export interface Toast {
   variant?: "default" | "success" | "error" | "info" | "warning";
 }
 
-export const ToastQueue = AriaToastQueue<Toast>;
-export type ToastQueue = AriaToastQueue<Toast>;
+type ToastQueueOptions = ConstructorParameters<typeof AriaToastQueue<Toast>>[0];
+
+/**
+ * Lets the browser animate toasts in and out, and the remaining ones into
+ * their new place. React Aria unmounts a closed toast right away, so an exit
+ * animation is only possible through a view transition.
+ */
+function withViewTransition(update: () => void) {
+  if (!("startViewTransition" in document)) {
+    update();
+    return;
+  }
+
+  const transition = document.startViewTransition(() => flushSync(update));
+
+  // A toast arriving mid-animation skips the running transition; the update
+  // itself still applies, so only the skipped animation is ignored here.
+  transition.ready.catch((error: unknown) => {
+    if (error instanceof DOMException && error.name === "AbortError") return;
+    throw error;
+  });
+}
+
+export class ToastQueue extends AriaToastQueue<Toast> {
+  constructor(options?: ToastQueueOptions) {
+    super({ wrapUpdate: withViewTransition, ...options });
+  }
+}
+
+const VARIANT_ICONS = {
+  success: CircleCheck,
+  error: CircleAlert,
+  info: Info,
+  warning: TriangleAlert,
+} as const;
 
 const toast = tv({
-  base: "flex items-start gap-4 rounded-xl shadow-lg p-4 border w-xs lg:w-sm transition-all z-[150000]",
+  slots: {
+    base: "shadow-float pointer-events-auto flex w-full items-start gap-3 rounded-2xl bg-white py-3 pr-3 pl-4 text-slate-900 dark:bg-slate-900 dark:text-white",
+    icon: "mt-px h-5 w-5 shrink-0",
+    title: "text-sm font-semibold",
+    description:
+      "max-h-32 overflow-y-auto text-sm text-slate-600 dark:text-slate-300 [&_a]:font-medium [&_a]:text-slate-900 [&_a]:underline dark:[&_a]:text-white",
+    close:
+      "-mt-0.5 flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-2 focus-visible:outline-green-600 dark:hover:bg-slate-800 dark:hover:text-slate-200",
+  },
   variants: {
     variant: {
-      default:
-        "bg-white border-slate-200 text-slate-900 dark:bg-slate-900 dark:border-slate-800 dark:text-slate-100",
-      success:
-        "bg-green-50 border-green-200 text-green-800 dark:bg-green-950 dark:border-green-800 dark:text-green-100",
-      error:
-        "bg-red-50 border-red-200 text-red-800 dark:bg-red-950 dark:border-red-800 dark:text-red-100",
-      info: "bg-slate-50 border-slate-200 text-slate-800 dark:bg-slate-950 dark:border-slate-800 dark:text-slate-100",
-      warning:
-        "bg-amber-50 border-amber-200 text-amber-800 dark:bg-amber-950 dark:border-amber-800 dark:text-amber-100",
+      default: {},
+      success: { icon: "text-green-600 dark:text-green-500" },
+      error: { icon: "text-[#c4473d] dark:text-[#e0675d]" },
+      info: { icon: "text-slate-500 dark:text-slate-400" },
+      warning: { icon: "text-amber-500 dark:text-amber-400" },
     },
   },
   defaultVariants: {
     variant: "default",
   },
-});
-
-const toastTitle = tv({
-  base: "font-semibold text-base truncate",
-});
-
-const toastDescription = tv({
-  base: "text-sm opacity-80 max-h-32 overflow-y-auto",
-});
-
-const toastCloseButton = tv({
-  base: "ml-2 text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors pointer-cursor",
 });
 
 interface ToastRegionProps {
@@ -68,63 +94,59 @@ function Toast({
 }) {
   const x = useMotionValue(0);
   const close = () => queue.close(t.key);
+  const styles = toast({ variant: t.content.variant });
+  const Icon =
+    t.content.variant && t.content.variant !== "default"
+      ? VARIANT_ICONS[t.content.variant]
+      : null;
 
   return (
     <motion.div
-      key={t.key}
-      layout
       drag="x"
-      style={{ x }}
+      style={{ x, viewTransitionName: t.key }}
+      className="toast w-full"
       dragConstraints={{ left: 0, right: 0 }}
-      dragElastic={{ right: 0.8 }}
+      dragElastic={0.8}
       onDragEnd={(_, info) => {
-        const offset = info.offset.x;
-        const velocity = info.velocity.x;
-
-        if (offset > 100 || velocity > 1000) {
-          queue.close(t.key);
-          return;
+        if (Math.abs(info.offset.x) > 100 || Math.abs(info.velocity.x) > 1000) {
+          close();
         }
       }}
     >
-      <AriaToast
-        toast={t}
-        className={`${toast({ variant: t.content.variant })} pointer-events-auto`}
-      >
-        <AriaToastContent className="flex flex-1 flex-col gap-2 overflow-hidden">
-          <div className="flex items-center justify-between gap-2">
-            <Text slot="title" className={toastTitle()}>
-              {t.content.title}
-            </Text>
-            <Button
-              slot="close"
-              className={`${toastCloseButton()} cursor-pointer`}
-            >
-              <X className="h-4 w-4" />
-            </Button>
-          </div>
+      <AriaToast toast={t} className={styles.base()}>
+        {Icon && <Icon className={styles.icon()} aria-hidden />}
+        <AriaToastContent className="flex min-w-0 flex-1 flex-col gap-0.5">
+          <Text slot="title" className={styles.title()}>
+            {t.content.title}
+          </Text>
           {t.content.description && (
-            <Text slot="description" className={toastDescription()}>
+            <Text slot="description" className={styles.description()}>
               {typeof t.content.description === "function"
                 ? t.content.description({ close })
                 : t.content.description}
             </Text>
           )}
         </AriaToastContent>
+        <Button slot="close" className={styles.close()}>
+          <X className="h-4 w-4" />
+        </Button>
       </AriaToast>
     </motion.div>
   );
 }
 
+/**
+ * Sits below the navbar, full width on phones and top right from `sm` up. On
+ * the map the floating header publishes its height as `--map-inset-top`;
+ * everywhere else the fallback matches the content navbar.
+ */
 export function ToastRegion({ queue }: ToastRegionProps) {
   return (
-    <AnimatePresence initial={false}>
-      <AriaToastRegion
-        queue={queue}
-        className="pointer-events-none fixed inset-y-0 right-0 z-[150000] flex max-h-screen max-w-full flex-col items-end gap-4 overflow-x-hidden overflow-y-auto p-4"
-      >
-        {({ toast: t }) => <Toast key={t.key} toast={t} queue={queue} />}
-      </AriaToastRegion>
-    </AnimatePresence>
+    <AriaToastRegion
+      queue={queue}
+      className="pointer-events-none fixed inset-x-0 top-[var(--map-inset-top,3.25rem)] z-[150000] flex flex-col items-center gap-2 px-3 pt-3 outline-none sm:left-auto sm:w-[25rem] sm:items-end"
+    >
+      {({ toast: t }) => <Toast key={t.key} toast={t} queue={queue} />}
+    </AriaToastRegion>
   );
 }

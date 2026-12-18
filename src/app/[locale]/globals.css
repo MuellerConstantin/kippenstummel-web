@@ -278,3 +278,42 @@ body {
     linear-gradient(to bottom, transparent, black 12%, black 88%, transparent);
   mask-composite: intersect;
 }
+
+/* Toasts slide in and fade out through a view transition, see `ToastQueue`. */
+.toast {
+  view-transition-class: toast;
+}
+
+::view-transition-group(.toast) {
+  animation-duration: 200ms;
+}
+
+::view-transition-new(.toast):only-child {
+  animation: toast-in 200ms ease-out;
+}
+
+::view-transition-old(.toast):only-child {
+  animation: toast-out 150ms ease-in forwards;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem) scale(0.98);
+  }
+}
+
+@keyframes toast-out {
+  to {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(.toast),
+  ::view-transition-new(.toast),
+  ::view-transition-old(.toast) {
+    animation: none;
+  }
+}

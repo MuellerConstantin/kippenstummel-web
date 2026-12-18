@@ -9,8 +9,8 @@ import { useTranslations } from "next-intl";
 export interface MapTemplateProps {
   /**
    * Lets the header float above a full-bleed map instead of stacking on top
-   * of it. Its height is exposed as `--map-inset-top`, so map controls and
-   * overlays can keep clear of it.
+   * of it. Its height is exposed as `--map-inset-top` on the document, so map
+   * controls, overlays and toasts can keep clear of it.
    */
   floatingHeader?: boolean;
   children: React.ReactNode;
@@ -21,7 +21,6 @@ export function MapTemplate({
   children,
 }: Readonly<MapTemplateProps>) {
   const t = useTranslations();
-  const rootRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLElement>(null);
 
   const isTestSystem = useEnv("NEXT_PUBLIC_IS_TEST_SYSTEM") === "true";
@@ -47,9 +46,9 @@ export function MapTemplate({
   // Written straight to the DOM: the banner carousel changes the header's
   // height while it cycles, and re-rendering the map for that is wasteful.
   useEffect(() => {
-    const root = rootRef.current;
+    const root = document.documentElement;
     const header = headerRef.current;
-    if (!floatingHeader || !root || !header) return;
+    if (!floatingHeader || !header) return;
 
     const observer = new ResizeObserver(() => {
       root.style.setProperty("--map-inset-top", `${header.offsetHeight}px`);
@@ -64,7 +63,7 @@ export function MapTemplate({
 
   if (floatingHeader) {
     return (
-      <div ref={rootRef} className="relative h-[100dvh] overflow-hidden">
+      <div className="relative h-[100dvh] overflow-hidden">
         <header
           ref={headerRef}
           className="pointer-events-none absolute inset-x-0 top-0 z-[45000] flex flex-col items-center gap-2 px-3 pt-3"
