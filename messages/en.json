@@ -426,7 +426,19 @@
       "inaccessible": "<b>Note:</b> This vending machine has been reported as inaccessible {count} times in the past few days."
     },
     "reposition": "Reposition",
-    "report": "Report"
+    "report": "Report",
+    "close": "Close",
+    "upvote": "Confirm",
+    "downvote": "Not right",
+    "score": "Score",
+    "shareVia": "Share via other apps",
+    "rating": {
+      "good": "Top rated",
+      "neutral": "Neutral",
+      "bad": "Poorly rated",
+      "deletion": "Pending deletion",
+      "prompt": "Is the machine still there and working?"
+    }
   },
   "CvmReportDialog": {
     "title": "Report Cigarette Vending Machine",

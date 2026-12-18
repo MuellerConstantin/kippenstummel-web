@@ -426,7 +426,19 @@
       "inaccessible": "<b>Hinweis:</b> Dieser Automat wurde in den letzten Tagen {count} Mal als nicht zugänglich gemeldet."
     },
     "reposition": "Umpositionieren",
-    "report": "Melden"
+    "report": "Melden",
+    "close": "Schließen",
+    "upvote": "Bestätigen",
+    "downvote": "Stimmt nicht",
+    "score": "Score",
+    "shareVia": "Über andere Apps teilen",
+    "rating": {
+      "good": "Top bewertet",
+      "neutral": "Neutral",
+      "bad": "Schlecht bewertet",
+      "deletion": "Zur Löschung vorgesehen",
+      "prompt": "Ist der Automat noch da und funktioniert er?"
+    }
   },
   "CvmReportDialog": {
     "title": "Zigarettenautomat melden",

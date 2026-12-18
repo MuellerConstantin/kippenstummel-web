@@ -89,15 +89,16 @@ export function CvmMapDefaultOverlay({
       {isLgUp && (
         <>
           <div className="pointer-events-none absolute z-[40000] flex h-full w-full">
-            <div className="pointer-events-auto h-full shrink-0 pt-[calc(var(--map-inset-top,0px)+0.75rem)] pb-3 pl-3">
+            <div className="pointer-events-auto h-full shrink-0 pt-[calc(var(--map-inset-top,0px)+0.75rem)] pb-8 pl-3">
+              {/* Slides instead of growing, so the content never reflows mid-animation. */}
               <AnimatePresence>
                 {!!selectedCvm && (
                   <motion.div
                     className="h-full w-[25rem] cursor-default"
-                    initial={{ width: 0, opacity: 0 }}
-                    animate={{ width: "25rem", opacity: 1 }}
-                    exit={{ width: 0, opacity: 0 }}
-                    transition={{ duration: 0.3, ease: "easeInOut" }}
+                    initial={{ x: -24, opacity: 0 }}
+                    animate={{ x: 0, opacity: 1 }}
+                    exit={{ x: -24, opacity: 0 }}
+                    transition={{ duration: 0.25, ease: "easeOut" }}
                   >
                     <CvmInfoSidebar
                       {...props}
