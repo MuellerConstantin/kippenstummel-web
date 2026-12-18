@@ -566,12 +566,11 @@
       "identity": "A user account is required for active participation in the Kippenstummel community. To keep the platform anonymous, you don't register with a traditional email address or phone number. Instead, you are issued an anonymous but personal identity that is linked to all your interactions."
     },
     "general": {
-      "r5p": "Top Rated (Score von +5 bis +10)",
-      "r0P": "Neutral (Score of 0 to +4)",
-      "rN8p": "Bad (Score of -7 to -1)",
-      "rN10p": "For Deletion (Score of -10 to -8)"
-    },
-    "close": "Close"
+      "r5p": "Top rated (score of +5 to +10)",
+      "r0P": "Neutral (score of 0 to +4)",
+      "rN8p": "Poorly rated (score of -7 to -1)",
+      "rN10p": "Pending deletion (score of -10 to -8)"
+    }
   },
   "AboutDialog": {
     "title": "About Kippenstummel",
@@ -583,12 +582,10 @@
     "thirdParty": {
       "title": "Third-Party Providers & Data Sources",
       "description": "This project is only possible thanks to free and open-source software. We extend our special thanks to the contributors of the projects listed below, as well as many other open-source projects not individually detailed here. Their free provision of this software and these services enables the development and operation of Kippenstummel."
-    },
-    "close": "Close"
+    }
   },
   "MapSettingsDialog": {
     "title": "Map Settings",
-    "close": "Close",
     "options": {
       "title": "Map Functions",
       "autoLocation": {

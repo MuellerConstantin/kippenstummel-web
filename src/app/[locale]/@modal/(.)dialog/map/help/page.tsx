@@ -28,7 +28,7 @@ export default function Page() {
         onOpenChange={(open) => {
           if (!open) router.back();
         }}
-        className="!max-w-4xl"
+        className="!max-w-2xl"
       >
         <HelpDialog />
       </AnimatedDialogModal>

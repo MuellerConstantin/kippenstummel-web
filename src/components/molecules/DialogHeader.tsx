@@ -8,6 +8,11 @@ export interface DialogHeaderProps {
   title?: React.ReactNode;
   /** Renders a close button; leave out where the dialog must not be dismissed. */
   onClose?: () => void;
+  /**
+   * Keeps the header in view while a long dialog scrolls. Assumes the default
+   * padding of the `Dialog` atom, which the header reaches over to cover.
+   */
+  sticky?: boolean;
 }
 
 /** Title row shared by all dialogs and sheets, with an optional close button. */
@@ -15,7 +20,9 @@ export function DialogHeader(props: DialogHeaderProps) {
   const t = useTranslations("DialogHeader");
 
   return (
-    <div className="flex shrink-0 items-start justify-between gap-3">
+    <div
+      className={`flex shrink-0 items-start justify-between gap-3 ${props.sticky ? "sticky -top-6 z-10 -mx-6 -mt-6 bg-white px-6 pt-6 pb-3 dark:bg-slate-900" : ""}`}
+    >
       {props.title ? (
         <Heading
           slot="title"

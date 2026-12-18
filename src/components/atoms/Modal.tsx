@@ -38,7 +38,7 @@ export function Modal(props: ModalProps) {
   });
 
   const modalStyles = tv({
-    base: "w-full max-w-md max-h-full overflow-auto h-fit rounded-2xl bg-white dark:bg-slate-900 forced-colors:bg-[Canvas] text-left align-middle text-slate-700 dark:text-slate-300 shadow-2xl ring-1 ring-black/5 dark:ring-white/10",
+    base: "flex flex-col w-full max-w-md max-h-full overflow-hidden h-fit rounded-2xl bg-white dark:bg-slate-900 forced-colors:bg-[Canvas] text-left align-middle text-slate-700 dark:text-slate-300 shadow-2xl ring-1 ring-black/5 dark:ring-white/10",
   });
 
   // Props, die speziell an das Modal weitergegeben werden (ModalProps von RACModal)

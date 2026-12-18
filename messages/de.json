@@ -566,12 +566,11 @@
       "identity": "Für eine aktive Beteiligung in der Community von Kippenstummel ist ein Benutzeraccount erforderlich. Um die Plattform anonym zu halten registrierst du dich nicht klassisch mit einer E-Mail Adresse oder Telefonnummer. Stattdessen wird dir eine anonyme aber persönliche Identität ausgestellt, die mit all deinen Interkationen verknüpft wird."
     },
     "general": {
-      "r5p": "Bestbewertet (Score von +5 bis +10)",
+      "r5p": "Top bewertet (Score von +5 bis +10)",
       "r0P": "Neutral (Score von 0 bis +4)",
-      "rN8p": "Schlecht (Score von -7 bis -1)",
-      "rN10p": "Zu löschen (Score von -10 bis -8)"
-    },
-    "close": "Schließen"
+      "rN8p": "Schlecht bewertet (Score von -7 bis -1)",
+      "rN10p": "Zur Löschung vorgesehen (Score von -10 bis -8)"
+    }
   },
   "AboutDialog": {
     "title": "Über Kippenstummel",
@@ -583,12 +582,10 @@
     "thirdParty": {
       "title": "Drittanbieter & Datenquellen",
       "description": "Dieses Projekt ist nur dank freier Open-Source-Software möglich. Unser besonderer Dank gilt den Mitwirkenden der nachfolgend genannten Projekte sowie vielen weiteren, hier nicht einzeln aufgeführten Open-Source-Projekten. Durch die kostenlose Bereitstellung dieser Software und Dienste ermöglichen sie indirekt die Entwicklung und den Betrieb von Kippenstummel."
-    },
-    "close": "Schließen"
+    }
   },
   "MapSettingsDialog": {
     "title": "Karteneinstellungen",
-    "close": "Schließen",
     "options": {
       "title": "Kartenfunktionen",
       "autoLocation": {

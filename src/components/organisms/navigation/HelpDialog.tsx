@@ -15,7 +15,7 @@ export function HelpDialog(props: HelpDialogProps) {
     <Dialog {...props}>
       {({ close }) => (
         <div className="flex flex-col gap-4">
-          <DialogHeader title={t("title")} onClose={close} />
+          <DialogHeader title={t("title")} onClose={close} sticky />
           <HelpDialogContent />
         </div>
       )}
