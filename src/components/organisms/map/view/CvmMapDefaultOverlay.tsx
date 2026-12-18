@@ -89,35 +89,43 @@ export function CvmMapDefaultOverlay({
       {isLgUp && (
         <>
           <div className="pointer-events-none absolute z-[40000] flex h-full w-full">
-            <div className="pointer-events-auto h-full shrink-0 pt-[calc(var(--map-inset-top,0px)+0.75rem)] pb-8 pl-3">
-              {/* Slides instead of growing, so the content never reflows mid-animation. */}
+            <div className="pointer-events-auto h-full shrink-0 pt-[calc(var(--map-inset-top,0px)+1.25rem)] pb-8">
+              {/*
+               * The column's width is animated both ways so the bottom navigation glides
+               * back to the centre on close; the panel itself keeps a fixed width and
+               * slides, so its content never reflows mid-animation.
+               */}
               <AnimatePresence>
                 {!!selectedCvm && (
                   <motion.div
-                    className="h-full w-[25rem] cursor-default"
-                    initial={{ x: -24, opacity: 0 }}
-                    animate={{ x: 0, opacity: 1 }}
-                    exit={{ x: -24, opacity: 0 }}
-                    transition={{ duration: 0.25, ease: "easeOut" }}
+                    className="h-full"
+                    initial={{ width: 0 }}
+                    animate={{ width: "25.75rem" }}
+                    exit={{ width: 0 }}
+                    transition={{ duration: 0.3, ease: "easeInOut" }}
                   >
-                    <CvmInfoSidebar
-                      {...props}
-                      onClose={() => props.onDeselect?.()}
-                      cvm={selectedCvm}
-                      onReport={openReportDialog}
-                    />
+                    <motion.div
+                      className="ml-3 h-full w-[25rem] cursor-default"
+                      initial={{ x: -24, opacity: 0 }}
+                      animate={{ x: 0, opacity: 1 }}
+                      exit={{ x: -24, opacity: 0 }}
+                      transition={{ duration: 0.25, ease: "easeOut" }}
+                    >
+                      <CvmInfoSidebar
+                        {...props}
+                        onClose={() => props.onDeselect?.()}
+                        cvm={selectedCvm}
+                        onReport={openReportDialog}
+                      />
+                    </motion.div>
                   </motion.div>
                 )}
               </AnimatePresence>
             </div>
             <div className="relative grow">
-              <motion.div
-                className="pointer-events-auto absolute bottom-8 left-1/2 z-[2000] h-fit w-fit -translate-x-1/2 px-2"
-                layout
-                transition={{ duration: 0.3, ease: "easeInOut" }}
-              >
+              <div className="pointer-events-auto absolute bottom-8 left-1/2 z-[2000] h-fit w-fit -translate-x-1/2 px-2">
                 <FloatingMenuBottomNavigation onRegister={props.onRegister} />
-              </motion.div>
+              </div>
             </div>
           </div>
         </>

@@ -17,7 +17,7 @@ const carousel = tv({
   variants: {
     variant: {
       bar: "border-b border-slate-200 backdrop-blur dark:border-slate-800",
-      floating: "shadow-float overflow-hidden rounded-2xl",
+      floating: "border-t border-slate-100 dark:border-slate-800",
     },
   },
   defaultVariants: {
@@ -61,17 +61,17 @@ const icons = {
   error: XCircle,
 };
 
-function MessageBanner(props: MessageBannerProps & { withAccent: boolean }) {
+function MessageBanner(props: MessageBannerProps & { floating: boolean }) {
   const variant = props.variant ?? "default";
   const Icon = icons[variant];
-  const accent = props.withAccent
-    ? `border-l-4 ${variantStyles[variant].accent}`
-    : "";
+  const layout = props.floating
+    ? "py-2"
+    : `py-3 border-l-4 ${variantStyles[variant].accent}`;
 
   return (
     <div
       role="alert"
-      className={`flex items-center gap-3 px-4 py-3 ${accent} ${variantStyles[variant].text}`}
+      className={`flex items-center gap-3 px-4 ${layout} ${variantStyles[variant].text}`}
     >
       <Icon className="h-4 w-4 shrink-0 opacity-80" />
       <div className="text-xs leading-snug">
@@ -88,7 +88,7 @@ export interface MessageBannerCarouselProps {
     description: string;
     variant?: "default" | "success" | "error" | "info" | "warning";
   }[];
-  /** `floating` renders the banner as a card of its own, e.g. above the map. */
+  /** `floating` renders the banner as a strip inside a floating card, e.g. below the map navbar. */
   variant?: "bar" | "floating";
 }
 
@@ -129,7 +129,7 @@ export function MessageBannerCarousel(props: MessageBannerCarouselProps) {
           >
             <MessageBanner
               {...message}
-              withAccent={props.variant !== "floating"}
+              floating={props.variant === "floating"}
             />
           </motion.div>
         </AnimatePresence>

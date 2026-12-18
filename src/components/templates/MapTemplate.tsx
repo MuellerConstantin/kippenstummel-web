@@ -71,8 +71,6 @@ export function MapTemplate({
         >
           <div className="shadow-float pointer-events-auto w-full overflow-hidden rounded-2xl">
             <Navbar variant="floating" />
-          </div>
-          <div className="pointer-events-auto w-full md:w-fit md:max-w-3xl">
             <MessageBannerCarousel messages={messages} variant="floating" />
           </div>
         </header>

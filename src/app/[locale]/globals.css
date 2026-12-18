@@ -94,7 +94,7 @@ body {
 /* Keeps the top controls clear of a header floating above the map. */
 .maplibregl-ctrl-top-left,
 .maplibregl-ctrl-top-right {
-  top: var(--map-inset-top, 0px) !important;
+  top: calc(var(--map-inset-top, 0px) + 0.625rem) !important;
 }
 
 .maplibregl-ctrl-group {
