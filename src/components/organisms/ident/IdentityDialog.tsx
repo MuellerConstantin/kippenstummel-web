@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl";
-import { DialogProps, Heading } from "react-aria-components";
+import { DialogProps } from "react-aria-components";
 import { Dialog } from "@/components/atoms/Dialog";
+import { DialogHeader } from "@/components/molecules/DialogHeader";
 import { Button } from "@/components/atoms/Button";
 import { IdentityDialogContent } from "./IdentityDialogContent";
 
@@ -14,12 +15,7 @@ export function IdentityDialog(props: IdentityDialogProps) {
     <Dialog {...props}>
       {({ close }) => (
         <div className="flex h-[70vh] flex-col gap-4">
-          <Heading
-            slot="title"
-            className="my-0 shrink-0 text-xl leading-6 font-semibold"
-          >
-            {t("title")}
-          </Heading>
+          <DialogHeader title={t("title")} onClose={close} />
           <IdentityDialogContent close={close} />
           <div className="flex w-full shrink-0 justify-end gap-4">
             <Button onPress={close} className="md:w-fit">

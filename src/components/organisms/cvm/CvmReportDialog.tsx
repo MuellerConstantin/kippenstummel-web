@@ -1,7 +1,7 @@
 import { useCallback, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Dialog } from "@/components/atoms/Dialog";
-import { Heading } from "react-aria-components";
+import { DialogHeader } from "@/components/molecules/DialogHeader";
 import { Button } from "@/components/atoms/Button";
 import { Link } from "@/components/atoms/Link";
 import { Radio, RadioGroup } from "@/components/atoms/RadioGroup";
@@ -29,12 +29,7 @@ export function CvmReportDialog(props: CvmReportDialogProps) {
     <Dialog>
       {({ close }) => (
         <>
-          <Heading
-            slot="title"
-            className="my-0 text-xl leading-6 font-semibold"
-          >
-            {t("title")}
-          </Heading>
+          <DialogHeader title={t("title")} onClose={close} />
           <div className="mt-4 flex flex-col gap-6">
             <div className="flex flex-col gap-2">
               <div>{t("description")}</div>

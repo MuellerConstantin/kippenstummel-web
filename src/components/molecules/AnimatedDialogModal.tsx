@@ -7,10 +7,10 @@ export function AnimatedDialogModal(props: ModalProps) {
     <AnimatePresence>
       {props.isOpen && (
         <Modal
-          initial={{ opacity: 0, scale: 0 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0 }}
-          transition={{ duration: 0.3, ease: "easeInOut" }}
+          initial={{ opacity: 0, scale: 0.96, y: 8 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          exit={{ opacity: 0, scale: 0.96, y: 8 }}
+          transition={{ duration: 0.2, ease: "easeOut" }}
           {...props}
         >
           {props.children}

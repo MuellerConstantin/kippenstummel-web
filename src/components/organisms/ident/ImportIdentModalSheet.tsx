@@ -14,14 +14,12 @@ export function ImportIdentModalSheet(props: ImportIdentModalSheetProps) {
   const t = useTranslations("ImportIdentDialog");
 
   return (
-    <ModalSheet isOpen={props.isOpen} onIsOpenChange={props.onIsOpenChange}>
+    <ModalSheet
+      isOpen={props.isOpen}
+      onIsOpenChange={props.onIsOpenChange}
+      title={t("title")}
+    >
       <div className="flex flex-col gap-4">
-        <h4
-          slot="title"
-          className="my-0 shrink-0 text-xl leading-6 font-semibold"
-        >
-          {t("title")}
-        </h4>
         <ImportIdentDialogContent
           onConfirm={chain(
             () => props.onIsOpenChange?.(false),

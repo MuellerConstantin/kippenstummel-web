@@ -1,8 +1,7 @@
 import { useTranslations } from "next-intl";
-import { DialogProps, Heading } from "react-aria-components";
+import { DialogProps } from "react-aria-components";
 import { Dialog } from "@/components/atoms/Dialog";
-import { Button } from "@/components/atoms/Button";
-import { X as XIcon } from "lucide-react";
+import { DialogHeader } from "@/components/molecules/DialogHeader";
 
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type
 interface IOSInstallInstructionsDialogProps extends Omit<
@@ -19,19 +18,7 @@ export function IOSInstallInstructionsDialog(
     <Dialog {...props}>
       {({ close }) => (
         <>
-          <div className="flex justify-between gap-4">
-            <Heading
-              slot="title"
-              className="my-0 truncate text-xl leading-6 font-semibold"
-            >
-              {t("title")}
-            </Heading>
-            <div className="flex justify-end">
-              <Button variant="icon" onPress={close}>
-                <XIcon className="h-5 w-5 text-slate-600 dark:text-slate-400" />
-              </Button>
-            </div>
-          </div>
+          <DialogHeader title={t("title")} onClose={close} />
           <div className="mt-4 flex flex-col gap-4 text-sm">
             {t("description")}
           </div>

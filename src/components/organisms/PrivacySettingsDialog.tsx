@@ -2,8 +2,7 @@
 
 import { DialogProps } from "react-aria-components";
 import { Dialog } from "@/components/atoms/Dialog";
-import { Button } from "@/components/atoms/Button";
-import { X as XIcon } from "lucide-react";
+import { DialogHeader } from "@/components/molecules/DialogHeader";
 import { useAppSelector } from "@/store";
 import { PrivacySettingsDialogContent } from "./PrivacySettingsDialogContent";
 
@@ -25,13 +24,7 @@ export function PrivacySettingsDialog({
     <Dialog {...props}>
       {({ close }) => (
         <div className="flex flex-col gap-4">
-          {!!cookieSettingsSelected && (
-            <div className="flex justify-end">
-              <Button variant="icon" onPress={close}>
-                <XIcon className="h-5 w-5 text-slate-600 dark:text-slate-400" />
-              </Button>
-            </div>
-          )}
+          {!!cookieSettingsSelected && <DialogHeader onClose={close} />}
           <PrivacySettingsDialogContent variant={variant} onClose={close} />
         </div>
       )}

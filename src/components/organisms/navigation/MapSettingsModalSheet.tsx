@@ -33,12 +33,13 @@ export function MapSettingsModalSheet(props: MapSettingsModalSheetProps) {
   }, [dispatch]);
 
   return (
-    <ModalSheet isOpen={props.isOpen} onIsOpenChange={props.onIsOpenChange}>
+    <ModalSheet
+      isOpen={props.isOpen}
+      onIsOpenChange={props.onIsOpenChange}
+      title={t("title")}
+    >
       <>
-        <h4 slot="title" className="my-0 text-xl leading-6 font-semibold">
-          {t("title")}
-        </h4>
-        <div className="mt-4 flex flex-col gap-4">
+        <div className="flex flex-col gap-4">
           <section className="flex flex-col gap-4">
             <div className="flex flex-col gap-1">
               <h3 className="text-xs font-semibold text-slate-500 uppercase dark:text-slate-100">

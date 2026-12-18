@@ -1,7 +1,8 @@
 import React, { useCallback } from "react";
 import { useTranslations } from "next-intl";
-import { DialogProps, Heading } from "react-aria-components";
+import { DialogProps } from "react-aria-components";
 import { Dialog } from "@/components/atoms/Dialog";
+import { DialogHeader } from "@/components/molecules/DialogHeader";
 import { Button } from "@/components/atoms/Button";
 import { Link } from "@/components/atoms/Link";
 import { useAppDispatch, useAppSelector } from "@/store";
@@ -36,12 +37,7 @@ export function MapSettingsDialog(props: MapSettingsDialogProps) {
     <Dialog {...props}>
       {({ close }) => (
         <>
-          <Heading
-            slot="title"
-            className="my-0 text-xl leading-6 font-semibold"
-          >
-            {t("title")}
-          </Heading>
+          <DialogHeader title={t("title")} onClose={close} />
           <div className="mt-4 flex flex-col gap-4">
             <section className="flex flex-col gap-4">
               <div className="flex flex-col gap-1">

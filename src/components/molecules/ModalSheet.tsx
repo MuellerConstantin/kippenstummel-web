@@ -10,10 +10,9 @@ import {
   useMotionValueEvent,
   cubicBezier,
 } from "motion/react";
-import { X } from "lucide-react";
 import { useEffect, useRef } from "react";
-import { Button } from "@/components/atoms/Button";
 import { Dialog, ModalOverlay, Modal } from "react-aria-components";
+import { DialogHeader } from "./DialogHeader";
 
 const MotionModal = motion.create(Modal);
 const MotionModalOverlay = motion.create(ModalOverlay);
@@ -35,12 +34,15 @@ const SHEET_RADIUS = 12;
 
 export interface ModalSheetProps {
   children: React.ReactNode;
+  /** Shown in the sheet's header; leave out where the content brings its own. */
+  title?: React.ReactNode;
   isOpen: boolean;
   onIsOpenChange?: (isOpen: boolean) => void;
 }
 
 export function ModalSheet({
   children,
+  title,
   isOpen,
   onIsOpenChange,
 }: ModalSheetProps) {
@@ -97,7 +99,7 @@ export function ModalSheet({
       >
         <MotionModal
           ref={sheetRef}
-          className="absolute bottom-0 w-full rounded-t-xl bg-white font-sans shadow-lg will-change-transform dark:bg-slate-900 dark:text-white"
+          className="absolute bottom-0 w-full rounded-t-2xl bg-white font-sans text-slate-700 shadow-2xl will-change-transform dark:bg-slate-900 dark:text-slate-300"
           initial={{ y: h }}
           animate={{ y: 0 }}
           exit={{ y: h }}
@@ -123,13 +125,12 @@ export function ModalSheet({
             }
           }}
         >
-          <div className="mx-auto mt-2 h-1.5 w-12 rounded-full bg-gray-400" />
-          <Dialog className="relative flex max-h-[90dvh] flex-col gap-2 p-4 outline-hidden outline-0 [[data-placement]>&]:p-4">
-            <div className="flex shrink-0 justify-end">
-              <Button variant="icon" onPress={() => onIsOpenChange?.(false)}>
-                <X className="h-6 w-6" />
-              </Button>
-            </div>
+          <div className="mx-auto mt-2 h-1.5 w-10 rounded-full bg-slate-300 dark:bg-slate-700" />
+          <Dialog className="relative flex max-h-[90dvh] flex-col gap-4 px-5 pt-3 pb-6 outline-hidden outline-0">
+            <DialogHeader
+              title={title}
+              onClose={() => onIsOpenChange?.(false)}
+            />
             <div className="flex-1 overflow-y-auto overscroll-contain">
               {children}
             </div>

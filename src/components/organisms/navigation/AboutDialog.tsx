@@ -1,8 +1,8 @@
 import React from "react";
 import { useTranslations } from "next-intl";
-import { DialogProps, Heading } from "react-aria-components";
+import { DialogProps } from "react-aria-components";
 import { Dialog } from "@/components/atoms/Dialog";
-import { Button } from "@/components/atoms/Button";
+import { DialogHeader } from "@/components/molecules/DialogHeader";
 import { AboutDialogContent } from "./AboutDialogContent";
 
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type
@@ -15,18 +15,8 @@ export function AboutDialog(props: AboutDialogProps) {
     <Dialog {...props}>
       {({ close }) => (
         <div className="flex flex-col gap-4">
-          <Heading
-            slot="title"
-            className="my-0 text-xl leading-6 font-semibold"
-          >
-            {t("title")}
-          </Heading>
+          <DialogHeader title={t("title")} onClose={close} />
           <AboutDialogContent />
-          <div className="flex justify-start gap-4">
-            <Button onPress={close} className="w-full">
-              {t("close")}
-            </Button>
-          </div>
         </div>
       )}
     </Dialog>
