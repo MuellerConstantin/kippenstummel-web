@@ -155,7 +155,7 @@ export function Navbar({ variant }: NavbarProps) {
 }
 
 const optionsPopover =
-  "entering:animate-in entering:fade-in entering:placement-bottom:slide-in-from-top-1 entering:placement-top:slide-in-from-bottom-1 exiting:animate-out exiting:fade-out exiting:placement-bottom:slide-out-to-top-1 exiting:placement-top:slide-out-to-bottom-1 fill-mode-forwards origin-top-right w-[18rem] overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-black/5 outline-hidden dark:bg-slate-900 dark:ring-white/10";
+  "entering:animate-in entering:fade-in entering:placement-bottom:slide-in-from-top-1 entering:placement-top:slide-in-from-bottom-1 exiting:animate-out exiting:fade-out exiting:placement-bottom:slide-out-to-top-1 exiting:placement-top:slide-out-to-bottom-1 fill-mode-forwards origin-top-right w-[18rem] overflow-hidden rounded-2xl bg-white shadow-[0_1rem_2.5rem_-0.5rem_rgb(0_0_0/0.3),0_0.125rem_0.5rem_rgb(0_0_0/0.08)] ring-1 ring-black/10 outline-hidden dark:bg-slate-900 dark:shadow-[0_1rem_2.5rem_-0.5rem_rgb(0_0_0/0.7)] dark:ring-white/15";
 
 interface OptionsEntryProps {
   icon: React.ElementType;
@@ -214,7 +214,7 @@ export function NavbarUnauthenticatedOptionsMenu() {
   const navigate = useNavigateAndClose();
 
   return (
-    <Popover placement="bottom end" className={optionsPopover}>
+    <Popover placement="bottom end" offset={14} className={optionsPopover}>
       <div className="flex flex-col gap-1 p-2">
         <div className="flex flex-col gap-3 px-2.5 pt-2 pb-3">
           <p className="my-0 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
@@ -271,13 +271,13 @@ function NavbarAuthenticatedOptionsMenu() {
   const [username, suffix] = data?.displayName?.split("#") ?? [];
 
   return (
-    <Popover placement="bottom end" className={optionsPopover}>
+    <Popover placement="bottom end" offset={14} className={optionsPopover}>
       <div className="relative h-16 bg-[#5bc15c] dark:bg-[#267528]">
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgb(255_255_255/0.25),transparent_60%)]"
         />
-        <div className="absolute top-2.5 right-2.5 flex items-baseline gap-1 rounded-full bg-white/90 px-2.5 py-1 text-xs text-slate-600 shadow-sm dark:bg-slate-900/90 dark:text-slate-300">
+        <div className="absolute top-2.5 right-2.5 flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-xs text-slate-600 shadow-sm dark:bg-slate-900/90 dark:text-slate-300">
           {isLoading ? (
             <span className="h-3.5 w-8 animate-pulse rounded bg-slate-200 dark:bg-slate-700" />
           ) : error ? (
