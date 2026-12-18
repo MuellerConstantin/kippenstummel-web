@@ -1,15 +1,13 @@
 import { useCallback } from "react";
 import { useAppDispatch, useAppSelector } from "@/store";
 import locationSlice from "@/store/slices/location";
-import { useTranslations } from "next-intl";
-import { useNotifications } from "@/contexts/NotificationProvider";
+import useLocationErrorNotification from "@/hooks/useLocationErrorNotification";
 import { LOCATION_TTL, LOCATION_COOLDOWN } from "@/lib/shared/constants";
 import { GeoCoordinates } from "@/lib/shared/types/geo";
 
 export default function useLocate() {
   const dispatch = useAppDispatch();
-  const t = useTranslations();
-  const { enqueue } = useNotifications();
+  const notifyLocationError = useLocationErrorNotification();
 
   const lastLocation = useAppSelector((state) => state.location.location);
   const lastLocatedAt = useAppSelector((state) => state.location.locatedAt);
@@ -44,48 +42,7 @@ export default function useLocate() {
               return resolve(lastLocation);
             }
 
-            let title = "";
-            let description = "";
-
-            switch (err.code) {
-              case err.PERMISSION_DENIED:
-                title = t(
-                  "Notifications.locationDeterminationFailed.permissionDenied.title",
-                );
-                description = t(
-                  "Notifications.locationDeterminationFailed.permissionDenied.description",
-                );
-                break;
-              case err.POSITION_UNAVAILABLE:
-                title = t(
-                  "Notifications.locationDeterminationFailed.unavailable.title",
-                );
-                description = t(
-                  "Notifications.locationDeterminationFailed.unavailable.description",
-                );
-                break;
-              case err.TIMEOUT:
-                title = t(
-                  "Notifications.locationDeterminationFailed.timeout.title",
-                );
-                description = t(
-                  "Notifications.locationDeterminationFailed.timeout.description",
-                );
-                break;
-              default:
-                title = t(
-                  "Notifications.locationDeterminationFailed.default.title",
-                );
-                description = t(
-                  "Notifications.locationDeterminationFailed.default.description",
-                );
-                break;
-            }
-
-            enqueue(
-              { title, description, variant: "error" },
-              { timeout: 10000 },
-            );
+            notifyLocationError(err);
             dispatch(locationSlice.actions.clearLocation());
             reject(err);
           },
@@ -93,7 +50,7 @@ export default function useLocate() {
         );
       });
     },
-    [dispatch, enqueue, t, lastLocation, lastLocatedAt],
+    [dispatch, notifyLocationError, lastLocation, lastLocatedAt],
   );
 
   return locate;

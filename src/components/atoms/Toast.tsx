@@ -12,13 +12,17 @@ import { motion, useMotionValue } from "motion/react";
 import { tv } from "tailwind-variants";
 import { CircleAlert, CircleCheck, Info, TriangleAlert, X } from "lucide-react";
 
+export interface ToastAction {
+  label: string;
+  /** Runs before the toast closes. */
+  onPress: () => void;
+}
+
 export interface Toast {
   title: string;
-  description?:
-    | string
-    | React.ReactNode
-    | ((props: { close: () => void }) => React.ReactNode);
+  description?: React.ReactNode;
   variant?: "default" | "success" | "error" | "info" | "warning";
+  action?: ToastAction;
 }
 
 type ToastQueueOptions = ConstructorParameters<typeof AriaToastQueue<Toast>>[0];
@@ -64,6 +68,8 @@ const toast = tv({
     title: "text-sm font-semibold",
     description:
       "max-h-32 overflow-y-auto text-sm text-slate-600 dark:text-slate-300 [&_a]:font-medium [&_a]:text-slate-900 [&_a]:underline dark:[&_a]:text-white",
+    action:
+      "mt-1.5 cursor-pointer self-start rounded-md text-sm font-semibold text-green-700 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600 dark:text-green-400",
     close:
       "-mt-0.5 flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-2 focus-visible:outline-green-600 dark:hover:bg-slate-800 dark:hover:text-slate-200",
   },
@@ -121,10 +127,19 @@ function Toast({
           </Text>
           {t.content.description && (
             <Text slot="description" className={styles.description()}>
-              {typeof t.content.description === "function"
-                ? t.content.description({ close })
-                : t.content.description}
+              {t.content.description}
             </Text>
+          )}
+          {t.content.action && (
+            <Button
+              className={styles.action()}
+              onPress={() => {
+                t.content.action?.onPress();
+                close();
+              }}
+            >
+              {t.content.action.label}
+            </Button>
           )}
         </AriaToastContent>
         <Button slot="close" className={styles.close()}>

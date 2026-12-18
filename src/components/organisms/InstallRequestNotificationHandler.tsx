@@ -1,10 +1,8 @@
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useNotifications } from "@/contexts/NotificationProvider";
-import { Link } from "../atoms/Link";
 import { usePWAInstallPrompt } from "@/contexts/PWAInstallProvider";
 import { AnimatedDialogModal } from "../molecules/AnimatedDialogModal";
 import { IOSInstallInstructionsDialog } from "./IOSInstallInstructionsDialog";
@@ -43,35 +41,14 @@ export function InstallRequestNotificationHandler() {
       const timer = setTimeout(() => {
         dispatch(sessionSlice.actions.setInstallRequestVisibility(false));
 
-        enqueue({
-          title: t("title"),
-          description: ({ close }) => (
-            <div className="flex gap-4">
-              <div className="w-fit shrink-0">
-                <div className="relative flex aspect-square w-fit items-center justify-center rounded-md bg-slate-200 px-1 dark:bg-slate-700">
-                  <Image
-                    src="/images/logo.svg"
-                    width={42}
-                    height={32}
-                    className="h-3"
-                    alt="Kippenstummel"
-                  />
-                </div>
-              </div>
-              <div className="flex flex-col gap-1">
-                <div>{t("description")}</div>
-                <Link
-                  onPress={() => {
-                    triggerInstall();
-                    close();
-                  }}
-                >
-                  {t("install")}
-                </Link>
-              </div>
-            </div>
-          ),
-        });
+        enqueue(
+          {
+            title: t("title"),
+            description: t("description"),
+            action: { label: t("install"), onPress: triggerInstall },
+          },
+          { persistent: true },
+        );
       }, 3000);
 
       return () => clearTimeout(timer);

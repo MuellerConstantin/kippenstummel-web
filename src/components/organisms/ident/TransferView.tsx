@@ -95,14 +95,11 @@ export function TransferView() {
           }),
         );
 
-        enqueue(
-          {
-            title: notificationsT("identityTransfered.title"),
-            description: notificationsT("identityTransfered.description"),
-            variant: "success",
-          },
-          { timeout: 10000 },
-        );
+        enqueue({
+          title: notificationsT("identityTransfered.title"),
+          description: notificationsT("identityTransfered.description"),
+          variant: "success",
+        });
 
         router.replace("/");
       } catch {

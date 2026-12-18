@@ -47,16 +47,11 @@ export default function Map() {
                 detail.constraint === "IsWithinServiceArea",
             )
           ) {
-            enqueue(
-              {
-                title: t("Notifications.cvmOutsideServiceArea.title"),
-                description: t(
-                  "Notifications.cvmOutsideServiceArea.description",
-                ),
-                variant: "info",
-              },
-              { timeout: 10000 },
-            );
+            enqueue({
+              title: t("Notifications.cvmOutsideServiceArea.title"),
+              description: t("Notifications.cvmOutsideServiceArea.description"),
+              variant: "info",
+            });
             return;
           }
 
@@ -64,42 +59,33 @@ export default function Map() {
             err.response?.status === 429 &&
             err.response.data.code === "THROTTLED_ERROR"
           ) {
-            enqueue(
-              {
-                title: t("Notifications.cvmRegisterThrottled.title"),
-                description: t.rich(
-                  "Notifications.cvmRegisterThrottled.description",
-                  {
-                    link: (chunks) => <Link href="/home#faq-7">{chunks}</Link>,
-                  },
-                ),
-                variant: "info",
-              },
-              { timeout: 10000 },
-            );
+            enqueue({
+              title: t("Notifications.cvmRegisterThrottled.title"),
+              description: t.rich(
+                "Notifications.cvmRegisterThrottled.description",
+                {
+                  link: (chunks) => <Link href="/home#faq-7">{chunks}</Link>,
+                },
+              ),
+              variant: "info",
+            });
             return;
           }
         }
 
-        enqueue(
-          {
-            title: t("Notifications.cvmRegisterFailed.title"),
-            description: t("Notifications.cvmRegisterFailed.description"),
-            variant: "error",
-          },
-          { timeout: 10000 },
-        );
+        enqueue({
+          title: t("Notifications.cvmRegisterFailed.title"),
+          description: t("Notifications.cvmRegisterFailed.description"),
+          variant: "error",
+        });
         return;
       }
 
-      enqueue(
-        {
-          title: t("Notifications.cvmRegistered.title"),
-          description: t("Notifications.cvmRegistered.description"),
-          variant: "success",
-        },
-        { timeout: 10000 },
-      );
+      enqueue({
+        title: t("Notifications.cvmRegistered.title"),
+        description: t("Notifications.cvmRegistered.description"),
+        variant: "success",
+      });
     },
     [t, api, enqueue, mutate],
   );
@@ -132,16 +118,11 @@ export default function Map() {
                 detail.constraint === "IsWithinServiceArea",
             )
           ) {
-            enqueue(
-              {
-                title: t("Notifications.cvmOutsideServiceArea.title"),
-                description: t(
-                  "Notifications.cvmOutsideServiceArea.description",
-                ),
-                variant: "info",
-              },
-              { timeout: 10000 },
-            );
+            enqueue({
+              title: t("Notifications.cvmOutsideServiceArea.title"),
+              description: t("Notifications.cvmOutsideServiceArea.description"),
+              variant: "info",
+            });
             return;
           }
 
@@ -149,55 +130,43 @@ export default function Map() {
             err.response?.status === 403 &&
             err.response.data.code === "OUT_OF_REACH_ERROR"
           ) {
-            enqueue(
-              {
-                title: t("Notifications.cvmOutOfReach.title"),
-                description: t("Notifications.cvmOutOfReach.description"),
-                variant: "info",
-              },
-              { timeout: 10000 },
-            );
+            enqueue({
+              title: t("Notifications.cvmOutOfReach.title"),
+              description: t("Notifications.cvmOutOfReach.description"),
+              variant: "info",
+            });
             return;
           } else if (
             err.response?.status === 429 &&
             err.response.data.code === "THROTTLED_ERROR"
           ) {
-            enqueue(
-              {
-                title: t("Notifications.cvmRepositionThrottled.title"),
-                description: t.rich(
-                  "Notifications.cvmRepositionThrottled.description",
-                  {
-                    link: (chunks) => <Link href="/home#faq-7">{chunks}</Link>,
-                  },
-                ),
-                variant: "info",
-              },
-              { timeout: 10000 },
-            );
+            enqueue({
+              title: t("Notifications.cvmRepositionThrottled.title"),
+              description: t.rich(
+                "Notifications.cvmRepositionThrottled.description",
+                {
+                  link: (chunks) => <Link href="/home#faq-7">{chunks}</Link>,
+                },
+              ),
+              variant: "info",
+            });
             return;
           }
         }
 
-        enqueue(
-          {
-            title: t("Notifications.cvmRepositionFailed.title"),
-            description: t("Notifications.cvmRepositionFailed.description"),
-            variant: "error",
-          },
-          { timeout: 10000 },
-        );
+        enqueue({
+          title: t("Notifications.cvmRepositionFailed.title"),
+          description: t("Notifications.cvmRepositionFailed.description"),
+          variant: "error",
+        });
         return;
       }
 
-      enqueue(
-        {
-          title: t("Notifications.cvmRepositioned.title"),
-          description: t("Notifications.cvmRepositioned.description"),
-          variant: "success",
-        },
-        { timeout: 10000 },
-      );
+      enqueue({
+        title: t("Notifications.cvmRepositioned.title"),
+        description: t("Notifications.cvmRepositioned.description"),
+        variant: "success",
+      });
     },
     [t, api, enqueue, mutate],
   );
@@ -220,37 +189,28 @@ export default function Map() {
             err.response?.status === 403 &&
             err.response.data.code === "OUT_OF_REACH_ERROR"
           ) {
-            enqueue(
-              {
-                title: t("Notifications.cvmOutOfReach.title"),
-                description: t("Notifications.cvmOutOfReach.description"),
-                variant: "info",
-              },
-              { timeout: 10000 },
-            );
+            enqueue({
+              title: t("Notifications.cvmOutOfReach.title"),
+              description: t("Notifications.cvmOutOfReach.description"),
+              variant: "info",
+            });
             return;
           }
         }
 
-        enqueue(
-          {
-            title: t("Notifications.cvmVoteFailed.title"),
-            description: t("Notifications.cvmVoteFailed.description"),
-            variant: "error",
-          },
-          { timeout: 10000 },
-        );
+        enqueue({
+          title: t("Notifications.cvmVoteFailed.title"),
+          description: t("Notifications.cvmVoteFailed.description"),
+          variant: "error",
+        });
         return;
       }
 
-      enqueue(
-        {
-          title: t("Notifications.cvmVoted.title"),
-          description: t("Notifications.cvmVoted.description"),
-          variant: "success",
-        },
-        { timeout: 10000 },
-      );
+      enqueue({
+        title: t("Notifications.cvmVoted.title"),
+        description: t("Notifications.cvmVoted.description"),
+        variant: "success",
+      });
     },
     [t, api, enqueue, mutate],
   );
@@ -273,37 +233,28 @@ export default function Map() {
             err.response?.status === 403 &&
             err.response.data.code === "OUT_OF_REACH_ERROR"
           ) {
-            enqueue(
-              {
-                title: t("Notifications.cvmOutOfReach.title"),
-                description: t("Notifications.cvmOutOfReach.description"),
-                variant: "info",
-              },
-              { timeout: 10000 },
-            );
+            enqueue({
+              title: t("Notifications.cvmOutOfReach.title"),
+              description: t("Notifications.cvmOutOfReach.description"),
+              variant: "info",
+            });
             return;
           }
         }
 
-        enqueue(
-          {
-            title: t("Notifications.cvmVoteFailed.title"),
-            description: t("Notifications.cvmVoteFailed.description"),
-            variant: "error",
-          },
-          { timeout: 10000 },
-        );
+        enqueue({
+          title: t("Notifications.cvmVoteFailed.title"),
+          description: t("Notifications.cvmVoteFailed.description"),
+          variant: "error",
+        });
         return;
       }
 
-      enqueue(
-        {
-          title: t("Notifications.cvmVoted.title"),
-          description: t("Notifications.cvmVoted.description"),
-          variant: "success",
-        },
-        { timeout: 10000 },
-      );
+      enqueue({
+        title: t("Notifications.cvmVoted.title"),
+        description: t("Notifications.cvmVoted.description"),
+        variant: "success",
+      });
     },
     [t, api, enqueue, mutate],
   );
@@ -331,37 +282,28 @@ export default function Map() {
             err.response?.status === 403 &&
             err.response.data.code === "OUT_OF_REACH_ERROR"
           ) {
-            enqueue(
-              {
-                title: t("Notifications.cvmOutOfReach.title"),
-                description: t("Notifications.cvmOutOfReach.description"),
-                variant: "info",
-              },
-              { timeout: 10000 },
-            );
+            enqueue({
+              title: t("Notifications.cvmOutOfReach.title"),
+              description: t("Notifications.cvmOutOfReach.description"),
+              variant: "info",
+            });
             return;
           }
         }
 
-        enqueue(
-          {
-            title: t("Notifications.cvmReportFailed.title"),
-            description: t("Notifications.cvmReportFailed.description"),
-            variant: "error",
-          },
-          { timeout: 10000 },
-        );
+        enqueue({
+          title: t("Notifications.cvmReportFailed.title"),
+          description: t("Notifications.cvmReportFailed.description"),
+          variant: "error",
+        });
         return;
       }
 
-      enqueue(
-        {
-          title: t("Notifications.cvmReported.title"),
-          description: t("Notifications.cvmReported.description"),
-          variant: "success",
-        },
-        { timeout: 10000 },
-      );
+      enqueue({
+        title: t("Notifications.cvmReported.title"),
+        description: t("Notifications.cvmReported.description"),
+        variant: "success",
+      });
     },
     [t, api, enqueue, mutate],
   );

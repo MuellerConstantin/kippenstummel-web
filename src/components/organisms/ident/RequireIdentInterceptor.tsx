@@ -67,14 +67,11 @@ export function RequireIdentInterceptor({
     setIsDialogOpen(false);
     setFormerIdentityRejected(false);
 
-    enqueue(
-      {
-        title: t("Notifications.canceledIdentityCreation.title"),
-        description: t("Notifications.canceledIdentityCreation.description"),
-        variant: "error",
-      },
-      { timeout: 10000 },
-    );
+    enqueue({
+      title: t("Notifications.canceledIdentityCreation.title"),
+      description: t("Notifications.canceledIdentityCreation.description"),
+      variant: "error",
+    });
   }, [enqueue, rejectQueue, t]);
 
   const onSignOut = useCallback(() => {

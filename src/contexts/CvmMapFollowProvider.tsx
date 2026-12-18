@@ -59,7 +59,8 @@ export function CvmMapFollowProvider({
     <CvmMapFollowContext.Provider
       value={{
         isWatching,
-        isFollowing,
+        // The watcher stops by itself once location access is revoked.
+        isFollowing: isFollowing && isWatching,
         locating,
         startTrackingAndFollow,
         stopTracking,

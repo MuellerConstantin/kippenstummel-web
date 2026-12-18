@@ -84,18 +84,15 @@ export function CvmMapView({
    */
   useEffect(() => {
     if (selectedCvmError) {
-      enqueue(
-        {
-          title: isSharedSelection
-            ? t("Notifications.sharedNotFound.title")
-            : t("Notifications.selectedNotFound.title"),
-          description: isSharedSelection
-            ? t("Notifications.sharedNotFound.description")
-            : t("Notifications.selectedNotFound.description"),
-          variant: "error",
-        },
-        { timeout: 10000 },
-      );
+      enqueue({
+        title: isSharedSelection
+          ? t("Notifications.sharedNotFound.title")
+          : t("Notifications.selectedNotFound.title"),
+        description: isSharedSelection
+          ? t("Notifications.sharedNotFound.description")
+          : t("Notifications.selectedNotFound.description"),
+        variant: "error",
+      });
     }
   }, [selectedCvmError, isSharedSelection, enqueue, t]);
 
