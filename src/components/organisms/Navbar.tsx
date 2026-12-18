@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useMemo } from "react";
+import React, { useCallback, useContext, useMemo } from "react";
 import Image from "next/image";
 import { useTranslations, useLocale } from "next-intl";
 import {
@@ -14,7 +14,7 @@ import {
   Import,
   Moon,
 } from "lucide-react";
-import { MenuTrigger } from "react-aria-components";
+import { MenuTrigger, OverlayTriggerStateContext } from "react-aria-components";
 import { tv } from "tailwind-variants";
 import { Button } from "@/components/atoms/Button";
 import { Link } from "@/components/atoms/Link";
@@ -192,9 +192,26 @@ function DarkModeSwitch() {
   );
 }
 
+/**
+ * The options popover only routes to dialogs and would otherwise stay open
+ * behind them, so every entry closes it before navigating.
+ */
+function useNavigateAndClose() {
+  const router = useRouter();
+  const overlayState = useContext(OverlayTriggerStateContext);
+
+  return useCallback(
+    (href: string) => {
+      overlayState?.close();
+      router.push(href);
+    },
+    [overlayState, router],
+  );
+}
+
 export function NavbarUnauthenticatedOptionsMenu() {
   const t = useTranslations("Navbar");
-  const router = useRouter();
+  const navigate = useNavigateAndClose();
 
   return (
     <Popover className={optionsPopover}>
@@ -205,7 +222,7 @@ export function NavbarUnauthenticatedOptionsMenu() {
           </p>
           <div className="flex flex-col gap-2">
             <Button
-              onPress={() => router.push("/dialog/identity/new")}
+              onPress={() => navigate("/dialog/identity/new")}
               className="flex h-10 items-center justify-center gap-2 rounded-xl"
             >
               <Signature className="h-4 w-4" />
@@ -213,7 +230,7 @@ export function NavbarUnauthenticatedOptionsMenu() {
             </Button>
             <Button
               variant="secondary"
-              onPress={() => router.push("/dialog/identity/import")}
+              onPress={() => navigate("/dialog/identity/import")}
               className="flex h-10 items-center justify-center gap-2 rounded-xl"
             >
               <Import className="h-4 w-4" />
@@ -226,7 +243,7 @@ export function NavbarUnauthenticatedOptionsMenu() {
         <ListBox aria-label={t("options.about")} className="border-0 p-0">
           <ListBoxItem
             textValue={t("options.about")}
-            onAction={() => router.push("/dialog/about")}
+            onAction={() => navigate("/dialog/about")}
           >
             <OptionsEntry icon={Info} label={t("options.about")} />
           </ListBoxItem>
@@ -239,7 +256,7 @@ export function NavbarUnauthenticatedOptionsMenu() {
 function NavbarAuthenticatedOptionsMenu() {
   const t = useTranslations("Navbar");
   const api = useApi();
-  const router = useRouter();
+  const navigate = useNavigateAndClose();
 
   const identity = useAppSelector((state) => state.ident.identity);
 
@@ -293,7 +310,7 @@ function NavbarAuthenticatedOptionsMenu() {
                 Anonymous
               </span>
               <Link
-                onPress={() => router.push("/dialog/identity")}
+                onPress={() => navigate("/dialog/identity")}
                 className="text-xs"
               >
                 {t("noDisplayName")}
@@ -307,13 +324,13 @@ function NavbarAuthenticatedOptionsMenu() {
         <ListBox aria-label={t("options.identity")} className="border-0 p-0">
           <ListBoxItem
             textValue={t("options.identity")}
-            onAction={() => router.push("/dialog/identity")}
+            onAction={() => navigate("/dialog/identity")}
           >
             <OptionsEntry icon={IdCard} label={t("options.identity")} />
           </ListBoxItem>
           <ListBoxItem
             textValue={t("options.about")}
-            onAction={() => router.push("/dialog/about")}
+            onAction={() => navigate("/dialog/about")}
           >
             <OptionsEntry icon={Info} label={t("options.about")} />
           </ListBoxItem>
