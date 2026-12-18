@@ -20,8 +20,8 @@ export function CvmMapRegisterOverlay({
 
   return (
     <>
-      <div className="absolute top-2.5 left-1/2 z-[50000] w-fit -translate-x-1/2 px-2">
-        <div className="mx-auto flex h-full max-w-fit gap-2 rounded-md bg-white px-2 py-1 text-slate-900 shadow-[0_0_0_2px_#0000001a] dark:bg-slate-900 dark:text-white dark:shadow-[0_0_0_2px_#ffffff1a]">
+      <div className="absolute top-[calc(var(--map-inset-top,0px)+0.625rem)] left-1/2 z-[50000] w-fit -translate-x-1/2 px-2">
+        <div className="shadow-float mx-auto flex h-full max-w-fit gap-2 rounded-xl bg-white px-3 py-2 text-slate-900 dark:bg-slate-900 dark:text-white">
           <MapPinPlus className="h-5 w-5 text-green-600" />
           <div className="w-full font-semibold text-nowrap">
             {t("description")}

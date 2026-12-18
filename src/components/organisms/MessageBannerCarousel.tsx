@@ -13,16 +13,16 @@ interface MessageBannerProps {
 }
 
 const carousel = tv({
-  base: `
-  relative
-  w-full
-  border-b
-  backdrop-blur
-  bg-white
-  dark:bg-slate-900
-  border-slate-200
-  dark:border-slate-800
-  `,
+  base: "relative w-full bg-white dark:bg-slate-900",
+  variants: {
+    variant: {
+      bar: "border-b border-slate-200 backdrop-blur dark:border-slate-800",
+      floating: "shadow-float overflow-hidden rounded-2xl",
+    },
+  },
+  defaultVariants: {
+    variant: "bar",
+  },
 });
 
 const variantStyles = {
@@ -61,14 +61,17 @@ const icons = {
   error: XCircle,
 };
 
-function MessageBanner(props: MessageBannerProps) {
+function MessageBanner(props: MessageBannerProps & { withAccent: boolean }) {
   const variant = props.variant ?? "default";
   const Icon = icons[variant];
+  const accent = props.withAccent
+    ? `border-l-4 ${variantStyles[variant].accent}`
+    : "";
 
   return (
     <div
       role="alert"
-      className={`flex items-center gap-3 border-l-4 px-4 py-3 ${variantStyles[variant].accent} ${variantStyles[variant].text}`}
+      className={`flex items-center gap-3 px-4 py-3 ${accent} ${variantStyles[variant].text}`}
     >
       <Icon className="h-4 w-4 shrink-0 opacity-80" />
       <div className="text-xs leading-snug">
@@ -85,6 +88,8 @@ export interface MessageBannerCarouselProps {
     description: string;
     variant?: "default" | "success" | "error" | "info" | "warning";
   }[];
+  /** `floating` renders the banner as a card of its own, e.g. above the map. */
+  variant?: "bar" | "floating";
 }
 
 export function MessageBannerCarousel(props: MessageBannerCarouselProps) {
@@ -112,7 +117,7 @@ export function MessageBannerCarousel(props: MessageBannerCarouselProps) {
   const variant = message.variant ?? "default";
 
   return (
-    <div className={carousel()}>
+    <div className={carousel({ variant: props.variant })}>
       <div className="relative flex items-center justify-between gap-4 overflow-hidden pr-4">
         <AnimatePresence mode="wait">
           <motion.div
@@ -122,7 +127,10 @@ export function MessageBannerCarousel(props: MessageBannerCarouselProps) {
             exit={{ opacity: 0, y: 6 }}
             transition={{ duration: 0.25 }}
           >
-            <MessageBanner {...message} />
+            <MessageBanner
+              {...message}
+              withAccent={props.variant !== "floating"}
+            />
           </motion.div>
         </AnimatePresence>
 

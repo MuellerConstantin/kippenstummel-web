@@ -44,12 +44,12 @@ export function FloatingMenuBottomNavigation(
     <div className="h-16 w-full cursor-default">
       <div
         ref={containerRef}
-        className="mx-auto grid h-full max-w-fit grid-cols-3 rounded-md border border-white/20 bg-white/70 text-slate-900 shadow-[0_0_0_2px_#0000001a] backdrop-blur-md dark:border-white/10 dark:bg-slate-900/60 dark:text-white dark:shadow-[0_0_0_2px_#ffffff1a]"
+        className="shadow-float mx-auto grid h-full max-w-fit grid-cols-3 rounded-2xl bg-white text-slate-900 dark:bg-slate-900 dark:text-white"
       >
         <button
           type="button"
           onClick={() => router.push("/dialog/map/help")}
-          className="flex cursor-pointer flex-col items-center justify-center rounded-l-md px-5 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-green-600 dark:hover:bg-slate-800"
+          className="flex cursor-pointer flex-col items-center justify-center rounded-l-2xl px-5 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-green-600 dark:hover:bg-slate-800"
         >
           <HelpCircle className="h-6 w-6" />
         </button>
@@ -57,7 +57,7 @@ export function FloatingMenuBottomNavigation(
           <button
             type="button"
             onClick={onRegisterCvm}
-            className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-green-600 font-medium hover:bg-green-700 focus-visible:ring-4 focus-visible:ring-green-300 focus-visible:outline-none dark:focus-visible:ring-green-800"
+            className="flex h-12 w-12 cursor-pointer items-center justify-center rounded-full bg-green-600 font-medium hover:bg-green-700 focus-visible:ring-4 focus-visible:ring-green-300 focus-visible:outline-none dark:focus-visible:ring-green-800"
           >
             {registeringCvm ? (
               <LoaderCircle className="h-5 w-5 animate-spin text-white" />
@@ -69,7 +69,7 @@ export function FloatingMenuBottomNavigation(
         <button
           type="button"
           onClick={() => router.push("/dialog/map/settings")}
-          className="flex cursor-pointer flex-col items-center justify-center rounded-r-md px-5 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-green-600 dark:hover:bg-slate-800"
+          className="flex cursor-pointer flex-col items-center justify-center rounded-r-2xl px-5 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-green-600 dark:hover:bg-slate-800"
         >
           <div className="relative">
             {!!numberOfActiveFilters && (

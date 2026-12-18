@@ -29,7 +29,7 @@ export default async function MapLayout({
   const t = await getTranslations({ locale, namespace: "MapPage" });
 
   return (
-    <MapTemplate>
+    <MapTemplate floatingHeader>
       <h1 className="sr-only">{t("headline")}</h1>
       {children}
     </MapTemplate>

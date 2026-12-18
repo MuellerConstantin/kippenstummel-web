@@ -21,6 +21,23 @@ body {
   font-family: var(--font-outfit), sans-serif;
 }
 
+/*
+ * Elevation for surfaces floating above the map. The hairline ring gives
+ * small controls the same crisp edge that large cards get from their size.
+ */
+@utility shadow-float {
+  box-shadow:
+    0 0 0 1px rgba(15, 23, 42, 0.06),
+    0 2px 4px rgba(15, 23, 42, 0.06),
+    0 8px 24px rgba(15, 23, 42, 0.1);
+
+  &:where(.dark, .dark *) {
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.08),
+      0 8px 24px rgba(0, 0, 0, 0.4);
+  }
+}
+
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
@@ -74,32 +91,38 @@ body {
   @apply z-[40000]!;
 }
 
+/* Keeps the top controls clear of a header floating above the map. */
+.maplibregl-ctrl-top-left,
+.maplibregl-ctrl-top-right {
+  top: var(--map-inset-top, 0px) !important;
+}
+
 .maplibregl-ctrl-group {
-  @apply !rounded-md !bg-transparent;
+  @apply !rounded-xl !bg-transparent;
 }
 
 .maplibregl-ctrl-group:not(:empty) {
-  @apply !shadow-[0_0_0_2px_#0000001a];
-}
-
-.dark .maplibregl-ctrl-group:not(:empty) {
-  @apply !shadow-[0_0_0_2px_#ffffff1a];
+  @apply shadow-float!;
 }
 
 .maplibregl-ctrl button {
-  @apply !h-9 !w-9 !bg-white/70 !text-slate-900 !backdrop-blur-md hover:!bg-slate-100;
+  @apply !h-11 !w-11 !bg-white !text-slate-900 hover:!bg-slate-50;
+}
+
+.maplibregl-ctrl-group button + button {
+  @apply !border-t-slate-200;
 }
 
 .maplibregl-ctrl-group button:first-of-type:not(:only-of-type) {
-  @apply !rounded-t-md !rounded-b-none;
+  @apply !rounded-t-xl !rounded-b-none;
 }
 
 .maplibregl-ctrl-group button:last-of-type:not(:only-of-type) {
-  @apply !rounded-t-none !rounded-b-md;
+  @apply !rounded-t-none !rounded-b-xl;
 }
 
 .maplibregl-ctrl-group button:only-of-type {
-  @apply !rounded-md;
+  @apply !rounded-xl;
 }
 
 .maplibregl-ctrl button:focus-visible {
@@ -109,7 +132,7 @@ body {
 }
 
 .dark .maplibregl-ctrl-group button {
-  @apply !bg-slate-900/60 !text-white hover:!bg-slate-800;
+  @apply !bg-slate-900 !text-white hover:!bg-slate-800;
 }
 
 .dark .maplibregl-ctrl .maplibregl-ctrl-icon {

@@ -89,7 +89,7 @@ export function CvmMapDefaultOverlay({
       {isLgUp && (
         <>
           <div className="pointer-events-none absolute z-[40000] flex h-full w-full">
-            <div className="pointer-events-auto h-full shrink-0 pt-3 pb-3 pl-3">
+            <div className="pointer-events-auto h-full shrink-0 pt-[calc(var(--map-inset-top,0px)+0.75rem)] pb-3 pl-3">
               <AnimatePresence>
                 {!!selectedCvm && (
                   <motion.div

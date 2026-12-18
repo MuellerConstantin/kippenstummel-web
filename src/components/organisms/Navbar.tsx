@@ -14,6 +14,7 @@ import {
   Import,
 } from "lucide-react";
 import { MenuTrigger } from "react-aria-components";
+import { tv } from "tailwind-variants";
 import { Button } from "@/components/atoms/Button";
 import { Link } from "@/components/atoms/Link";
 import { Switch } from "@/components/atoms/Switch";
@@ -31,8 +32,52 @@ import useSWR from "swr";
 import useApi from "@/hooks/useApi";
 import { TrustedBadge } from "../atoms/TrustedBadge";
 
-export function Navbar() {
+const navbar = tv({
+  slots: {
+    root: "relative text-slate-600 dark:text-slate-300",
+    inner: "relative flex items-center justify-between gap-6",
+    logo: "h-6 -rotate-16",
+    wordmark:
+      "hidden self-center font-semibold whitespace-nowrap text-slate-800 md:block dark:text-white",
+    link: "rounded-lg px-3 py-2 text-[15px] font-medium !text-slate-600 !no-underline transition-colors hover:!text-slate-900 aria-[current=page]:!text-slate-900 dark:!text-slate-300 dark:hover:!text-white dark:aria-[current=page]:!text-white",
+    iconButton: "h-10 w-10 rounded-lg",
+    divider: "mx-2 hidden h-6 w-px bg-slate-200 md:block dark:bg-slate-700",
+  },
+  variants: {
+    variant: {
+      bar: {
+        root: "border-b border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-900",
+        inner: "px-4 py-3",
+        logo: "sm:h-9",
+        wordmark: "text-xl",
+        link: "hover:bg-slate-200/70 aria-[current=page]:bg-slate-200/70 dark:hover:bg-slate-800 dark:aria-[current=page]:bg-slate-800",
+      },
+      floating: {
+        root: "bg-white dark:bg-slate-900",
+        inner: "py-1.5 pr-1.5 pl-1.5 md:pl-4",
+        logo: "sm:h-7",
+        wordmark: "text-lg",
+        link: "hover:bg-slate-100 aria-[current=page]:bg-slate-100 dark:hover:bg-slate-800 dark:aria-[current=page]:bg-slate-800",
+      },
+    },
+  },
+  defaultVariants: {
+    variant: "bar",
+  },
+});
+
+function isCurrentPath(pathname: string, href: string) {
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+export interface NavbarProps {
+  variant?: "bar" | "floating";
+}
+
+export function Navbar({ variant }: NavbarProps) {
   const t = useTranslations("Navbar");
+  const styles = navbar({ variant });
+  const pathname = usePathname();
 
   const navigation = useMemo(() => {
     return [
@@ -43,12 +88,12 @@ export function Navbar() {
   }, [t]);
 
   return (
-    <nav className="relative border-b border-slate-200 bg-slate-50 text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
-      <div className="relative flex items-center justify-between space-x-10 p-4">
+    <nav className={styles.root()}>
+      <div className={styles.inner()}>
         <div className="md:hidden">
           <MenuTrigger>
-            <Button variant="icon">
-              <MenuIcon className="h-6 w-6" />
+            <Button variant="icon" className={styles.iconButton()}>
+              <MenuIcon className="h-5 w-5" />
             </Button>
             <Menu>
               {navigation.map((item) => (
@@ -70,35 +115,37 @@ export function Navbar() {
                 src="/images/logo.svg"
                 width={42}
                 height={32}
-                className="h-6 -rotate-16 sm:h-9"
+                className={styles.logo()}
                 alt="Kippenstummel"
               />
-              <span className="hidden self-center text-xl font-semibold whitespace-nowrap md:block dark:text-white">
-                Kippenstummel
-              </span>
+              <span className={styles.wordmark()}>Kippenstummel</span>
             </div>
           </Link>
         </div>
-        <div className="flex items-center justify-center space-x-4">
-          <div className="hidden space-x-2 md:flex">
+        <div className="flex items-center justify-center">
+          <div className="hidden gap-1 md:flex">
             {navigation.map((item) => (
               <Link
                 key={item.name}
                 href={item.href}
-                className="rounded-md px-3 py-2 text-sm font-medium font-semibold !text-slate-800 !no-underline hover:bg-slate-200 dark:!text-white dark:hover:bg-slate-800"
+                aria-current={
+                  isCurrentPath(pathname, item.href) ? "page" : undefined
+                }
+                className={styles.link()}
               >
                 {item.name}
               </Link>
             ))}
           </div>
+          <div className={styles.divider()} />
           <div className="flex">
             <MenuTrigger>
-              <Button variant="icon">
-                <Languages className="h-6 w-6" />
+              <Button variant="icon" className={styles.iconButton()}>
+                <Languages className="h-5 w-5" />
               </Button>
               <NavbarLanguagesMenu />
             </MenuTrigger>
-            <NavbarOptionsMenu />
+            <NavbarOptionsMenu buttonClassName={styles.iconButton()} />
           </div>
         </div>
       </div>
@@ -261,17 +308,21 @@ function NavbarAuthenticatedOptionsMenu() {
   );
 }
 
-export function NavbarOptionsMenu() {
+export function NavbarOptionsMenu({
+  buttonClassName,
+}: {
+  buttonClassName?: string;
+}) {
   const isAuthenticated =
     useAppSelector((state) => state.ident.identity) !== null;
 
   return (
     <MenuTrigger>
-      <Button variant="icon">
+      <Button variant="icon" className={buttonClassName}>
         {isAuthenticated ? (
-          <User className="h-6 w-6" />
+          <User className="h-5 w-5" />
         ) : (
-          <EllipsisVertical className="h-6 w-6" />
+          <EllipsisVertical className="h-5 w-5" />
         )}
       </Button>
       {isAuthenticated ? (
