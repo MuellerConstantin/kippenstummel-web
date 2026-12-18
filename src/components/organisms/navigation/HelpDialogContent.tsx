@@ -1,9 +1,6 @@
 import React from "react";
 import { useTranslations } from "next-intl";
 import {
-  ChevronDown,
-  ChevronUp,
-  Equal,
   Fingerprint,
   Flag,
   Map as MapIcon,
@@ -12,15 +9,21 @@ import {
   Sparkles,
   ThumbsDown,
   ThumbsUp,
-  X,
 } from "lucide-react";
+import { CvmScorePin } from "@/components/molecules/map/CvmScorePin";
+import {
+  SCORING_BAD_UPPER_LIMIT,
+  SCORING_DELETION_UPPER_LIMIT,
+  SCORING_GOOD_LOWER_LIMIT,
+  SCORING_NEUTRAL_LOWER_LIMIT,
+} from "@/lib/shared/constants";
 
-/** The badges shown on map markers, so the legend matches the map. */
-const BADGES = [
-  { key: "r5p", icon: ChevronUp, color: "bg-green-600" },
-  { key: "r0P", icon: Equal, color: "bg-slate-500" },
-  { key: "rN8p", icon: ChevronDown, color: "bg-red-500" },
-  { key: "rN10p", icon: X, color: "bg-red-800" },
+/** One score per trust level, rendered with the real map pin. */
+const LEVELS = [
+  { key: "r5p", score: SCORING_GOOD_LOWER_LIMIT },
+  { key: "r0P", score: SCORING_NEUTRAL_LOWER_LIMIT },
+  { key: "rN8p", score: SCORING_BAD_UPPER_LIMIT },
+  { key: "rN10p", score: SCORING_DELETION_UPPER_LIMIT },
 ] as const;
 
 const inlineIcon =
@@ -60,15 +63,13 @@ export function HelpDialogContent() {
       <HelpSection icon={MapIcon} title={t("headlines.general")}>
         {t.rich("description.general", richText)}
         <ul className="mt-3 mb-0 grid list-none gap-1.5 p-0">
-          {BADGES.map(({ key, icon: Icon, color }) => (
+          {LEVELS.map(({ key, score }) => (
             <li
               key={key}
-              className="flex items-center gap-2 rounded-lg bg-slate-50 px-3 py-2 text-slate-700 dark:bg-slate-800 dark:text-slate-200"
+              className="flex items-center gap-3 rounded-lg bg-slate-50 px-3 py-2 text-slate-700 dark:bg-slate-800 dark:text-slate-200"
             >
-              <span
-                className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${color}`}
-              >
-                <Icon className="h-3.5 w-3.5 text-white" />
+              <span className="shrink-0">
+                <CvmScorePin score={score} />
               </span>
               {t(`general.${key}`)}
             </li>
