@@ -250,7 +250,8 @@
     },
     "headline": "Zigarettenautomaten in {region} finden",
     "description": "Finde Zigarettenautomaten in {region} und Umgebung. Auf der interaktiven Karte siehst du bekannte Standorte in {region} sowie angrenzenden Regionen. Die Daten werden regelmäßig aktualisiert und von der Community ergänzt.<br></br><br></br>Für den Standort {region} und Umgebung wurden {amount} Zigarettenautomaten gefunden.",
-    "openMap": "Karte öffnen"
+    "openMap": "Karte öffnen",
+    "previewConsent": "Die Kartenvorschau erscheint, sobald du der Nutzung der Karte zugestimmt hast."
   },
   "TermsOfServicePage": {
     "meta": {
@@ -780,7 +781,8 @@
     "cvm": "Zigarettenautomat",
     "description": "Liste von Zigarettenautomaten in {region}. Jeder Eintrag stellt einen bekannten Standort eines Zigarettenautomaten dar.",
     "empty": "Keine Zigarettenautomaten in {region} gefunden. Sei der erste und registriere jetzt einen neuen Zigarettenautomaten.",
-    "show": "Anzeigen"
+    "show": "Anzeigen",
+    "score": "Score {score}"
   },
   "DonateButton": {
     "title": "Kippenstummel unterstützen"

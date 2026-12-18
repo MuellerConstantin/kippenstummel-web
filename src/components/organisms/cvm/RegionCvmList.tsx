@@ -1,44 +1,52 @@
 "use client";
 
 import { Link } from "@/components/atoms/Link";
-import { ListBox, ListBoxItem } from "@/components/atoms/ListBox";
 import { Pagination } from "@/components/molecules/Pagination";
+import { CvmScorePin } from "@/components/molecules/map/CvmScorePin";
 import { useCvmAddress } from "@/hooks/cvm/useCvmAddress";
 import useApi from "@/hooks/useApi";
 import { useRouter } from "@/i18n/navigation";
-import {
-  SCORING_DELETION_UPPER_LIMIT,
-  SCORING_GOOD_LOWER_LIMIT,
-  SCORING_NEUTRAL_LOWER_LIMIT,
-} from "@/lib/shared/constants";
 import { Region } from "@/lib/shared/regions";
 import { Cvm } from "@/lib/shared/types/cvm";
 import { Page } from "@/lib/shared/types/pagination";
-import { ChevronDown, ChevronUp, Equal, MapPin, X } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
-import { useCallback, useMemo, useState } from "react";
+import { useMemo } from "react";
 import useSWR from "swr";
 
-interface CvmAddressProps {
-  cvm: Cvm;
-}
+const listClass =
+  "w-full divide-y divide-slate-100 overflow-hidden rounded-2xl border border-slate-200 bg-white dark:divide-slate-800 dark:border-slate-700 dark:bg-slate-900";
 
-function CvmAddress({ cvm }: CvmAddressProps) {
+function CvmAddress({ cvm }: { cvm: Cvm }) {
   const { address, isLoading, error } = useCvmAddress(cvm.id);
 
+  if (isLoading) {
+    return (
+      <span className="block h-3 w-48 max-w-full animate-pulse rounded-md bg-slate-200 dark:bg-slate-700" />
+    );
+  }
+
   return (
-    <div>
-      {isLoading ? (
-        <div className="h-3 w-[12rem] animate-pulse truncate rounded-md bg-slate-300 dark:bg-slate-700" />
-      ) : error ? (
-        <div className="truncate text-xs">
-          {cvm.latitude} / {cvm.longitude} (lat/lng)
-        </div>
-      ) : (
-        <div className="truncate text-xs">{address}</div>
-      )}
-    </div>
+    <span className="block truncate">
+      {error ? `${cvm.latitude} / ${cvm.longitude} (lat/lng)` : address}
+    </span>
+  );
+}
+
+function PlaceholderRow({ isError }: { isError: boolean }) {
+  const bar = isError
+    ? "bg-red-300 dark:bg-red-800"
+    : "animate-pulse bg-slate-200 dark:bg-slate-700";
+
+  return (
+    <li className="flex items-center gap-4 px-5 py-4">
+      <span className={`h-9 w-7 shrink-0 rounded-full ${bar}`} />
+      <span className="flex flex-col gap-2">
+        <span className={`block h-3 w-40 rounded-md ${bar}`} />
+        <span className={`block h-3 w-56 max-w-full rounded-md ${bar}`} />
+      </span>
+    </li>
   );
 }
 
@@ -46,9 +54,7 @@ export interface RegionCvmListProps {
   region: Region;
 }
 
-export function RegionCvmList(props: RegionCvmListProps) {
-  const { region } = props;
-
+export function RegionCvmList({ region }: RegionCvmListProps) {
   const t = useTranslations("RegionCvmList");
   const locale = useLocale();
   const searchParams = useSearchParams();
@@ -57,8 +63,6 @@ export function RegionCvmList(props: RegionCvmListProps) {
 
   const page = Number(searchParams.get("page")) || 1;
   const perPage = Number(searchParams.get("perPage")) || 10;
-
-  const [selected, setSelected] = useState<string | null>(null);
 
   const updateQuery = (updates: Record<string, string | number>) => {
     const params = new URLSearchParams(searchParams.toString());
@@ -88,120 +92,57 @@ export function RegionCvmList(props: RegionCvmListProps) {
     (url) => api.get(url).then((res) => res.data),
   );
 
-  const handleSelect = useCallback((key: string) => {
-    setSelected(key);
-  }, []);
-
   return (
-    <div className="w-full">
-      <p className="sr-only">
-        {t("description", { region: props.region.name })}
-      </p>
-      {isLoading ? (
-        <div className="flex w-full flex-col gap-4">
-          <ListBox className="max-h-[40rem] min-h-[20rem] w-full max-w-full space-y-1 overflow-y-auto">
-            {Array.from(Array(10).keys()).map((key) => (
-              <ListBoxItem key={key}>
-                <div className="flex gap-2 overflow-hidden">
-                  <div className="h-7 w-7 animate-pulse rounded-full bg-slate-300 dark:bg-slate-700" />
-                  <div className="flex flex-col gap-1 overflow-hidden">
-                    <div className="h-3 w-[12rem] animate-pulse truncate rounded-md bg-slate-300 dark:bg-slate-700" />
-                    <div className="h-2 w-[8rem] animate-pulse truncate rounded-md bg-slate-300 dark:bg-slate-700" />
-                  </div>
-                </div>
-              </ListBoxItem>
-            ))}
-          </ListBox>
-        </div>
-      ) : error ? (
-        <div className="flex w-full flex-col gap-4">
-          <ListBox className="max-h-[40rem] min-h-[20rem] w-full max-w-full space-y-1 overflow-y-auto">
-            {Array.from(Array(10).keys()).map((key) => (
-              <ListBoxItem key={key}>
-                <div className="flex gap-2 overflow-hidden">
-                  <div className="h-7 w-7 rounded-full bg-red-300 dark:bg-red-800" />
-                  <div className="flex flex-col gap-1 overflow-hidden">
-                    <div className="h-3 w-[12rem] truncate rounded-md bg-red-300 dark:bg-red-800" />
-                    <div className="h-2 w-[8rem] truncate rounded-md bg-red-300 dark:bg-red-800" />
-                  </div>
-                </div>
-              </ListBoxItem>
-            ))}
-          </ListBox>
-        </div>
+    <div className="flex w-full flex-col items-center gap-6">
+      <p className="sr-only">{t("description", { region: region.name })}</p>
+      {isLoading || error ? (
+        <ul className={listClass}>
+          {Array.from({ length: 10 }, (_, key) => (
+            <PlaceholderRow key={key} isError={!!error} />
+          ))}
+        </ul>
       ) : data && data.content.length > 0 ? (
-        <div className="flex w-full flex-col gap-4">
-          <ListBox
-            className="max-h-[40rem] min-h-[20rem] w-full max-w-full space-y-1 overflow-y-auto"
-            selectionMode="single"
-            selectedKeys={selected ? [selected] : []}
-            onSelectionChange={(keys) =>
-              handleSelect([...(keys as Set<string>)][0])
-            }
-          >
-            {data?.content.map((cvm) => (
-              <ListBoxItem id={`cvm-list-item-${cvm.id}`} key={cvm.id}>
-                <div className="flex h-full w-full justify-between gap-2">
-                  <div className="flex cursor-pointer gap-2 overflow-hidden">
-                    <div className="relative z-[50] h-fit w-fit">
-                      {cvm.score <= SCORING_DELETION_UPPER_LIMIT ? (
-                        <div className="absolute top-1 right-1 flex h-2.5 w-2.5 items-center justify-center rounded-full bg-red-800">
-                          <X className="h-2.5 w-2.5 text-white" />
-                        </div>
-                      ) : cvm.score < SCORING_NEUTRAL_LOWER_LIMIT ? (
-                        <div className="absolute top-1 right-1 flex h-2.5 w-2.5 items-center justify-center rounded-full bg-red-500">
-                          <ChevronDown className="h-2.5 w-2.5 text-white" />
-                        </div>
-                      ) : cvm.score >= SCORING_GOOD_LOWER_LIMIT ? (
-                        <div className="absolute top-1 right-1 flex h-2.5 w-2.5 items-center justify-center rounded-full bg-green-600">
-                          <ChevronUp className="h-2.5 w-2.5 text-white" />
-                        </div>
-                      ) : (
-                        <div className="absolute top-1 right-1 flex h-2.5 w-2.5 items-center justify-center rounded-full bg-slate-500">
-                          <Equal className="h-2.5 w-2.5 text-white" />
-                        </div>
-                      )}
-                      <MapPin className="h-8 w-8 fill-green-600 text-white" />
-                    </div>
-                    <div className="flex flex-col gap-1 overflow-hidden">
-                      <div className="truncate text-sm font-semibold text-nowrap">
-                        {t("cvm")}
-                      </div>
-                      <div>
-                        <CvmAddress cvm={cvm} />
-                      </div>
-                      <div className="flex items-center gap-1 text-xs">
-                        <div>Score:</div>
-                        <div>{cvm.score}</div>
-                      </div>
-                    </div>
-                  </div>
-                  {selected === `cvm-list-item-${cvm.id}` && (
-                    <Link
-                      href={`/map/share/${cvm.id}`}
-                      className="pressed:bg-gray-300 dark:pressed:bg-slate-400 h-fit w-fit cursor-pointer self-center rounded-lg border border-black/10 bg-gray-100 px-5 py-2 text-center text-sm text-gray-800 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.1)] transition hover:bg-gray-200 hover:no-underline dark:border-white/10 dark:bg-slate-600 dark:text-slate-100 dark:shadow-none dark:hover:bg-slate-500"
-                    >
-                      {t("show")}
-                    </Link>
-                  )}
-                </div>
-              </ListBoxItem>
+        <>
+          <ul className={listClass}>
+            {data.content.map((cvm) => (
+              <li key={cvm.id}>
+                <Link
+                  href={`/map/share/${cvm.id}`}
+                  className="flex items-center gap-4 px-5 py-4 !no-underline transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/60"
+                >
+                  <span className="shrink-0">
+                    <CvmScorePin score={cvm.score} />
+                  </span>
+                  <span className="flex min-w-0 flex-1 flex-col gap-1">
+                    <span className="truncate font-semibold text-slate-900 dark:text-white">
+                      {t("cvm")}
+                    </span>
+                    <span className="text-sm text-slate-500 dark:text-slate-400">
+                      <CvmAddress cvm={cvm} />
+                    </span>
+                  </span>
+                  <span className="hidden shrink-0 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600 tabular-nums sm:block dark:bg-slate-800 dark:text-slate-300">
+                    {t("score", { score: cvm.score })}
+                  </span>
+                  <span className="flex shrink-0 items-center gap-1 text-sm font-medium text-green-700 dark:text-green-400">
+                    <span className="hidden sm:inline">{t("show")}</span>
+                    <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                </Link>
+              </li>
             ))}
-          </ListBox>
-          <div className="flex flex-col gap-2">
-            <Pagination
-              totalPages={data!.info.totalPages}
-              currentPage={page}
-              onPageChange={(page) => updateQuery({ page })}
-              size="sm"
-            />
-          </div>
-        </div>
+          </ul>
+          <Pagination
+            totalPages={data.info.totalPages}
+            currentPage={page}
+            onPageChange={(page) => updateQuery({ page })}
+          />
+        </>
       ) : (
-        <div className="flex max-h-[40rem] min-h-[20rem] w-full max-w-full flex-col items-center justify-center rounded-md border border-slate-200 bg-slate-100 p-4 dark:border-slate-600 dark:bg-slate-900">
-          <div className="text-center text-sm text-slate-400 italic md:max-w-2/3 lg:max-w-1/3">
+        <div className="flex min-h-[16rem] w-full items-center justify-center rounded-2xl border border-dashed border-slate-300 p-6 dark:border-slate-700">
+          <p className="my-0 max-w-md text-center text-sm text-slate-500 dark:text-slate-400">
             {t("empty", { region: region.name })}
-          </div>
+          </p>
         </div>
       )}
     </div>

@@ -250,7 +250,8 @@
     },
     "headline": "Cigarette vending machines in {region}",
     "description": "Find cigarette vending machines in {region} and the surrounding area. The interactive map shows known locations in {region} and neighboring regions. The data is regularly updated and supplemented by the community.<br></br><br></br>{amount} cigarette vending machines were found for the location {region} and surrounding area.",
-    "openMap": "Open map"
+    "openMap": "Open map",
+    "previewConsent": "The map preview appears once you have agreed to use the map."
   },
   "TermsOfServicePage": {
     "meta": {
@@ -780,7 +781,8 @@
     "cvm": "Cigarette Vending Machine",
     "description": "List of cigarette vending machines in {region}. Each entry represents a known location of a cigarette vending machine.",
     "empty": "No cigarette vending machines found in {region}. Be the first and register a new cigarette vending machine now.",
-    "show": "Show"
+    "show": "Show",
+    "score": "Score {score}"
   },
   "DonateButton": {
     "title": "Support Kippenstummel"

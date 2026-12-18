@@ -1,5 +1,6 @@
 import { Link } from "@/components/atoms/Link";
 import { RegionCvmList } from "@/components/organisms/cvm/RegionCvmList";
+import { RegionMapPreview } from "@/components/organisms/cvm/RegionMapPreview";
 import { getRegionCenter, REGIONS } from "@/lib/shared/regions";
 import { fetchFromApi } from "@/lib/server/api/client";
 import { BASE_URL, buildPageMetadata } from "@/lib/server/seo";
@@ -9,6 +10,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { Map as MapIcon } from "lucide-react";
 
 type Props = {
   params: Promise<{ locale: string; region: string }>;
@@ -67,6 +69,7 @@ export default async function CvmRegionPage({ params }: Props) {
   }
 
   const center = getRegionCenter(region);
+  const mapHref = `/map?lat=${center.latitude.toFixed(5)}&lng=${center.longitude.toFixed(5)}`;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -95,39 +98,30 @@ export default async function CvmRegionPage({ params }: Props) {
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <div className="my-8">
-        <div className="relative mx-auto flex max-w-[80rem] flex-col items-center gap-12 overflow-hidden px-4 py-8">
-          <div className="bg-map-pattern pointer-events-none absolute inset-0" />
-          <div className="relative z-10 flex w-full flex-col items-center gap-8 md:flex-row">
-            <div className="flex w-full flex-col gap-4 text-slate-800 md:w-3/5 dark:text-white">
-              <h1 className="text-3xl font-bold md:text-4xl">
-                {t("headline", { region: region.name })}
-              </h1>
-              <p className="text-slate-400">
-                {t.rich("description", {
-                  region: region.name,
-                  amount: data.info.totalElements,
-                  br: () => <br />,
-                })}
-              </p>
-            </div>
-            <div className="flex aspect-square w-full grow flex-col rounded-lg border-2 border-slate-200 bg-slate-100 p-2 md:w-fit dark:border-slate-600 dark:bg-slate-900">
-              <div className="relative flex h-0 w-full grow flex-col items-center overflow-hidden rounded-lg border-2 border-slate-200 bg-slate-100 dark:border-slate-600 dark:bg-slate-900">
-                <div className="preview absolute inset-0 z-0 bg-[url(/images/preview.png)] bg-cover" />
-                <div className="absolute inset-0 z-10 bg-white/40 backdrop-blur-sm dark:bg-black/40" />
-                <div className="relative z-20 flex h-full items-center">
-                  <Link
-                    href={`/map?lat=${center.latitude.toFixed(5)}&lng=${center.longitude.toFixed(5)}`}
-                    className="pressed:bg-green-800 flex w-fit cursor-pointer items-center gap-2 rounded-lg border border-black/10 bg-green-600 px-5 py-2 text-center text-sm text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.1)] transition hover:bg-green-700 hover:no-underline dark:border-white/10 dark:text-white dark:shadow-none"
-                  >
-                    {t("openMap")}
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
+      <section className="mx-auto grid w-full max-w-[80rem] items-center gap-10 px-6 py-12 sm:py-16 lg:grid-cols-[3fr_2fr] lg:gap-16">
+        <div className="flex flex-col items-start gap-6">
+          <h1 className="my-0 text-3xl font-bold tracking-tight text-balance text-slate-900 sm:text-4xl dark:text-white">
+            {t("headline", { region: region.name })}
+          </h1>
+          <p className="my-0 leading-relaxed text-slate-600 dark:text-slate-300">
+            {t.rich("description", {
+              region: region.name,
+              amount: data.info.totalElements,
+              br: () => <br />,
+            })}
+          </p>
+          <Link
+            href={mapHref}
+            className="flex w-fit items-center gap-2 rounded-xl bg-green-600 px-5 py-3 font-semibold !text-white transition-colors hover:bg-green-700 hover:no-underline"
+          >
+            <MapIcon className="h-5 w-5" aria-hidden="true" />
+            {t("openMap")}
+          </Link>
         </div>
-        <div className="relative mx-auto flex max-w-[80rem] flex-col items-center gap-12 overflow-hidden p-4">
+        <RegionMapPreview region={region} href={mapHref} />
+      </section>
+      <section className="bg-slate-50 dark:bg-slate-900/50">
+        <div className="mx-auto w-full max-w-[80rem] px-6 py-12 sm:py-16">
           {/* Reads the page from the query string, which opts it out of
               prerendering. Isolated so the headline, the count and the
               structured data above still render on the server. */}
@@ -135,7 +129,7 @@ export default async function CvmRegionPage({ params }: Props) {
             <RegionCvmList region={region} />
           </Suspense>
         </div>
-      </div>
+      </section>
     </>
   );
 }

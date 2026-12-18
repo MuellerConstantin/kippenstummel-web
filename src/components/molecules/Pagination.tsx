@@ -13,27 +13,27 @@ interface PaginationProps {
 const pagination = tv({
   slots: {
     base: "flex items-center gap-2",
-    next: "rounded-md p-2 bg-slate-200 dark:bg-gray-900 p-2 hover:bg-slate-300 hover:dark:bg-slate-700 flex items-center justify-center",
-    prev: "rounded-md p-2 bg-slate-200 dark:bg-gray-900 p-2 hover:bg-slate-300 hover:dark:bg-slate-700 flex items-center justify-center text-slate-800 dark:text-white",
-    item: "rounded-md p-2 flex items-center justify-center",
-    icon: "text-slate-800 dark:text-white",
+    next: "flex items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800",
+    prev: "flex items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800",
+    item: "flex items-center justify-center rounded-lg border text-sm font-medium tabular-nums transition-colors",
+    icon: "h-4 w-4",
   },
   variants: {
     size: {
       sm: {
         next: "h-6 w-6",
         prev: "h-6 w-6",
-        item: "h-6 w-6 text-xs",
+        item: "h-7 min-w-7 px-1 text-xs",
       },
       md: {
-        next: "h-8 w-8",
-        prev: "h-8 w-8",
-        item: "h-8 w-8",
+        next: "h-9 w-9",
+        prev: "h-9 w-9",
+        item: "h-9 min-w-9 px-1.5",
       },
       lg: {
         next: "h-10 w-10",
         prev: "h-10 w-10",
-        item: "h-10 w-10",
+        item: "h-10 min-w-10 px-2",
       },
     },
     isDisabled: {
@@ -50,10 +50,10 @@ const pagination = tv({
     },
     active: {
       true: {
-        item: "bg-green-600 text-white",
+        item: "border-green-600 bg-green-600 text-white",
       },
       false: {
-        item: "bg-slate-200 dark:bg-gray-900 text-slate-800 dark:text-white p-2 hover:bg-slate-300 hover:dark:bg-slate-700",
+        item: "border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800",
       },
     },
   },
