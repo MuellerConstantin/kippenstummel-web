@@ -12,6 +12,7 @@ import {
   User,
   Info,
   Import,
+  Moon,
 } from "lucide-react";
 import { MenuTrigger } from "react-aria-components";
 import { tv } from "tailwind-variants";
@@ -153,52 +154,83 @@ export function Navbar({ variant }: NavbarProps) {
   );
 }
 
-export function NavbarUnauthenticatedOptionsMenu() {
-  const t = useTranslations("Navbar");
-  const router = useRouter();
+const optionsPopover =
+  "entering:animate-in entering:fade-in entering:placement-bottom:slide-in-from-top-1 entering:placement-top:slide-in-from-bottom-1 exiting:animate-out exiting:fade-out exiting:placement-bottom:slide-out-to-top-1 exiting:placement-top:slide-out-to-bottom-1 fill-mode-forwards origin-top-right w-[18rem] overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-black/5 outline-hidden dark:bg-slate-900 dark:ring-white/10";
 
+interface OptionsEntryProps {
+  icon: React.ElementType;
+  label: string;
+}
+
+function OptionsEntry({ icon: Icon, label }: OptionsEntryProps) {
+  return (
+    <div className="flex w-full items-center gap-3">
+      <Icon className="h-4 w-4 shrink-0 text-slate-500 dark:text-slate-400" />
+      <span>{label}</span>
+    </div>
+  );
+}
+
+function DarkModeSwitch() {
+  const t = useTranslations("Navbar");
   const dispatch = useAppDispatch();
   const darkMode = useAppSelector((state) => state.usability.darkMode);
 
   return (
-    <Popover className="entering:animate-in entering:fade-in entering:placement-bottom:slide-in-from-top-1 entering:placement-top:slide-in-from-bottom-1 exiting:animate-out exiting:fade-out exiting:placement-bottom:slide-out-to-top-1 exiting:placement-top:slide-out-to-bottom-1 fill-mode-forwards origin-top-left overflow-auto rounded-lg bg-white p-2 shadow-lg ring-1 ring-black/10 outline-hidden dark:bg-slate-950 dark:ring-white/15">
-      <div className="flex w-[15rem] flex-col gap-4 overflow-hidden p-2">
-        <div className="flex gap-4 overflow-hidden">
-          <Switch
-            isSelected={darkMode}
-            onChange={(newDarkMode) =>
-              dispatch(usabilitySlice.actions.setDarkMode(newDarkMode))
-            }
-            className="w-fit"
-          >
-            Dark Mode
-          </Switch>
-        </div>
-        <div className="flex flex-col gap-2">
-          <div className="text-xs">{t("noIdentity")}</div>
-          <ListBox>
-            <ListBoxItem onAction={() => router.push("/dialog/identity/new")}>
-              <div className="flex w-full items-center gap-2">
-                <Signature className="h-4 w-4" />
-                <span>{t("options.new-identity")}</span>
-              </div>
-            </ListBoxItem>
-            <ListBoxItem
-              onAction={() => router.push("/dialog/identity/import")}
+    <Switch
+      isSelected={darkMode}
+      onChange={(newDarkMode) =>
+        dispatch(usabilitySlice.actions.setDarkMode(newDarkMode))
+      }
+      className="w-full flex-row-reverse justify-between gap-3 px-2.5 py-1.5"
+    >
+      <span className="flex items-center gap-3">
+        <Moon className="h-4 w-4 text-slate-500 dark:text-slate-400" />
+        {t("darkMode")}
+      </span>
+    </Switch>
+  );
+}
+
+export function NavbarUnauthenticatedOptionsMenu() {
+  const t = useTranslations("Navbar");
+  const router = useRouter();
+
+  return (
+    <Popover className={optionsPopover}>
+      <div className="flex flex-col gap-1 p-2">
+        <div className="flex flex-col gap-3 px-2.5 pt-2 pb-3">
+          <p className="my-0 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            {t("noIdentity")}
+          </p>
+          <div className="flex flex-col gap-2">
+            <Button
+              onPress={() => router.push("/dialog/identity/new")}
+              className="flex h-10 items-center justify-center gap-2 rounded-xl"
             >
-              <div className="flex w-full items-center gap-2">
-                <Import className="h-4 w-4" />
-                <span>{t("options.import-identity")}</span>
-              </div>
-            </ListBoxItem>
-            <ListBoxItem onAction={() => router.push("/dialog/about")}>
-              <div className="flex w-full items-center gap-2">
-                <Info className="h-4 w-4" />
-                <span>{t("options.about")}</span>
-              </div>
-            </ListBoxItem>
-          </ListBox>
+              <Signature className="h-4 w-4" />
+              {t("options.new-identity")}
+            </Button>
+            <Button
+              variant="secondary"
+              onPress={() => router.push("/dialog/identity/import")}
+              className="flex h-10 items-center justify-center gap-2 rounded-xl"
+            >
+              <Import className="h-4 w-4" />
+              {t("options.import-identity")}
+            </Button>
+          </div>
         </div>
+        <div className="mx-2.5 mb-1 h-px bg-slate-100 dark:bg-slate-800" />
+        <DarkModeSwitch />
+        <ListBox aria-label={t("options.about")} className="border-0 p-0">
+          <ListBoxItem
+            textValue={t("options.about")}
+            onAction={() => router.push("/dialog/about")}
+          >
+            <OptionsEntry icon={Info} label={t("options.about")} />
+          </ListBoxItem>
+        </ListBox>
       </div>
     </Popover>
   );
@@ -206,11 +238,9 @@ export function NavbarUnauthenticatedOptionsMenu() {
 
 function NavbarAuthenticatedOptionsMenu() {
   const t = useTranslations("Navbar");
-  const dispatch = useAppDispatch();
   const api = useApi();
   const router = useRouter();
 
-  const darkMode = useAppSelector((state) => state.usability.darkMode);
   const identity = useAppSelector((state) => state.ident.identity);
 
   const { data, error, isLoading } = useSWR<
@@ -221,88 +251,73 @@ function NavbarAuthenticatedOptionsMenu() {
     refreshInterval: 300000, // 5 minutes
   });
 
+  const [username, suffix] = data?.displayName?.split("#") ?? [];
+
   return (
-    <Popover className="entering:animate-in entering:fade-in entering:placement-bottom:slide-in-from-top-1 entering:placement-top:slide-in-from-bottom-1 exiting:animate-out exiting:fade-out exiting:placement-bottom:slide-out-to-top-1 exiting:placement-top:slide-out-to-bottom-1 fill-mode-forwards origin-top-left overflow-auto rounded-lg bg-white shadow-lg ring-1 ring-black/10 outline-hidden dark:bg-slate-950 dark:ring-white/15">
-      <div>
-        <div className="relative flex justify-end bg-green-600 p-2">
-          <div className="flex h-fit w-fit flex-col items-center rounded-md bg-white p-1 dark:bg-slate-900">
-            {isLoading ? (
-              <div className="h-5 w-12 animate-pulse truncate rounded-lg bg-slate-300 dark:bg-slate-700" />
-            ) : error ? (
-              <div className="h-5 w-12 truncate rounded-lg bg-red-300 dark:bg-red-800" />
-            ) : (
-              data && (
-                <div className="w-fit truncate text-[0.8rem] font-bold text-green-600">
-                  {data.karma >= 0 ? `+${data.karma}` : data.karma}
-                </div>
-              )
-            )}
-            <div className="text-[0.6rem]">{t("myKarma")}</div>
-          </div>
-          <div className="absolute bottom-0 left-1/6 translate-x-[-50%] translate-y-1/2 rounded-full border-4 border-white dark:border-slate-900">
-            <div className="h-12 w-12 overflow-hidden rounded-full border-2 border-slate-200 bg-slate-100 dark:border-slate-600 dark:bg-slate-900">
-              <IdentIcon value={identity || ""} />
-            </div>
-          </div>
-        </div>
-        <div className="h-8" />
-      </div>
-      <div className="flex w-[15rem] flex-col gap-4 overflow-hidden px-2 pb-2">
-        <div className="flex flex-col gap-2">
-          {data?.displayName ? (
-            <div className="flex items-center gap-1 overflow-hidden">
-              <div className="flex items-center overflow-hidden">
-                <span className="truncate font-semibold text-slate-800 dark:text-white">
-                  {data.displayName.split("#")[0]}
-                </span>
-                <span className="text-slate-400 dark:text-slate-400">
-                  #{data.displayName.split("#")[1]}
-                </span>
-              </div>
-              {data?.trusted && <TrustedBadge size={16} />}
-            </div>
+    <Popover className={optionsPopover}>
+      <div className="relative h-16 bg-[#5bc15c] dark:bg-[#267528]">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgb(255_255_255/0.25),transparent_60%)]"
+        />
+        <div className="absolute top-2.5 right-2.5 flex items-baseline gap-1 rounded-full bg-white/90 px-2.5 py-1 text-xs text-slate-600 shadow-sm dark:bg-slate-900/90 dark:text-slate-300">
+          {isLoading ? (
+            <span className="h-3.5 w-8 animate-pulse rounded bg-slate-200 dark:bg-slate-700" />
+          ) : error ? (
+            <span className="h-3.5 w-8 rounded bg-red-200 dark:bg-red-900" />
           ) : (
-            <div className="flex items-center gap-1 overflow-hidden">
-              <span className="truncate font-semibold text-slate-800 dark:text-white">
+            data && (
+              <span className="font-semibold text-green-700 tabular-nums dark:text-green-500">
+                {data.karma >= 0 ? `+${data.karma}` : data.karma}
+              </span>
+            )
+          )}
+          {t("myKarma")}
+        </div>
+        <div className="absolute -bottom-6 left-4 h-14 w-14 overflow-hidden rounded-full bg-slate-100 ring-4 ring-white dark:bg-slate-800 dark:ring-slate-900">
+          <IdentIcon value={identity || ""} />
+        </div>
+      </div>
+      <div className="flex flex-col gap-1 p-2 pt-8">
+        <div className="flex items-center gap-1 overflow-hidden px-2.5 pb-2">
+          {username ? (
+            <span className="flex items-baseline overflow-hidden">
+              <span className="truncate font-semibold text-slate-900 dark:text-white">
+                {username}
+              </span>
+              <span className="text-sm text-slate-400">#{suffix}</span>
+            </span>
+          ) : (
+            <span className="flex items-baseline gap-1.5 overflow-hidden">
+              <span className="truncate font-semibold text-slate-900 dark:text-white">
                 Anonymous
               </span>
-              <span className="text-xs text-slate-400 dark:text-slate-400">
-                (
-                <Link onClick={() => router.push("/dialog/identity")}>
-                  {t("noDisplayName")}
-                </Link>
-                )
-              </span>
-              {data?.trusted && <TrustedBadge size={16} />}
-            </div>
+              <Link
+                onPress={() => router.push("/dialog/identity")}
+                className="text-xs"
+              >
+                {t("noDisplayName")}
+              </Link>
+            </span>
           )}
-          <hr className="border-slate-200 dark:border-slate-800" />
+          {data?.trusted && <TrustedBadge size={16} />}
         </div>
-        <div className="flex flex-col gap-4">
-          <Switch
-            isSelected={darkMode}
-            onChange={(newDarkMode) =>
-              dispatch(usabilitySlice.actions.setDarkMode(newDarkMode))
-            }
-            className="w-fit"
+        <div className="mx-2.5 mb-1 h-px bg-slate-100 dark:bg-slate-800" />
+        <DarkModeSwitch />
+        <ListBox aria-label={t("options.identity")} className="border-0 p-0">
+          <ListBoxItem
+            textValue={t("options.identity")}
+            onAction={() => router.push("/dialog/identity")}
           >
-            Dark Mode
-          </Switch>
-          <ListBox>
-            <ListBoxItem onAction={() => router.push("/dialog/identity")}>
-              <div className="flex w-full items-center gap-2">
-                <IdCard className="h-4 w-4" />
-                <span>{t("options.identity")}</span>
-              </div>
-            </ListBoxItem>
-            <ListBoxItem onAction={() => router.push("/dialog/about")}>
-              <div className="flex w-full items-center gap-2">
-                <Info className="h-4 w-4" />
-                <span>{t("options.about")}</span>
-              </div>
-            </ListBoxItem>
-          </ListBox>
-        </div>
+            <OptionsEntry icon={IdCard} label={t("options.identity")} />
+          </ListBoxItem>
+          <ListBoxItem
+            textValue={t("options.about")}
+            onAction={() => router.push("/dialog/about")}
+          >
+            <OptionsEntry icon={Info} label={t("options.about")} />
+          </ListBoxItem>
+        </ListBox>
       </div>
     </Popover>
   );

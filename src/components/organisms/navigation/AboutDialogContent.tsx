@@ -14,29 +14,44 @@ export function AboutDialogContent() {
   const isPreRelease = useEnv("NEXT_PUBLIC_IS_PRE_RELEASE") === "true";
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex flex-col gap-1 text-sm">
-        <div>Kippenstummel</div>
-        <div>Version {manifest.version}</div>
-        {isPreRelease && (
-          <div className="flex">
-            <div className="rounded-md bg-slate-600 px-1 py-0.5 text-xs text-white">
-              Pre-Release
-            </div>
+    <div className="flex flex-col gap-6 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+      <div className="flex items-center gap-4 rounded-xl bg-[#5bc15c] p-4 dark:bg-[#267528]">
+        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-white shadow-sm dark:bg-slate-900">
+          <div className="relative h-8 w-10 -rotate-15">
+            <Image
+              src="/images/logo.svg"
+              alt=""
+              fill
+              className="object-contain"
+            />
           </div>
-        )}
-        <div>
-          &copy; {new Date().getFullYear()}{" "}
-          <Link href="https://github.com/MuellerConstantin">
-            Constantin Müller
-          </Link>
+        </div>
+        <div className="flex min-w-0 flex-col text-white">
+          <span className="text-base font-semibold">Kippenstummel</span>
+          <span className="flex flex-wrap items-center gap-2 text-sm text-white/85">
+            Version {manifest.version}
+            {isPreRelease && (
+              <span className="rounded-full bg-white/20 px-2 py-0.5 text-xs font-medium text-white">
+                Pre-Release
+              </span>
+            )}
+          </span>
+          <span className="text-xs text-white/85">
+            &copy; {new Date().getFullYear()}{" "}
+            <Link
+              href="https://github.com/MuellerConstantin"
+              className="!text-white underline underline-offset-2"
+            >
+              Constantin Müller
+            </Link>
+          </span>
         </div>
       </div>
-      <div className="text-sm">
+      <div>
         {t.rich("description", {
           br: () => <br />,
-          ul: (chunks) => <ul className="list-disc">{chunks}</ul>,
-          li: (chunks) => <li className="ml-4">{chunks}</li>,
+          ul: (chunks) => <ul className="my-1 list-disc pl-5">{chunks}</ul>,
+          li: (chunks) => <li>{chunks}</li>,
           "license-link": (chunks) => (
             <Link href="https://www.gnu.org/licenses/agpl-3.0.en.html">
               {chunks}
@@ -65,8 +80,10 @@ export function AboutDialogContent() {
           ),
         })}
       </div>
-      <div className="flex flex-col gap-4 text-sm">
-        <h4 className="font-semibold">{t("dataLicense.title")}</h4>
+      <section className="flex flex-col gap-2">
+        <h3 className="my-0 text-sm font-semibold text-slate-900 dark:text-white">
+          {t("dataLicense.title")}
+        </h3>
         <div>
           {t.rich("dataLicense.description", {
             br: () => <br />,
@@ -92,45 +109,51 @@ export function AboutDialogContent() {
             ),
           })}
         </div>
-      </div>
-      <div className="flex flex-col gap-4 text-sm">
-        <h4 className="font-semibold">{t("thirdParty.title")}</h4>
+      </section>
+      <section className="flex flex-col gap-2">
+        <h3 className="my-0 text-sm font-semibold text-slate-900 dark:text-white">
+          {t("thirdParty.title")}
+        </h3>
         <div>{t("thirdParty.description")}</div>
-        <div className="flex w-fit items-center gap-4 rounded-md border border-slate-400 p-2">
-          <div className="relative h-10 w-10 shrink-0 overflow-hidden">
-            <Image
-              src="/images/third-party/openstreetmap.png"
-              alt="OpenStreetMap"
-              fill
-              objectFit="contain"
-              layout="fill"
-            />
+        <div className="mt-1 flex flex-col gap-2">
+          <div className="flex items-center gap-3 rounded-xl border border-slate-200 p-3 dark:border-slate-700">
+            <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-lg">
+              <Image
+                src="/images/third-party/openstreetmap.png"
+                alt="OpenStreetMap"
+                fill
+                className="object-contain"
+              />
+            </div>
+            <div className="flex min-w-0 grow flex-col">
+              <h4 className="my-0 text-sm font-semibold text-slate-900 dark:text-white">
+                OpenStreetMap
+              </h4>
+              <Link href="https://www.openstreetmap.org" target="_blank">
+                https://www.openstreetmap.org
+              </Link>
+            </div>
           </div>
-          <div className="flex grow flex-col gap-1">
-            <h5 className="font-semibold">OpenStreetMap</h5>
-            <Link href="https://www.openstreetmap.org" target="_blank">
-              https://www.openstreetmap.org
-            </Link>
+          <div className="flex items-center gap-3 rounded-xl border border-slate-200 p-3 dark:border-slate-700">
+            <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-lg">
+              <Image
+                src="/images/third-party/openfreemap.jpg"
+                alt="OpenFreeMap"
+                fill
+                className="object-contain"
+              />
+            </div>
+            <div className="flex min-w-0 grow flex-col">
+              <h4 className="my-0 text-sm font-semibold text-slate-900 dark:text-white">
+                OpenFreeMap
+              </h4>
+              <Link href="https://openfreemap.org" target="_blank">
+                https://openfreemap.org
+              </Link>
+            </div>
           </div>
         </div>
-        <div className="flex w-fit items-center gap-4 rounded-md border border-slate-400 p-2">
-          <div className="relative h-10 w-10 shrink-0 overflow-hidden">
-            <Image
-              src="/images/third-party/openfreemap.jpg"
-              alt="OpenFreeMap"
-              fill
-              objectFit="contain"
-              layout="fill"
-            />
-          </div>
-          <div className="flex grow flex-col gap-1">
-            <h5 className="font-semibold">OpenFreeMap</h5>
-            <Link href="https://openfreemap.org" target="_blank">
-              https://openfreemap.org
-            </Link>
-          </div>
-        </div>
-      </div>
+      </section>
     </div>
   );
 }
