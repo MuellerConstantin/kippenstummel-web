@@ -9,6 +9,7 @@ import useLocate from "@/hooks/useLocate";
 import { useAppSelector } from "@/store";
 import { GeoCoordinates } from "@/lib/shared/types/geo";
 import { useRouter } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 
 interface FloatingMenuBottomNavigationProps {
   onRegister?: (position: GeoCoordinates) => void;
@@ -18,6 +19,7 @@ export function FloatingMenuBottomNavigation(
   props: FloatingMenuBottomNavigationProps,
 ) {
   const { onRegister } = props;
+  const t = useTranslations("FloatingMenuBottomNavigation");
   const locate = useLocate();
   const router = useRouter();
   const containerRef = useRef<HTMLDivElement>(null);
@@ -48,6 +50,8 @@ export function FloatingMenuBottomNavigation(
       >
         <button
           type="button"
+          aria-label={t("help")}
+          title={t("help")}
           onClick={() => router.push("/dialog/map/help")}
           className="flex cursor-pointer flex-col items-center justify-center rounded-l-2xl px-5 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-green-600 dark:hover:bg-slate-800"
         >
@@ -56,6 +60,8 @@ export function FloatingMenuBottomNavigation(
         <div className="flex items-center justify-center">
           <button
             type="button"
+            aria-label={t("register")}
+            title={t("register")}
             onClick={onRegisterCvm}
             className="flex h-12 w-12 cursor-pointer items-center justify-center rounded-full bg-green-600 font-medium hover:bg-green-700 focus-visible:ring-4 focus-visible:ring-green-300 focus-visible:outline-none dark:focus-visible:ring-green-800"
           >
@@ -68,6 +74,8 @@ export function FloatingMenuBottomNavigation(
         </div>
         <button
           type="button"
+          aria-label={t("settings")}
+          title={t("settings")}
           onClick={() => router.push("/dialog/map/settings")}
           className="flex cursor-pointer flex-col items-center justify-center rounded-r-2xl px-5 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-green-600 dark:hover:bg-slate-800"
         >

@@ -787,5 +787,10 @@
   },
   "ConfirmBottomNavigation": {
     "cancel": "Cancel"
+  },
+  "FloatingMenuBottomNavigation": {
+    "help": "Help",
+    "register": "Register machine",
+    "settings": "Map settings"
   }
 }

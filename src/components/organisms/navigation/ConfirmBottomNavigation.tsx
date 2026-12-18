@@ -12,23 +12,27 @@ export function ConfirmBottomNavigation(props: ConfirmBottomNavigationProps) {
   const t = useTranslations("ConfirmBottomNavigation");
 
   return (
-    <div className="shadow-float flex h-16 cursor-default gap-2 rounded-2xl bg-white p-2 text-sm font-medium dark:bg-slate-900">
-      <button
-        type="button"
-        onClick={() => onCancel?.()}
-        className="inline-flex h-12 cursor-pointer items-center gap-2 rounded-xl px-4 text-slate-700 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-green-600 dark:text-slate-200 dark:hover:bg-slate-800"
-      >
-        <X className="h-5 w-5" />
-        {t("cancel")}
-      </button>
-      <button
-        type="button"
-        onClick={() => onConfirm?.()}
-        className="inline-flex h-12 cursor-pointer items-center gap-2 rounded-xl bg-green-600 px-5 text-nowrap text-white hover:bg-green-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600"
-      >
-        <Check className="h-5 w-5" />
-        {confirmLabel}
-      </button>
+    <div className="h-16 w-full cursor-default">
+      <div className="shadow-float mx-auto grid h-full max-w-fit grid-cols-2 rounded-2xl bg-white text-slate-900 dark:bg-slate-900 dark:text-white">
+        <button
+          type="button"
+          aria-label={t("cancel")}
+          title={t("cancel")}
+          onClick={() => onCancel?.()}
+          className="group inline-flex cursor-pointer flex-col items-center justify-center rounded-l-2xl px-5 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-green-600 dark:hover:bg-slate-800"
+        >
+          <X className="h-6 w-6 text-red-600" />
+        </button>
+        <button
+          type="button"
+          aria-label={confirmLabel}
+          title={confirmLabel}
+          onClick={() => onConfirm?.()}
+          className="group inline-flex cursor-pointer flex-col items-center justify-center rounded-r-2xl px-5 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-green-600 dark:hover:bg-slate-800"
+        >
+          <Check className="h-6 w-6 text-green-600" />
+        </button>
+      </div>
     </div>
   );
 }
