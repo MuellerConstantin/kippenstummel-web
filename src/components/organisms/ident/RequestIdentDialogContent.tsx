@@ -7,6 +7,7 @@ import { Link } from "@/components/atoms/Link";
 import { TextField } from "@/components/atoms/TextField";
 import { Spinner } from "@/components/atoms/Spinner";
 import useApi from "@/hooks/useApi";
+import { RotateCcw } from "lucide-react";
 import { useAppDispatch } from "@/store";
 import identSlice from "@/store/slices/ident";
 
@@ -112,91 +113,87 @@ export function RequestIdentDialogContent({
   }, [fetchCaptcha]);
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-5">
       {formerIdentityRejected && (
-        <div className="flex flex-col items-center gap-1 text-center text-sm text-amber-500">
+        <div className="flex flex-col items-start gap-2 rounded-xl bg-amber-50 px-3 py-2.5 text-sm leading-snug text-amber-900 dark:bg-amber-950 dark:text-amber-200">
           <span>{t("formerIdentityRejected")}</span>
           {onSignOut && (
-            <Link
-              onPress={onSignOut}
-              variant="secondary"
-              className="!cursor-pointer !text-xs"
+            <button
+              type="button"
+              onClick={onSignOut}
+              className="cursor-pointer font-semibold underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-green-600"
             >
               {t("signOut")}
-            </Link>
+            </button>
           )}
         </div>
       )}
-      <div className="text-sm">{t("description")}</div>
-      <div className="flex justify-center">
+      <p className="my-0 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+        {t("description")}
+      </p>
+      <div className="relative flex h-32 w-full items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-800">
         {loading ? (
-          <div className="h-32 w-[80%] animate-pulse rounded-md bg-slate-200 dark:bg-slate-700" />
-        ) : error || submitError ? (
-          <div className="flex w-full flex-col items-center gap-2 text-center">
-            <div className="h-32 w-[80%] rounded-md bg-red-300 dark:bg-red-800" />
-            <span className="text-red-500">{error || submitError}</span>
-          </div>
+          <div className="h-full w-full animate-pulse bg-slate-200 dark:bg-slate-700" />
+        ) : error ? (
+          <span className="px-4 text-center text-sm text-red-600 dark:text-red-400">
+            {error}
+          </span>
         ) : (
-          <div className="flex w-full flex-col items-center gap-2">
-            {captcha && (
-              <div className="relative h-32 w-[80%]">
-                <Image
-                  src={captcha?.content || ""}
-                  alt="Captcha"
-                  fill
-                  className="object-contain"
-                />
-              </div>
-            )}
-            <div className="flex justify-center">
-              <Link
-                onPress={fetchCaptcha}
-                variant="secondary"
-                className="!cursor-pointer !text-xs"
-              >
-                {t("reload")}
-              </Link>
-            </div>
-            {submitError && (
-              <span className="text-sm text-red-500">
-                {error || submitError}
-              </span>
-            )}
-          </div>
+          captcha && (
+            <Image
+              src={captcha.content}
+              alt="Captcha"
+              fill
+              className="object-contain p-2"
+            />
+          )
         )}
+        <button
+          type="button"
+          aria-label={t("reload")}
+          onClick={fetchCaptcha}
+          disabled={loading || submitting}
+          className="absolute top-2 right-2 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-white/90 text-slate-600 shadow-sm transition-colors hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-green-600 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-slate-900/90 dark:text-slate-300 dark:hover:text-white"
+        >
+          <RotateCcw className="h-4 w-4" />
+        </button>
       </div>
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-2">
         <TextField
+          aria-label={t("captchaPlaceholder")}
           placeholder={t("captchaPlaceholder")}
           value={captchaSolution}
           onChange={setCaptchaSolution}
           isDisabled={loading || submitting}
         />
+        {submitError && (
+          <span className="text-sm text-red-600 dark:text-red-400">
+            {submitError}
+          </span>
+        )}
+      </div>
+      <div className="grid grid-cols-2 gap-2">
+        <Button
+          variant="secondary"
+          onPress={onCancel}
+          className="h-11 rounded-xl"
+        >
+          {t("cancel")}
+        </Button>
         <Button
           onPress={() => onSubmit()}
-          className="w-full"
+          className="flex h-11 items-center justify-center rounded-xl"
           isDisabled={loading || submitting || captchaSolution.length === 0}
         >
-          <div className="flex justify-center">
-            {submitting ? <Spinner /> : t("confirm")}
-          </div>
+          {submitting ? <Spinner /> : t("confirm")}
         </Button>
       </div>
-      <div className="text-xs">
+      <p className="my-0 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
         {t.rich("disclaimer", {
           tos: (chunks) => <Link href="/terms-of-service">{chunks}</Link>,
           pp: (chunks) => <Link href="/privacy-policy">{chunks}</Link>,
         })}
-      </div>
-      <div className="flex justify-center">
-        <Link
-          onPress={onCancel}
-          variant="secondary"
-          className="!cursor-pointer !text-xs"
-        >
-          {t("cancel")}
-        </Link>
-      </div>
+      </p>
     </div>
   );
 }

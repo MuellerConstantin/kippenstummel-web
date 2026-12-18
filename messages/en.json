@@ -603,7 +603,6 @@
   },
   "IdentityDialog": {
     "title": "Identity",
-    "close": "Close",
     "tabs": {
       "profile": "Profile",
       "account": "Account",

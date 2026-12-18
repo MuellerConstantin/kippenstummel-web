@@ -177,11 +177,13 @@ export function ProfileSection() {
 
   return (
     <div className="flex w-full flex-col items-center gap-4">
-      <div className="h-32 w-32 overflow-hidden rounded-full border-2 border-slate-200 bg-slate-100 dark:border-slate-600 dark:bg-slate-900">
+      <div className="h-24 w-24 overflow-hidden rounded-full bg-slate-100 ring-4 ring-slate-100 dark:bg-slate-800 dark:ring-slate-800">
         <IdentIcon value={identity || ""} />
       </div>
-      <div className="w-full space-y-2 rounded-md md:border md:border-slate-200 md:p-4 dark:md:border-slate-600">
-        <div className="font-semibold">{t("uniqueId")}</div>
+      <div className="flex w-full flex-col gap-2 rounded-xl border border-slate-200 p-4 dark:border-slate-700">
+        <div className="text-sm font-semibold text-slate-900 dark:text-white">
+          {t("uniqueId")}
+        </div>
         <div className="flex items-center gap-2">
           <TextField
             className="grow"
@@ -190,7 +192,9 @@ export function ProfileSection() {
           />
           <CopyButton text={identity || ""} disabled={!identity} />
         </div>
-        <div className="font-semibold">{t("displayName")}</div>
+        <div className="mt-2 text-sm font-semibold text-slate-900 dark:text-white">
+          {t("displayName")}
+        </div>
         <DisplayNameInput />
       </div>
     </div>

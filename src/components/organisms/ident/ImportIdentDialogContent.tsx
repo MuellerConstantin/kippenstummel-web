@@ -28,40 +28,39 @@ export function ImportIdentDialogContent({
   }, [router, token, onConfirm]);
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="text-sm">{t("description")}</div>
-      <div className="flex flex-col gap-4">
-        <TextField
-          placeholder={t("tokenPlaceholder")}
-          value={token}
-          onChange={setToken}
-          isDisabled={loading}
-        />
+    <div className="flex flex-col gap-5">
+      <p className="my-0 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+        {t("description")}
+      </p>
+      <TextField
+        aria-label={t("tokenPlaceholder")}
+        placeholder={t("tokenPlaceholder")}
+        value={token}
+        onChange={setToken}
+        isDisabled={loading}
+      />
+      <div className="grid grid-cols-2 gap-2">
+        <Button
+          variant="secondary"
+          onPress={onCancel}
+          className="h-11 rounded-xl"
+        >
+          {t("cancel")}
+        </Button>
         <Button
           onPress={() => onSubmit()}
-          className="w-full"
+          className="flex h-11 items-center justify-center rounded-xl"
           isDisabled={loading || token.length === 0}
         >
-          <div className="flex justify-center">
-            {loading ? <Spinner /> : t("confirm")}
-          </div>
+          {loading ? <Spinner /> : t("confirm")}
         </Button>
       </div>
-      <div className="text-xs">
+      <p className="my-0 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
         {t.rich("disclaimer", {
           tos: (chunks) => <Link href="/terms-of-service">{chunks}</Link>,
           pp: (chunks) => <Link href="/privacy-policy">{chunks}</Link>,
         })}
-      </div>
-      <div className="flex justify-center">
-        <Link
-          onPress={onCancel}
-          variant="secondary"
-          className="!cursor-pointer !text-xs"
-        >
-          {t("cancel")}
-        </Link>
-      </div>
+      </p>
     </div>
   );
 }

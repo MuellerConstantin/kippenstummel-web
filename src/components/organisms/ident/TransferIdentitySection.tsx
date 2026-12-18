@@ -150,7 +150,7 @@ export function TransferIdentitySection() {
         <div>
           <Button
             variant="secondary"
-            className="flex w-fit justify-center"
+            className="flex h-11 w-fit items-center justify-center rounded-xl"
             onPress={() => setHasRequestedTransfer(true)}
           >
             <span>{t("beginTransfer")}</span>
@@ -174,12 +174,12 @@ export function TransferIdentitySection() {
                 !error && (
                   <div className="flex w-full flex-col items-center gap-2">
                     {captcha && (
-                      <div className="relative h-32 w-[80%]">
+                      <div className="relative h-32 w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-800">
                         <Image
                           src={captcha?.content || ""}
                           alt="Captcha"
                           fill
-                          className="object-contain"
+                          className="object-contain p-2"
                         />
                       </div>
                     )}
@@ -234,7 +234,7 @@ export function TransferIdentitySection() {
                   <Button
                     type="submit"
                     variant="secondary"
-                    className="flex w-fit justify-center"
+                    className="flex h-11 w-fit items-center justify-center rounded-xl"
                     isDisabled={
                       !(props.isValid && props.dirty) || submitting || isLoading
                     }
@@ -270,7 +270,7 @@ export function TransferIdentitySection() {
             />
           </div>
           <div className="flex w-full flex-col items-center gap-8 md:flex-row md:justify-start">
-            <div className="flex aspect-square h-[192px] shrink-0 justify-center overflow-hidden rounded-3xl border border-slate-400">
+            <div className="flex aspect-square h-[192px] shrink-0 justify-center overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-700">
               <ReactQRCode
                 value={`${window.location.protocol}//${window.location.host}/transfer?token=${token}`}
                 size={192}

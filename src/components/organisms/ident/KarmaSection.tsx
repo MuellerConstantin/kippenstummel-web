@@ -34,30 +34,31 @@ export function KarmaSection() {
 
   return (
     <div className="flex w-full flex-col gap-4">
-      <div className="text-sm">{t("description")}</div>
-      <div className="flex flex-col gap-1">
-        <div className="flex items-center justify-between gap-2">
-          <div>{t("myKarma")}</div>
-          {meIsLoading ? (
-            <div className="h-5 w-12 animate-pulse truncate rounded-lg bg-slate-300 dark:bg-slate-700" />
-          ) : meError ? (
-            <div className="h-5 w-12 truncate rounded-lg bg-red-300 dark:bg-red-800" />
-          ) : (
-            meData && (
-              <div className="w-fit truncate rounded-lg bg-green-600 p-1 text-xs text-white">
-                {meData.karma >= 0 ? `+${meData.karma}` : meData.karma}
-              </div>
-            )
-          )}
+      <p className="my-0 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+        {t("description")}
+      </p>
+      <div className="flex items-center justify-between gap-2 rounded-xl bg-slate-50 px-4 py-3 dark:bg-slate-800">
+        <div className="text-sm font-medium text-slate-700 dark:text-slate-200">
+          {t("myKarma")}
         </div>
-        <hr className="border-slate-400 dark:border-gray-700" />
+        {meIsLoading ? (
+          <div className="h-7 w-12 animate-pulse rounded-lg bg-slate-200 dark:bg-slate-700" />
+        ) : meError ? (
+          <div className="h-7 w-12 rounded-lg bg-red-200 dark:bg-red-900" />
+        ) : (
+          meData && (
+            <div className="text-2xl leading-7 font-semibold text-green-700 tabular-nums dark:text-green-500">
+              {meData.karma >= 0 ? `+${meData.karma}` : meData.karma}
+            </div>
+          )
+        )}
       </div>
       {isLoading ? (
-        <ul className="divide-y divide-gray-200 rounded-md border border-slate-400 bg-white dark:divide-gray-700 dark:border-gray-700 dark:bg-gray-800">
+        <ul className="my-0 list-none divide-y divide-slate-100 overflow-hidden rounded-xl border border-slate-200 p-0 dark:divide-slate-800 dark:border-slate-700">
           {Array.from(Array(5).keys()).map((key) => (
             <li
               key={key}
-              className="flex items-center justify-between px-2 py-1"
+              className="flex items-center justify-between px-3 py-2"
             >
               <div className="h-5 w-10 animate-pulse rounded-lg bg-slate-300 dark:bg-slate-700" />
               <div className="flex flex-col items-end gap-1">
@@ -68,11 +69,11 @@ export function KarmaSection() {
           ))}
         </ul>
       ) : error ? (
-        <ul className="divide-y divide-gray-200 rounded-md border border-slate-400 bg-white dark:divide-gray-700 dark:border-gray-700 dark:bg-gray-800">
+        <ul className="my-0 list-none divide-y divide-slate-100 overflow-hidden rounded-xl border border-slate-200 p-0 dark:divide-slate-800 dark:border-slate-700">
           {Array.from(Array(5).keys()).map((key) => (
             <li
               key={key}
-              className="flex items-center justify-between px-2 py-1"
+              className="flex items-center justify-between px-3 py-2"
             >
               <div className="h-5 w-10 rounded-lg bg-red-300 dark:bg-red-800" />
               <div className="flex flex-col items-end gap-1">
@@ -84,11 +85,11 @@ export function KarmaSection() {
         </ul>
       ) : data && data.content.length > 0 ? (
         <div className="flex flex-col gap-4">
-          <ul className="divide-y divide-gray-200 rounded-md border border-slate-400 bg-white dark:divide-gray-700 dark:border-gray-700 dark:bg-gray-800">
+          <ul className="my-0 list-none divide-y divide-slate-100 overflow-hidden rounded-xl border border-slate-200 p-0 dark:divide-slate-800 dark:border-slate-700">
             {data.content.map((event, index) => (
               <li
                 key={index}
-                className="flex items-center justify-between gap-4 px-2 py-1"
+                className="flex items-center justify-between gap-4 px-3 py-2"
               >
                 <div
                   className={`shrink-0 font-semibold ${
@@ -113,7 +114,7 @@ export function KarmaSection() {
                       ),
                     })}
                   </span>
-                  <span className="text-xs text-gray-500">
+                  <span className="text-xs text-slate-500 dark:text-slate-400">
                     {new Date(event.occurredAt).toLocaleString()}
                   </span>
                 </div>
@@ -128,7 +129,9 @@ export function KarmaSection() {
           />
         </div>
       ) : (
-        <div className="text-center text-sm">{t("noEvents")}</div>
+        <div className="rounded-xl border border-dashed border-slate-200 px-4 py-6 text-center text-sm text-slate-500 dark:border-slate-700 dark:text-slate-400">
+          {t("noEvents")}
+        </div>
       )}
     </div>
   );

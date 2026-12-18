@@ -22,8 +22,10 @@ export function SignOutSection({ close }: SignOutSectionProps) {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex flex-col gap-4 rounded-md border border-red-500 p-4">
-        <div className="text-sm">{t("description")}</div>
+      <div className="flex flex-col gap-4 rounded-xl border border-red-200 bg-red-50/60 p-4 dark:border-red-900 dark:bg-red-950/40">
+        <p className="my-0 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+          {t("description")}
+        </p>
         <div className="flex flex-col gap-4">
           <Checkbox
             isSelected={signOutConfirmed}
@@ -34,7 +36,7 @@ export function SignOutSection({ close }: SignOutSectionProps) {
           </Checkbox>
           <Button
             isDisabled={!signOutConfirmed}
-            className="w-fit"
+            className="h-11 w-fit rounded-xl"
             variant="secondary"
             onPress={onSignOut}
           >

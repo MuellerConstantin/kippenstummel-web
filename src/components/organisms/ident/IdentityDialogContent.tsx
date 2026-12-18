@@ -15,7 +15,9 @@ function ProfileTab() {
   return (
     <div className="flex w-full flex-col items-center gap-4">
       <div className="w-full space-y-2">
-        <h2 className="text-base font-bold">{t("profile.title")}</h2>
+        <h2 className="my-0 text-sm font-semibold text-slate-900 dark:text-white">
+          {t("profile.title")}
+        </h2>
         <ProfileSection />
       </div>
     </div>
@@ -32,11 +34,13 @@ function AccountTab({ close }: AccountTabProps) {
   return (
     <div className="flex w-full flex-col items-center gap-6">
       <div className="w-full space-y-2">
-        <h2 className="text-base font-bold">{t("transfer.title")}</h2>
+        <h2 className="my-0 text-sm font-semibold text-slate-900 dark:text-white">
+          {t("transfer.title")}
+        </h2>
         <TransferIdentitySection />
       </div>
       <div className="w-full space-y-2">
-        <h2 className="text-base font-bold text-red-500">
+        <h2 className="my-0 text-sm font-semibold text-red-600 dark:text-red-400">
           {t("signOut.title")}
         </h2>
         <SignOutSection close={close} />
@@ -51,7 +55,9 @@ function KarmaTab() {
   return (
     <div className="flex w-full flex-col items-center gap-4">
       <div className="w-full space-y-2">
-        <h2 className="text-base font-bold">{t("karma.title")}</h2>
+        <h2 className="my-0 text-sm font-semibold text-slate-900 dark:text-white">
+          {t("karma.title")}
+        </h2>
         <KarmaSection />
       </div>
     </div>
