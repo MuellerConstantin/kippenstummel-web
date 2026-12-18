@@ -115,7 +115,7 @@ function HomeContent() {
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <HomeHero slogan={t("slogan")} />
+      <HomeHero slogan={t("slogan")} description={t("heroDescription")} />
       <div className="mx-auto my-8 flex max-w-[80rem] flex-col items-center gap-12 p-4">
         <section className="flex flex-col items-center gap-10 p-4 text-slate-800 dark:text-white">
           <div className="max-w-[40rem] space-y-4">

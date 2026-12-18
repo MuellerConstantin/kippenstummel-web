@@ -95,7 +95,8 @@
     },
     "regions": {
       "title": "Cigarette vending machines in selected cities"
-    }
+    },
+    "heroDescription": "The community map of cigarette vending machines in Germany, Austria and Switzerland. Free, anonymous and maintained by smokers."
   },
   "MapPage": {
     "meta": {
@@ -768,7 +769,6 @@
   "JumbotronCta": {
     "gettingStarted": "Find a cigarette vending machine now!",
     "install": {
-      "or": "or",
       "button": "Add to Home Screen",
       "tooltip": "Save this app on your device for quick and easy access."
     }

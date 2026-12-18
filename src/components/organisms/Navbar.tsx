@@ -47,11 +47,11 @@ const navbar = tv({
   variants: {
     variant: {
       bar: {
-        root: "border-b border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-900",
-        inner: "px-4 py-3",
-        logo: "sm:h-9",
-        wordmark: "text-xl",
-        link: "hover:bg-slate-200/70 aria-[current=page]:bg-slate-200/70 dark:hover:bg-slate-800 dark:aria-[current=page]:bg-slate-800",
+        root: "border-b border-slate-200/80 bg-white/85 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/85",
+        inner: "mx-auto max-w-[80rem] px-4 py-2",
+        logo: "sm:h-7",
+        wordmark: "text-lg",
+        link: "hover:bg-slate-100 aria-[current=page]:bg-slate-100 dark:hover:bg-slate-800 dark:aria-[current=page]:bg-slate-800",
       },
       floating: {
         root: "bg-white dark:bg-slate-900",

@@ -36,7 +36,7 @@ export function StackTemplate({
 
   return (
     <div className="flex h-full min-h-[100dvh] flex-col">
-      <header>
+      <header className="sticky top-0 z-40">
         <Navbar />
         <MessageBannerCarousel messages={messages} />
       </header>
