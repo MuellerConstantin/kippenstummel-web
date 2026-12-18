@@ -22,7 +22,7 @@ interface PhoneMockupProps {
 function PhoneMockup({ lightSrc, darkSrc, className }: PhoneMockupProps) {
   return (
     <figure
-      className={`absolute rounded-[2.3rem] bg-[#1d4721] p-[2%] shadow-[0_1.5rem_3rem_-1.5rem_rgb(0_0_0/0.4)] dark:bg-[#0f2a12] ${className ?? ""}`}
+      className={`absolute rounded-[2.3rem] bg-slate-700 p-[2%] shadow-[0_1.5rem_3rem_-1.5rem_rgb(0_0_0/0.4)] dark:bg-slate-950 ${className ?? ""}`}
     >
       <div className="relative flex aspect-[430/932] w-full flex-col overflow-hidden rounded-[2.1rem] bg-white text-slate-900 dark:bg-slate-900 dark:text-white">
         <div className="flex h-[6.33%] shrink-0 items-center justify-center">

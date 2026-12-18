@@ -47,7 +47,7 @@ const navbar = tv({
   variants: {
     variant: {
       bar: {
-        root: "border-b border-slate-200/80 bg-white/85 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/85",
+        root: "border-b border-slate-200/80 bg-white dark:border-slate-800 dark:bg-slate-900",
         inner: "mx-auto max-w-[80rem] px-4 py-2",
         logo: "sm:h-7",
         wordmark: "text-lg",
@@ -214,7 +214,7 @@ export function NavbarUnauthenticatedOptionsMenu() {
   const navigate = useNavigateAndClose();
 
   return (
-    <Popover className={optionsPopover}>
+    <Popover placement="bottom end" className={optionsPopover}>
       <div className="flex flex-col gap-1 p-2">
         <div className="flex flex-col gap-3 px-2.5 pt-2 pb-3">
           <p className="my-0 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
@@ -271,7 +271,7 @@ function NavbarAuthenticatedOptionsMenu() {
   const [username, suffix] = data?.displayName?.split("#") ?? [];
 
   return (
-    <Popover className={optionsPopover}>
+    <Popover placement="bottom end" className={optionsPopover}>
       <div className="relative h-16 bg-[#5bc15c] dark:bg-[#267528]">
         <div
           aria-hidden="true"
