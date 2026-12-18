@@ -267,7 +267,7 @@ export function CvmInfoDialogContent(props: CvmInfoDialogContentProps) {
 
         <section className="flex flex-col gap-4 pt-6">
           <div className="flex items-end gap-3">
-            <span className="text-5xl leading-none font-semibold tracking-tight tabular-nums">
+            <span className="text-4xl leading-none font-semibold tracking-tight tabular-nums">
               {props.cvm.score > 0 ? `+${props.cvm.score}` : props.cvm.score}
             </span>
             <span className="flex flex-col pb-0.5">
