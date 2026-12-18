@@ -14,24 +14,37 @@ interface PhoneMockupProps {
   className?: string;
 }
 
+/**
+ * The screenshots are taken at an iPhone's usable height (430 × 839 pt), so
+ * the frame adds the status bar and home indicator around them instead of
+ * letting the rounded screen corners clip the app.
+ */
 function PhoneMockup({ lightSrc, darkSrc, className }: PhoneMockupProps) {
   return (
     <figure
-      className={`absolute aspect-[0.4614] rounded-[2.25rem] bg-slate-900 p-1.5 shadow-[0_2rem_4rem_-1.5rem_rgb(0_0_0/0.45)] ring-1 ring-black/10 ${className ?? ""}`}
+      className={`absolute rounded-[2.3rem] bg-[#1d4721] p-[2%] shadow-[0_1.5rem_3rem_-1.5rem_rgb(0_0_0/0.4)] dark:bg-[#0f2a12] ${className ?? ""}`}
     >
-      <div className="h-full w-full overflow-hidden rounded-[1.85rem] bg-white dark:bg-slate-800">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          className="h-full w-full object-cover dark:hidden"
-          src={lightSrc}
-          alt="Mockup"
-        />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          className="hidden h-full w-full object-cover dark:block"
-          src={darkSrc}
-          alt="Mockup"
-        />
+      <div className="relative flex aspect-[430/932] w-full flex-col overflow-hidden rounded-[2.1rem] bg-white text-slate-900 dark:bg-slate-900 dark:text-white">
+        <div className="flex h-[6.33%] shrink-0 items-center justify-center">
+          <span className="h-[45%] w-[26%] rounded-full bg-slate-900/85" />
+        </div>
+        <div className="relative min-h-0 grow">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            className="absolute inset-0 h-full w-full object-cover dark:hidden"
+            src={lightSrc}
+            alt="Mockup"
+          />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            className="absolute inset-0 hidden h-full w-full object-cover dark:block"
+            src={darkSrc}
+            alt="Mockup"
+          />
+        </div>
+        <div className="flex h-[3.65%] shrink-0 items-center justify-center">
+          <span className="h-[0.15rem] w-[34%] rounded-full bg-current opacity-30" />
+        </div>
       </div>
     </figure>
   );
