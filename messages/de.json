@@ -12,25 +12,25 @@
     },
     "slogan": "Zigarettenautomaten in deiner Nähe finden.",
     "features": {
-      "slogan": "Finden den nächsten Zigarettenautomaten in deiner Nähe",
+      "slogan": "Finde den nächsten Zigarettenautomaten in deiner Nähe",
       "title": "Die Zigarettenautomatenkarte deiner Wahl",
-      "description": "Mit Hilfe unserer Dienste findest du den nächsten Zigarattenautomaten schnell und einfach. Aktuellen Standort ermitteln, optionen anzeigen lassen und loslegen. Community gestützt, von Rauchern für Raucher.",
+      "description": "Mit Hilfe unserer Dienste findest du den nächsten Zigarettenautomaten schnell und einfach. Aktuellen Standort ermitteln, Optionen anzeigen lassen und loslegen. Community-gestützt, von Rauchern für Raucher.",
       "items": {
         "simple": {
           "title": "Einfach & kostenlos",
-          "description": "Unsere Dienste sind vollkommen kostenfrei und einfach zu bedienen. Keine Registrierung erforderlich."
+          "description": "Kostenlos und ohne Registrierung. Karte öffnen, Standort freigeben, loslegen."
         },
         "current": {
           "title": "Aktuell & umfassend",
-          "description": "Unsere Dienste haben den Anspruch auf top aktuelle Daten. Die Daten werden regelmäßig aktualisiert und auf Korrektheit geprüft."
+          "description": "Die Community bestätigt Automaten laufend und meldet, was nicht mehr stimmt."
         },
         "community": {
           "title": "Selbstregulierend",
-          "description": "Unsere Dienste sind Community gestützt. Ortsangaben werden durch die Community aktuell gehalten und verifiziert."
+          "description": "Karma und Bewertungen sorgen dafür, dass falsche Einträge von selbst aussortiert werden."
         },
         "device": {
           "title": "Geräteunabhängig",
-          "description": "Die Anwendung lässt sich plattformunabhängig auf jeden Gerät nutzen. Darüber hinaus kann die Anwendung auf vielen verschiedenen Plattformen nativ installiert werden."
+          "description": "Läuft im Browser auf jedem Gerät und lässt sich als App installieren."
         }
       }
     },
@@ -41,11 +41,11 @@
     "leaderboard": {
       "title": "Leaderboard",
       "description": "Sammle Karma durch aktive Teilnahme und sichere dir einen Platz im Leaderboard. Je mehr du beiträgst, desto höher steigst du im Ranking.",
-      "completeList": "Vollständige Leaderboard Liste"
+      "completeList": "Vollständiges Leaderboard"
     },
     "faq": {
       "title": "Häufig gestellte Fragen",
-      "description": "Deine Frage ist unbeantwortet geblieben oder du hast Verbesserungsvorschläge? Melde dich via <link>Email</link> direkt an unsere Entwickler.",
+      "description": "Deine Frage ist unbeantwortet geblieben oder du hast Verbesserungsvorschläge? Melde dich per <link>E-Mail</link> direkt bei unseren Entwicklern.",
       "items": {
         "1": {
           "question": "Was ist Kippenstummel?",
@@ -96,7 +96,10 @@
     "regions": {
       "title": "Zigarettenautomaten in ausgewählten Städten"
     },
-    "heroDescription": "Die Community-Karte für Zigarettenautomaten in Deutschland, Österreich und der Schweiz. Kostenlos, anonym und von Rauchern gepflegt."
+    "heroDescription": "Die Community-Karte für Zigarettenautomaten in Deutschland, Österreich und der Schweiz. Kostenlos, anonym und von Rauchern gepflegt.",
+    "support": {
+      "description": "Kippenstummel ist kostenlos. Wenn dir die Karte hilft, freuen wir uns über eine kleine Unterstützung."
+    }
   },
   "MapPage": {
     "meta": {

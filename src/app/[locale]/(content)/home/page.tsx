@@ -1,5 +1,4 @@
 import { useMemo } from "react";
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import {
@@ -25,21 +24,47 @@ interface FeatureItemProps {
 
 function FeatureItem({ title, description, icon: Icon }: FeatureItemProps) {
   return (
-    <div className="group relative flex gap-6 rounded-2xl border border-slate-200/60 bg-gradient-to-br from-white to-slate-100 p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_40px_-10px_rgba(34,197,94,0.35)] hover:shadow-xl dark:border-slate-800 dark:from-slate-900 dark:to-slate-950">
-      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-green-100 text-green-600 transition-all duration-300 group-hover:bg-green-600 group-hover:text-white dark:bg-green-900/40">
-        <Icon className="h-6 w-6 transition-transform duration-300 group-hover:scale-110" />
+    <div className="flex flex-col gap-3">
+      <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-green-50 text-green-700 dark:bg-green-900/40 dark:text-green-400">
+        <Icon className="h-5 w-5" />
       </div>
-      <div className="space-y-2">
-        <div className="text-lg font-semibold tracking-tight text-slate-900 dark:text-white">
-          {title}
-        </div>
-        <div className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-          {description}
-        </div>
-      </div>
+      <h3 className="my-0 text-base font-semibold text-slate-900 dark:text-white">
+        {title}
+      </h3>
+      <p className="my-0 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+        {description}
+      </p>
     </div>
   );
 }
+
+interface SectionHeaderProps {
+  title: string;
+  eyebrow?: string;
+  children?: React.ReactNode;
+}
+
+function SectionHeader({ title, eyebrow, children }: SectionHeaderProps) {
+  return (
+    <div className="flex max-w-2xl flex-col gap-3">
+      {eyebrow && (
+        <p className="my-0 text-sm font-semibold text-green-700 dark:text-green-400">
+          {eyebrow}
+        </p>
+      )}
+      <h2 className="my-0 text-3xl font-bold tracking-tight text-balance text-slate-900 sm:text-4xl dark:text-white">
+        {title}
+      </h2>
+      {children && (
+        <p className="my-0 leading-relaxed text-slate-600 dark:text-slate-300">
+          {children}
+        </p>
+      )}
+    </div>
+  );
+}
+
+const sectionInner = "mx-auto w-full max-w-[80rem] px-6 py-16 sm:py-20";
 
 function HomeContent() {
   const t = useTranslations("HomePage");
@@ -116,18 +141,15 @@ function HomeContent() {
         }}
       />
       <HomeHero slogan={t("slogan")} description={t("heroDescription")} />
-      <div className="mx-auto my-8 flex max-w-[80rem] flex-col items-center gap-12 p-4">
-        <section className="flex flex-col items-center gap-10 p-4 text-slate-800 dark:text-white">
-          <div className="max-w-[40rem] space-y-4">
-            <div className="text-center text-lg font-semibold text-green-600">
-              {t("features.slogan")}
-            </div>
-            <h4 className="text-center text-2xl font-bold">
-              {t("features.title")}
-            </h4>
-            <div className="text-center">{t("features.description")}</div>
-          </div>
-          <div className="grid w-full max-w-[60rem] grid-cols-1 gap-8 md:grid-cols-2">
+      <section>
+        <div className={sectionInner}>
+          <SectionHeader
+            eyebrow={t("features.slogan")}
+            title={t("features.title")}
+          >
+            {t("features.description")}
+          </SectionHeader>
+          <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {features.map((feature) => (
               <FeatureItem
                 key={feature.title}
@@ -137,7 +159,7 @@ function HomeContent() {
               />
             ))}
           </div>
-          <div className="max-w-[40rem] pt-4 text-center text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-12 mb-0 border-t border-slate-200 pt-6 text-xs leading-relaxed text-slate-500 dark:border-slate-700 dark:text-slate-400">
             {t.rich("banner.description", {
               link1: (chunks) => (
                 <Link
@@ -158,65 +180,50 @@ function HomeContent() {
                 </Link>
               ),
             })}
+          </p>
+        </div>
+      </section>
+      <section className="bg-slate-50 dark:bg-slate-900/50">
+        <div
+          className={`${sectionInner} grid items-start gap-10 lg:grid-cols-[2fr_3fr] lg:gap-16`}
+        >
+          <div className="flex flex-col items-start gap-8">
+            <SectionHeader title={t("leaderboard.title")}>
+              {t("leaderboard.description")}
+            </SectionHeader>
+            <Link
+              href="/leaderboard"
+              className="flex w-fit items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium !text-slate-700 transition hover:bg-slate-50 hover:no-underline dark:border-slate-700 dark:bg-slate-900 dark:!text-slate-200 dark:hover:bg-slate-800"
+            >
+              <Trophy className="h-4 w-4" />
+              {t("leaderboard.completeList")}
+            </Link>
           </div>
-        </section>
-        <section className="flex flex-col items-center gap-10 p-4 text-slate-800 dark:text-white">
+          <Leaderboard />
+        </div>
+      </section>
+      <section className="bg-[#5bc15c] dark:bg-[#267528]">
+        <div className="mx-auto flex w-full max-w-[80rem] flex-col items-start justify-between gap-6 px-6 py-10 sm:flex-row sm:items-center">
+          <p className="my-0 max-w-2xl text-lg leading-relaxed font-medium text-white">
+            {t("support.description")}
+          </p>
           <DonateButton />
-        </section>
-        <section className="flex w-full flex-col items-center gap-10 p-4 text-slate-800 dark:text-white">
-          <div className="flex max-w-[40rem] flex-col items-center space-y-4">
-            <div className="flex items-center gap-1">
-              <div className="relative h-8 w-8 overflow-hidden">
-                <Image
-                  src="/icons/laurel-branch-left.svg"
-                  alt="Laurel Branch Left"
-                  fill
-                  objectFit="contain"
-                  layout="fill"
-                />
-              </div>
-              <h4 className="text-center text-2xl font-bold">
-                {t("leaderboard.title")}
-              </h4>
-              <div className="relative h-8 w-8 overflow-hidden">
-                <Image
-                  src="/icons/laurel-branch-right.svg"
-                  alt="Laurel Branch Left"
-                  fill
-                  objectFit="contain"
-                  layout="fill"
-                />
-              </div>
-            </div>
-            <div className="text-center">{t("leaderboard.description")}</div>
-          </div>
-          <div className="w-full max-w-[60rem] space-y-4">
-            <div className="rounded-xl shadow-md">
-              <Leaderboard />
-            </div>
-            <div>
-              <Link
-                href="/leaderboard"
-                className="pressed:bg-green-800 flex w-fit cursor-pointer items-center gap-2 rounded-lg border border-black/10 bg-green-600 px-5 py-2 text-center text-sm text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.1)] transition hover:bg-green-700 hover:no-underline dark:border-white/10 dark:text-white dark:shadow-none"
-              >
-                <Trophy className="h-4 w-4" />
-                {t("leaderboard.completeList")}
-              </Link>
-            </div>
-          </div>
-        </section>
-        <section className="flex w-full flex-col items-center gap-10 p-4 text-slate-800 dark:text-white">
-          <div className="max-w-[40rem] space-y-4">
-            <h4 className="text-center text-2xl font-bold">{t("faq.title")}</h4>
-            <div className="text-center">
+        </div>
+      </section>
+      <section className="text-slate-800 dark:text-white">
+        <div
+          className={`${sectionInner} grid items-start gap-10 lg:grid-cols-[2fr_3fr] lg:gap-16`}
+        >
+          <div>
+            <SectionHeader title={t("faq.title")}>
               {t.rich("faq.description", {
                 link: (chunks) => (
                   <Link href="mailto:info@mueller-constantin.de">{chunks}</Link>
                 ),
               })}
-            </div>
+            </SectionHeader>
           </div>
-          <div className="flex w-full max-w-[60rem] flex-col gap-6">
+          <div className="flex flex-col gap-3">
             <FaqItem
               id="faq-1"
               question={t("faq.items.1.question")}
@@ -294,26 +301,24 @@ function HomeContent() {
               answer={t("faq.items.11.answer")}
             />
           </div>
-        </section>
-        <section className="flex w-full flex-col items-center gap-10 p-4 text-slate-800 dark:text-white">
-          <div className="max-w-[40rem] space-y-4">
-            <h4 className="text-center text-2xl font-bold">
-              {t("regions.title")}
-            </h4>
-          </div>
-          <div className="mx-auto grid max-w-[40rem] grid-cols-2 gap-4 sm:grid-cols-4">
+        </div>
+      </section>
+      <section className="bg-slate-50 dark:bg-slate-900/50">
+        <div className={sectionInner}>
+          <SectionHeader title={t("regions.title")} />
+          <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {TOP_REGIONS.map((region) => (
               <Link
                 key={region.slug}
                 href={`/cvms/region/${region.slug}`}
-                className="h-fit w-fit rounded-lg bg-green-600/10 px-2 py-1 text-center text-sm font-medium text-green-600 transition hover:bg-green-600 hover:text-white hover:no-underline dark:bg-green-400/10 dark:text-green-400 dark:text-slate-300"
+                className="truncate rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-center text-sm font-medium !text-slate-700 transition hover:border-green-600 hover:!text-green-700 hover:no-underline dark:border-slate-700 dark:bg-slate-900 dark:!text-slate-200 dark:hover:border-green-500 dark:hover:!text-green-400"
               >
                 {region.name}
               </Link>
             ))}
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
     </div>
   );
 }

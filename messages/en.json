@@ -18,19 +18,19 @@
       "items": {
         "simple": {
           "title": "Simple & free",
-          "description": "Our services are completely free and easy to use. No registration required."
+          "description": "Free and no sign-up. Open the map, share your location, go."
         },
         "current": {
           "title": "Current & comprehensive",
-          "description": "Our services are committed to providing the most up-to-date information. The data is regularly updated and checked for validity."
+          "description": "The community keeps confirming machines and reports what is no longer right."
         },
         "community": {
           "title": "Self-regulating",
-          "description": "Our services are community-driven. Location information is kept up-to-date and verified by the community."
+          "description": "Karma and votes make sure wrong entries get sorted out on their own."
         },
         "device": {
           "title": "Device independent",
-          "description": "The application can be used on any device, regardless of platform. Furthermore, the application can be installed natively on many different platforms."
+          "description": "Runs in the browser on any device and installs as an app."
         }
       }
     },
@@ -41,7 +41,7 @@
     "leaderboard": {
       "title": "Leaderboard",
       "description": "Earn karma through active participation and secure your place on the leaderboard. The more you contribute, the higher you'll climb in the ranking.",
-      "completeList": "Complete leaderboard list"
+      "completeList": "Full leaderboard"
     },
     "faq": {
       "title": "Frequently Asked Questions",
@@ -96,7 +96,10 @@
     "regions": {
       "title": "Cigarette vending machines in selected cities"
     },
-    "heroDescription": "The community map of cigarette vending machines in Germany, Austria and Switzerland. Free, anonymous and maintained by smokers."
+    "heroDescription": "The community map of cigarette vending machines in Germany, Austria and Switzerland. Free, anonymous and maintained by smokers.",
+    "support": {
+      "description": "Kippenstummel is free. If the map helps you, we appreciate a small contribution."
+    }
   },
   "MapPage": {
     "meta": {
