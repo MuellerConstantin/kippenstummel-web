@@ -6,9 +6,9 @@ export type LeaderboardState = "loading" | "error" | "ready";
 
 /** Tints for the first three places, shared by the list and the podium. */
 export const PODIUM_TINTS = [
-  "bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-400",
-  "bg-slate-200 text-slate-600 dark:bg-slate-500/20 dark:text-slate-300",
-  "bg-orange-100 text-orange-700 dark:bg-orange-500/15 dark:text-orange-400",
+  "bg-yellow-400 text-yellow-950",
+  "bg-slate-300 text-slate-800",
+  "bg-[#b06a35] text-white",
 ] as const;
 
 export const leaderboardListClass =

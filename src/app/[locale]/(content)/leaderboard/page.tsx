@@ -27,11 +27,7 @@ interface PodiumCardProps {
   state: LeaderboardState;
 }
 
-const podiumRings = [
-  "ring-amber-300 dark:ring-amber-500/60",
-  "ring-slate-300 dark:ring-slate-500/60",
-  "ring-orange-300 dark:ring-orange-500/60",
-];
+const podiumRings = ["ring-yellow-400", "ring-slate-300", "ring-[#b06a35]"];
 
 function PodiumCard({ place, member, state }: PodiumCardProps) {
   const isReady = state === "ready";
