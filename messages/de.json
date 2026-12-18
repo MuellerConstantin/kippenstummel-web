@@ -455,8 +455,8 @@
   },
   "Notifications": {
     "cvmRegistered": {
-      "title": "Meldung gesendet",
-      "description": "Deine Meldung wurde gesendet. Vielen Dank!"
+      "title": "Automat eingetragen",
+      "description": "Danke für deinen Beitrag!"
     },
     "cvmRegisterFailed": {
       "title": "Meldung fehlgeschlagen",
@@ -467,8 +467,8 @@
       "description": "Du scheinst fleißiger zu sein als unsere Server es erlauben. Gönn dir 'ne Pause - versuch's in ein paar Minuten nochmal. <link>Mehr Informationen</link>"
     },
     "cvmRepositioned": {
-      "title": "Neupositionierung eingereicht",
-      "description": "Deine Neupositionierung wurde eingereicht. Vielen Dank!"
+      "title": "Neue Position eingereicht",
+      "description": "Danke für deinen Beitrag!"
     },
     "cvmRepositionFailed": {
       "title": "Neupositionierung fehlgeschlagen",
@@ -480,18 +480,18 @@
     },
     "cvmVoted": {
       "title": "Abgestimmt",
-      "description": "Vielen Dank!"
+      "description": "Danke für deine Stimme!"
     },
     "cvmVoteFailed": {
       "title": "Abstimmung fehlgeschlagen",
       "description": "Es gab einen Fehler beim Senden deiner Abstimmung."
     },
     "cvmReported": {
-      "title": "Befund gemeldet",
-      "description": "Der Automat wurde gemeldet, wir kümmern uns um die Störung."
+      "title": "Störung gemeldet",
+      "description": "Danke, wir kümmern uns darum."
     },
     "cvmReportFailed": {
-      "title": "Meldung fehlschlagen",
+      "title": "Meldung fehlgeschlagen",
       "description": "Es gab einen Fehler beim Melden des Automaten."
     },
     "locationDeterminationFailed": {
@@ -514,7 +514,7 @@
     },
     "identityTransfered": {
       "title": "Identität übertragen",
-      "description": "Deine Identität wurde erfolgreich übertragen."
+      "description": "Deine Identität wurde übertragen."
     },
     "cvmOutOfReach": {
       "title": "Interaktion nicht möglich",
@@ -538,7 +538,7 @@
     },
     "installRequest": {
       "title": "Jetzt die App installieren!",
-      "description": "Den nächsten Zigarettenautomaten jetzt noch schneller finde. Die App installieren und loslegen.",
+      "description": "Den nächsten Zigarettenautomaten noch schneller finden. Installier die App und leg los.",
       "install": "App installieren"
     }
   },

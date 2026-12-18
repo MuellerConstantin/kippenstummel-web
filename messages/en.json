@@ -455,11 +455,11 @@
   },
   "Notifications": {
     "cvmRegistered": {
-      "title": "Reported",
-      "description": "Your report has been sent. Thanks for your help!"
+      "title": "Machine added",
+      "description": "Thanks for contributing!"
     },
     "cvmRegisterFailed": {
-      "title": "Report Failed",
+      "title": "Report failed",
       "description": "There was an error submitting your report."
     },
     "cvmRegisterThrottled": {
@@ -467,12 +467,12 @@
       "description": "You're more eager than our servers can handle. Take a short break and try again in a bit. <link>More info</link>"
     },
     "cvmRepositioned": {
-      "title": "Repositioned",
-      "description": "Your report has been sent. Thanks for your help!"
+      "title": "New position submitted",
+      "description": "Thanks for contributing!"
     },
     "cvmRepositionFailed": {
-      "title": "Reposition Failed",
-      "description": "There was an error submitting your report."
+      "title": "Repositioning failed",
+      "description": "There was an error submitting the new position."
     },
     "cvmRepositionThrottled": {
       "title": "Slow down, champ",
@@ -483,12 +483,12 @@
       "description": "Thanks for your vote!"
     },
     "cvmVoteFailed": {
-      "title": "Vote Failed",
+      "title": "Vote failed",
       "description": "There was an error submitting your vote."
     },
     "cvmReported": {
-      "title": "Report sent",
-      "description": "The machine has been reported and we are taking care of the problem."
+      "title": "Issue reported",
+      "description": "Thanks, we'll take care of it."
     },
     "cvmReportFailed": {
       "title": "Report failed",
@@ -513,8 +513,8 @@
       }
     },
     "identityTransfered": {
-      "title": "Identity transfered",
-      "description": "Your identity has been transferred successfully."
+      "title": "Identity transferred",
+      "description": "Your identity has been transferred."
     },
     "cvmOutOfReach": {
       "title": "Interaction not possible",
@@ -529,16 +529,16 @@
       "description": "Identity creation was canceled. Without an identity, you won't be able to participate."
     },
     "sharedNotFound": {
-      "title": "Shared Vending Machine not found",
+      "title": "Shared machine not found",
       "description": "The shared vending machine could not be found."
     },
     "selectedNotFound": {
-      "title": "Selected Vending Machine not found",
+      "title": "Selected machine not found",
       "description": "Something went wrong, the selected vending machine could not be found."
     },
     "installRequest": {
-      "title": "Install App now!",
-      "description": "Find the nearest cigarette vending machine even faster now. Install the app and get started.",
+      "title": "Install the app",
+      "description": "Find the nearest cigarette vending machine even faster. Install the app and get started.",
       "install": "Install App"
     }
   },
