@@ -670,8 +670,6 @@
     "save": "Save settings",
     "privacyPolicy": "Privacy Policy",
     "imprint": "Imprint",
-    "enabled": "Enabled",
-    "disabled": "Disabled",
     "details": {
       "required": {
         "title": "Technically necessary",
@@ -685,7 +683,8 @@
         "title": "Extended analytics",
         "description": "We record page views without cookies and without recognising you beyond the current day, to see how our website is used. Browser, operating system, device type and approximate location are derived from the details your browser sends anyway. Enabling this additionally records your screen size, language and the page you came from."
       }
-    }
+    },
+    "alwaysOn": "Always on"
   },
   "IOSInstallInstructionsDialog": {
     "title": "Installation instructions",

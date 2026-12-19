@@ -2,7 +2,6 @@
 
 import { DialogProps } from "react-aria-components";
 import { Dialog } from "@/components/atoms/Dialog";
-import { DialogHeader } from "@/components/molecules/DialogHeader";
 import { useAppSelector } from "@/store";
 import { PrivacySettingsDialogContent } from "./PrivacySettingsDialogContent";
 
@@ -23,10 +22,11 @@ export function PrivacySettingsDialog({
   return (
     <Dialog {...props}>
       {({ close }) => (
-        <div className="flex flex-col gap-4">
-          {!!cookieSettingsSelected && <DialogHeader onClose={close} />}
-          <PrivacySettingsDialogContent variant={variant} onClose={close} />
-        </div>
+        <PrivacySettingsDialogContent
+          variant={variant}
+          onClose={close}
+          onDismiss={cookieSettingsSelected ? close : undefined}
+        />
       )}
     </Dialog>
   );

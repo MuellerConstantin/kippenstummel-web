@@ -670,8 +670,6 @@
     "save": "Einstellungen speichern",
     "privacyPolicy": "Datenschutzerklärung",
     "imprint": "Impressum",
-    "enabled": "Eingeschaltet",
-    "disabled": "Ausgeschaltet",
     "details": {
       "required": {
         "title": "Technisch notwendig",
@@ -685,7 +683,8 @@
         "title": "Erweiterte Analyse",
         "description": "Seitenaufrufe erfassen wir ohne Cookies und ohne Wiedererkennung über den Tag hinaus, um zu sehen, wie unsere Website genutzt wird. Dabei leiten wir Browser, Betriebssystem, Gerätetyp und ungefähren Standort aus den Angaben ab, die Ihr Browser ohnehin übermittelt. Wenn Sie dies einschalten, erfassen wir zusätzlich Bildschirmgröße, Sprache und die zuvor besuchte Seite."
       }
-    }
+    },
+    "alwaysOn": "Immer aktiv"
   },
   "IOSInstallInstructionsDialog": {
     "title": "Installationsanleitung",

@@ -1,6 +1,5 @@
 "use client";
 
-import { Heading } from "react-aria-components";
 import { Button } from "@/components/atoms/Button";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
@@ -9,16 +8,50 @@ import { useCallback, useState } from "react";
 import { useAppDispatch, useAppSelector } from "@/store";
 import privacySlice from "@/store/slices/privacy";
 import { Switch } from "@/components/atoms/Switch";
+import { DialogHeader } from "@/components/molecules/DialogHeader";
+
+const card =
+  "flex flex-col gap-2 rounded-xl border border-slate-200 p-4 dark:border-slate-700";
+
+const action = "h-11 rounded-xl";
+
+const categoryDescription =
+  "my-0 text-xs leading-relaxed text-slate-500 dark:text-slate-400";
+
+interface CategoryProps {
+  title: string;
+  description: string;
+  isSelected: boolean;
+  onChange: (isSelected: boolean) => void;
+}
+
+function Category(props: CategoryProps) {
+  return (
+    <div className={card}>
+      <Switch
+        isSelected={props.isSelected}
+        onChange={props.onChange}
+        className="w-full flex-row-reverse justify-between gap-4 font-medium"
+      >
+        {props.title}
+      </Switch>
+      <p className={categoryDescription}>{props.description}</p>
+    </div>
+  );
+}
 
 interface PrivacySettingsDialogContentProps {
   variant?: "simple" | "details";
   /** Invoked once the user made a choice, or dismissed the settings. */
   onClose: () => void;
+  /** Shows a close button; leave out while the choice is still required. */
+  onDismiss?: () => void;
 }
 
 export function PrivacySettingsDialogContent({
   variant = "simple",
   onClose,
+  onDismiss,
 }: PrivacySettingsDialogContentProps) {
   const t = useTranslations("PrivacySettingsDialog");
   const dispatch = useAppDispatch();
@@ -57,109 +90,95 @@ export function PrivacySettingsDialogContent({
   }, [dispatch, enablePersonalization, enableAnalytics, onClose]);
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex items-center justify-center gap-6">
-        <Image
-          src="/images/logo.svg"
-          width={32}
-          height={32}
-          alt="Logo"
-          className="h-12 w-12"
-        />
-        <h1 className="text-center text-2xl font-bold lg:text-3xl lg:text-4xl">
-          Kippenstummel
-        </h1>
-      </div>
-      <div className="flex flex-col items-center justify-center gap-2">
-        <Heading className="text-center text-lg font-semibold 2xl:text-xl">
-          {t("title")}
-        </Heading>
-        <p className="text-sm text-slate-600 dark:text-slate-400">
-          {t.rich("description", {
-            privacyHyperlink: (chunks) => (
-              <Link href="/privacy-policy">{chunks}</Link>
-            ),
-          })}
-        </p>
-      </div>
-      {mode === "simple" && (
-        <div className="flex flex-col gap-4">
-          <Button onPress={acceptAll}>{t("accept")}</Button>
-          <div className="flex w-full gap-4">
-            <Button onPress={declineAll} variant="secondary" className="grow">
-              {t("decline")}
-            </Button>
-            <Button
-              onPress={() => setMode("details")}
-              variant="secondary"
-              className="grow"
-            >
-              {t("adapt")}
-            </Button>
-          </div>
+    <div className="flex flex-col gap-5">
+      <DialogHeader
+        title={
+          <span className="flex items-center gap-3">
+            <Image
+              src="/images/logo.svg"
+              width={32}
+              height={32}
+              alt=""
+              className="h-7 w-7 shrink-0"
+            />
+            {t("title")}
+          </span>
+        }
+        onClose={onDismiss}
+      />
+      <p className="my-0 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+        {t.rich("description", {
+          privacyHyperlink: (chunks) => (
+            <Link href="/privacy-policy">{chunks}</Link>
+          ),
+        })}
+      </p>
+      {mode === "simple" ? (
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+          <Button
+            onPress={acceptAll}
+            className={`${action} col-span-2 sm:order-last sm:col-span-1`}
+          >
+            {t("accept")}
+          </Button>
+          <Button onPress={declineAll} variant="secondary" className={action}>
+            {t("decline")}
+          </Button>
+          <Button
+            onPress={() => setMode("details")}
+            variant="secondary"
+            className={action}
+          >
+            {t("adapt")}
+          </Button>
         </div>
-      )}
-      {mode === "details" && (
-        <div className="flex flex-col gap-4">
-          <div className="flex flex-col gap-4 rounded-md border border-slate-300 p-2 text-xs dark:border-slate-600">
-            <div className="flex flex-col gap-2">
-              <h4 className="font-semibold">{t("details.required.title")}</h4>
-              <p>{t("details.required.description")}</p>
-            </div>
-            <div className="flex flex-col gap-2">
-              <Switch isDisabled isSelected={true}>
-                <span className="text-xs text-slate-600 dark:text-slate-400">
-                  {t("enabled")}
+      ) : (
+        <>
+          <div className="flex flex-col gap-2">
+            {/* Cannot be switched off, so a disabled switch would only read as "off". */}
+            <div className={card}>
+              <div className="flex items-center justify-between gap-4">
+                <span className="text-sm font-medium text-gray-800 dark:text-slate-200">
+                  {t("details.required.title")}
                 </span>
-              </Switch>
-            </div>
-          </div>
-          <div className="flex flex-col gap-4 rounded-md border border-slate-300 p-2 text-xs dark:border-slate-600">
-            <div className="flex flex-col gap-2">
-              <h4 className="font-semibold">
-                {t("details.personalization.title")}
-              </h4>
-              <p>{t("details.personalization.description")}</p>
-            </div>
-            <div className="flex flex-col gap-2">
-              <Switch
-                isSelected={enablePersonalization}
-                onChange={setEnablePersonalization}
-              >
-                <span className="text-xs text-slate-600 dark:text-slate-400">
-                  {enablePersonalization ? t("enabled") : t("disabled")}
+                <span className="shrink-0 text-xs font-medium text-green-700 dark:text-green-400">
+                  {t("alwaysOn")}
                 </span>
-              </Switch>
+              </div>
+              <p className={categoryDescription}>
+                {t("details.required.description")}
+              </p>
             </div>
+            <Category
+              title={t("details.personalization.title")}
+              description={t("details.personalization.description")}
+              isSelected={enablePersonalization}
+              onChange={setEnablePersonalization}
+            />
+            <Category
+              title={t("details.analytics.title")}
+              description={t("details.analytics.description")}
+              isSelected={enableAnalytics}
+              onChange={setEnableAnalytics}
+            />
           </div>
-          <div className="flex flex-col gap-4 rounded-md border border-slate-300 p-2 text-xs dark:border-slate-600">
-            <div className="flex flex-col gap-2">
-              <h4 className="font-semibold">{t("details.analytics.title")}</h4>
-              <p>{t("details.analytics.description")}</p>
-            </div>
-            <div className="flex flex-col gap-2">
-              <Switch
-                isSelected={enableAnalytics}
-                onChange={setEnableAnalytics}
-              >
-                <span className="text-xs text-slate-600 dark:text-slate-400">
-                  {enableAnalytics ? t("enabled") : t("disabled")}
-                </span>
-              </Switch>
-            </div>
-          </div>
-          <div className="flex w-full flex-col gap-4">
-            <Button onPress={acceptAll}>{t("accept")}</Button>
-            <Button onPress={saveCustom} variant="secondary">
+          <div className="grid grid-cols-2 gap-2">
+            <Button onPress={saveCustom} variant="secondary" className={action}>
               {t("save")}
             </Button>
+            <Button onPress={acceptAll} className={action}>
+              {t("accept")}
+            </Button>
           </div>
-        </div>
+        </>
       )}
-      <div className="flex w-full justify-start gap-2 text-xs">
-        <Link href="/privacy-policy">{t("privacyPolicy")}</Link>
-        <div>|</div>
-        <Link href="/imprint">{t("imprint")}</Link>
+      <div className="flex gap-3 text-xs">
+        <Link href="/privacy-policy" variant="secondary">
+          {t("privacyPolicy")}
+        </Link>
+        <Link href="/imprint" variant="secondary">
+          {t("imprint")}
+        </Link>
       </div>
     </div>
   );
