@@ -166,11 +166,11 @@ fall outside what swarm intelligence alone can resolve reliably.
   acting as a Backend-for-Frontend proxy. This keeps the backend URL
   server-side only and allows adding auth headers, caching, or rate limiting
   transparently.
-- **PWA with Offline Support**: The app is a fully installable PWA via
-  Serwist. A service worker pre-caches the app shell and serves an offline
-  fallback page for navigation requests. Map tiles from OpenFreeMap are cached
-  client-side (CacheFirst, 30 days) to support offline or low-connectivity map
-  browsing.
+- **Installable PWA**: The app is a fully installable PWA via Serwist. A
+  service worker pre-caches the app shell and serves an offline fallback page
+  for navigation requests. Map tiles from OpenFreeMap are cached client-side
+  (CacheFirst, 30 days), so revisited areas load fast on a weak connection.
+  The map itself does not work offline, and that is not planned.
 - **Redux for Client State, SWR for Server State**: Persistent client-side
   state (identity, session, user preferences) lives in Redux with
   `redux-persist`. Remote data (CVMs, leaderboard) is fetched and cached via
