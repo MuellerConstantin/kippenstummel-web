@@ -133,7 +133,7 @@ export function BaseMap({
   const handleViewStateChanged = useCallback(
     (event: ViewStateChangeEvent) => {
       const mapBounds = event.target.getBounds();
-      const mapZoom = Math.ceil(event.target.getZoom());
+      const mapZoom = event.target.getZoom();
 
       dispatch(
         usabilitySlice.actions.setMapView({

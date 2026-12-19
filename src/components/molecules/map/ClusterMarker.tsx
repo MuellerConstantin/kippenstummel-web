@@ -34,8 +34,13 @@ export function ClusterMarker(props: ClusterMarkerProps) {
     return "1B+";
   }, [props.count]);
 
+  /*
+   * The API clusters with a 150px radius but sends no zoom at which a cluster
+   * breaks apart. Two levels quadruple the distances between its machines,
+   * which usually splits it, where a single level often only shrinks it.
+   */
   const handleClick = useCallback(() => {
-    const newZoom = Math.min(Math.ceil(map!.getZoom()) + 1, map!.getMaxZoom());
+    const newZoom = Math.min(Math.ceil(map!.getZoom()) + 2, map!.getMaxZoom());
 
     map!.flyTo({
       center: [props.position.longitude, props.position.latitude],
