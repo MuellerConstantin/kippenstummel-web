@@ -28,27 +28,22 @@ const carousel = tv({
 const variantStyles = {
   default: {
     text: "text-slate-800 dark:text-slate-100",
-    accent: "border-l-slate-400",
     progress: "bg-slate-500/40 dark:bg-slate-400/40",
   },
   info: {
     text: "text-sky-900 dark:text-sky-200",
-    accent: "border-l-sky-500",
     progress: "bg-sky-500/40",
   },
   success: {
     text: "text-green-900 dark:text-green-200",
-    accent: "border-l-green-500",
     progress: "bg-green-500/40",
   },
   warning: {
     text: "text-amber-900 dark:text-amber-200",
-    accent: "border-l-amber-500",
     progress: "bg-amber-500/40",
   },
   error: {
     text: "text-red-900 dark:text-red-200",
-    accent: "border-l-red-500",
     progress: "bg-red-500/40",
   },
 };
@@ -64,9 +59,7 @@ const icons = {
 function MessageBanner(props: MessageBannerProps & { floating: boolean }) {
   const variant = props.variant ?? "default";
   const Icon = icons[variant];
-  const layout = props.floating
-    ? "py-2"
-    : `py-3 border-l-4 ${variantStyles[variant].accent}`;
+  const layout = props.floating ? "py-2" : "py-3";
 
   return (
     <div
@@ -118,7 +111,9 @@ export function MessageBannerCarousel(props: MessageBannerCarouselProps) {
 
   return (
     <div className={carousel({ variant: props.variant })}>
-      <div className="relative flex items-center justify-between gap-4 overflow-hidden pr-4">
+      <div
+        className={`relative flex items-center justify-between gap-4 overflow-hidden pr-4 ${props.variant === "floating" ? "" : "mx-auto max-w-[80rem]"}`}
+      >
         <AnimatePresence mode="wait">
           <motion.div
             key={index}
