@@ -5,6 +5,7 @@ import { CvmMapViewProvider } from "@/contexts/CvmMapViewProvider";
 import { CvmMapView } from "./view/CvmMapView";
 import { Button } from "@/components/atoms/Button";
 import { Link } from "@/components/atoms/Link";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useAppDispatch, useAppSelector } from "@/store";
 import privacySlice from "@/store/slices/privacy";
@@ -46,7 +47,13 @@ export function CvmMap(props: CvmMapProps) {
   if (props.enableOptIn && !mapOptInAllowed) {
     return (
       <div className="relative flex h-full grow overflow-auto py-12">
-        <div className="preview absolute inset-0 z-0 bg-[url(/images/preview.png)] bg-cover" />
+        <Image
+          src="/images/preview.png"
+          alt=""
+          fill
+          sizes="100vw"
+          className="preview z-0 object-cover"
+        />
         <div className="absolute inset-0 z-10 bg-white/40 backdrop-blur-sm dark:bg-black/40" />
         <div className="relative z-20 flex grow flex-col items-center justify-center gap-12 lg:flex-row">
           <div className="flex flex-col items-center justify-center gap-4 rounded-xl bg-white/80 p-8 shadow-xl backdrop-blur-md dark:bg-black/60">
