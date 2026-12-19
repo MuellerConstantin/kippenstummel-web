@@ -18,6 +18,9 @@ import { Spinner } from "@/components/atoms/Spinner";
 import identSlice from "@/store/slices/ident";
 import { useNotifications } from "@/contexts/NotificationProvider";
 
+const alertClass =
+  "my-0 rounded-xl border border-red-200 bg-red-50/60 px-3 py-2.5 text-sm leading-snug text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300";
+
 export function TransferView() {
   const api = useApi();
   const t = useTranslations("TransferPage");
@@ -119,94 +122,102 @@ export function TransferView() {
   }, [transferToken, router, importInfo]);
 
   return (
-    <div className="relative flex grow flex-col items-center justify-center overflow-hidden px-4 py-12">
-      <div className="absolute inset-0 z-0 bg-[url(/images/preview.png)] bg-cover" />
-      <div className="absolute inset-0 z-10 bg-white/30 backdrop-blur-sm" />
-      <div className="relative z-20 flex w-full max-w-lg items-center justify-center rounded-lg bg-white/90 p-8 text-slate-700 shadow dark:bg-slate-700/90 dark:text-white">
-        <div className="w-full max-w-sm space-y-8">
-          <div className="flex flex-col space-y-4">
-            <div className="flex items-center justify-center space-x-6">
-              <Image
-                src="/images/logo.svg"
-                width={32}
-                height={32}
-                alt="Logo"
-                className="h-12 w-12"
-              />
-              <h1 className="text-center text-2xl font-bold text-slate-500 lg:text-3xl lg:text-4xl dark:text-slate-400">
-                Kippenstummel
-              </h1>
-            </div>
-            <h3 className="text-center text-lg 2xl:text-2xl">
-              {t("headline")}
-            </h3>
-          </div>
-          <div className="space-y-4">
-            <div className="text-sm">
-              {hasIdentity
-                ? t.rich("descriptionExisting", {
-                    link: (chunks) => <Link href="/">{chunks}</Link>,
-                    highlight: (chunks) => (
-                      <span className="font-bold">{chunks}</span>
-                    ),
-                    br: () => <br />,
-                  })
-                : t.rich("descriptionEmpty", {
-                    link: (chunks) => <Link href="/">{chunks}</Link>,
-                    br: () => <br />,
-                  })}
-            </div>
-            <div className="flex flex-col gap-2">
-              {error && (
-                <p className="text-center text-sm text-red-500">{error}</p>
-              )}
-              {isWrongPassword && (
-                <p className="text-center text-red-500">{t("wrongPassword")}</p>
-              )}
-              <Formik<{ password: string }>
-                initialValues={{ password: "" }}
-                validationSchema={schema}
-                onSubmit={(values) => onTransfer(values)}
-              >
-                {(props) => (
-                  <Form onSubmit={props.handleSubmit} validationBehavior="aria">
-                    <TextField
-                      label={t("form.transportPassword")}
-                      isDisabled={isLoading}
-                      name="password"
-                      type="password"
-                      value={props.values.password}
-                      onBlur={props.handleBlur}
-                      onChange={(value) =>
-                        props.setFieldValue("password", value)
-                      }
-                      isInvalid={
-                        !!props.touched.password && !!props.errors.password
-                      }
-                      errorMessage={props.errors.password}
-                    />
-                    <div className="flex flex-col items-center gap-2">
-                      <Button
-                        type="submit"
-                        variant="secondary"
-                        isDisabled={
-                          !(props.isValid && props.dirty) || isLoading
-                        }
-                        className="flex w-full justify-center"
-                      >
-                        {!isLoading && <span>{t("form.submit")}</span>}
-                        {isLoading && <Spinner />}
-                      </Button>
-                      <Link className="text-sm" href="/">
-                        {t("form.cancel")}
-                      </Link>
-                    </div>
-                  </Form>
-                )}
-              </Formik>
-            </div>
-          </div>
+    <div className="flex grow flex-col items-center justify-center bg-slate-50 px-4 py-12 dark:bg-slate-800">
+      <div className="flex w-full max-w-md flex-col gap-5 rounded-2xl border border-slate-200 bg-white p-6 text-slate-700 shadow-sm sm:p-8 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300">
+        <div className="flex items-center gap-3">
+          <Image
+            src="/images/logo.svg"
+            width={32}
+            height={32}
+            alt=""
+            className="h-7 w-7 shrink-0"
+          />
+          <h1 className="my-0 text-xl font-semibold text-slate-900 dark:text-white">
+            {t("headline")}
+          </h1>
         </div>
+        {/* The description asks to go on, which a dead link no longer allows. */}
+        {!error && (
+          <p className="my-0 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+            {hasIdentity
+              ? t.rich("descriptionExisting", {
+                  link: (chunks) => <Link href="/">{chunks}</Link>,
+                  highlight: (chunks) => (
+                    <span className="font-semibold text-amber-700 dark:text-amber-400">
+                      {chunks}
+                    </span>
+                  ),
+                  br: () => <br />,
+                })
+              : t.rich("descriptionEmpty", {
+                  link: (chunks) => <Link href="/">{chunks}</Link>,
+                  br: () => <br />,
+                })}
+          </p>
+        )}
+        {error ? (
+          <>
+            <p role="alert" className={alertClass}>
+              {error}
+            </p>
+            <Button
+              variant="secondary"
+              onPress={() => router.push("/")}
+              className="h-11 rounded-xl"
+            >
+              {t("form.cancel")}
+            </Button>
+          </>
+        ) : (
+          <Formik<{ password: string }>
+            initialValues={{ password: "" }}
+            validationSchema={schema}
+            onSubmit={(values) => onTransfer(values)}
+          >
+            {(props) => (
+              <Form
+                onSubmit={props.handleSubmit}
+                validationBehavior="aria"
+                className="flex flex-col gap-4"
+              >
+                <TextField
+                  label={t("form.transportPassword")}
+                  isDisabled={isLoading}
+                  name="password"
+                  type="password"
+                  value={props.values.password}
+                  onBlur={props.handleBlur}
+                  onChange={(value) => props.setFieldValue("password", value)}
+                  isInvalid={
+                    !!props.touched.password && !!props.errors.password
+                  }
+                  errorMessage={props.errors.password}
+                />
+                {isWrongPassword && (
+                  <p role="alert" className={alertClass}>
+                    {t("wrongPassword")}
+                  </p>
+                )}
+                <div className="grid grid-cols-2 gap-2">
+                  <Button
+                    variant="secondary"
+                    onPress={() => router.push("/")}
+                    className="h-11 rounded-xl"
+                  >
+                    {t("form.cancel")}
+                  </Button>
+                  <Button
+                    type="submit"
+                    isDisabled={!(props.isValid && props.dirty) || isLoading}
+                    className="flex h-11 items-center justify-center rounded-xl"
+                  >
+                    {isLoading ? <Spinner /> : t("form.submit")}
+                  </Button>
+                </div>
+              </Form>
+            )}
+          </Formik>
+        )}
       </div>
     </div>
   );
