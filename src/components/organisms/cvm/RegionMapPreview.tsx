@@ -60,7 +60,7 @@ export function RegionMapPreview({ region, href }: RegionMapPreviewProps) {
 
 function RegionMap({ region, href }: RegionMapPreviewProps) {
   const t = useTranslations("CvmRegionPage");
-  const { zoom, bottomLeft, topRight, onLoad } = useCvmMapViewport();
+  const { zoom, bottomLeft, topRight, mapRef } = useCvmMapViewport();
 
   const { markers, clusters } = useCvmMapViewportData({
     zoom: zoom!,
@@ -76,6 +76,7 @@ function RegionMap({ region, href }: RegionMapPreviewProps) {
       className={`${frame} bg-slate-100 dark:bg-slate-900 [&_.maplibregl-ctrl-bottom-right]:z-[20001]`}
     >
       <Map
+        ref={mapRef}
         initialViewState={{
           bounds: [
             [west, south],
@@ -87,7 +88,6 @@ function RegionMap({ region, href }: RegionMapPreviewProps) {
         style={{ width: "100%", height: "100%" }}
         interactive={false}
         attributionControl={false}
-        onLoad={onLoad}
       >
         <AttributionControl position="bottom-right" compact />
         {clusters?.map((cluster) => (

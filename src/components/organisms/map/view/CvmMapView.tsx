@@ -49,7 +49,7 @@ export function CvmMapView({
 
   const { state, goToDefaultMode, goToRegisterMode, goToRepositionMode } =
     useCvmMapView();
-  const { zoom, bottomLeft, topRight, map, onLoad, onViewStateChanged } =
+  const { zoom, bottomLeft, topRight, map, mapRef, onViewStateChanged } =
     useCvmMapViewport();
 
   const { markers, clusters } = useCvmMapViewportData({
@@ -191,7 +191,7 @@ export function CvmMapView({
 
   return (
     <CvmMapTemplate
-      onLoad={onLoad}
+      mapRef={mapRef}
       onViewChange={onViewStateChanged}
       initialCenter={props.initialCenter}
     >

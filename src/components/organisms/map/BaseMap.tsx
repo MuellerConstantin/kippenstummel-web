@@ -19,6 +19,11 @@ import { GeoCoordinates } from "@/lib/shared/types/geo";
 import "maplibre-gl/dist/maplibre-gl.css";
 
 export interface BaseMapProps {
+  /**
+   * Receives the map as soon as it exists, before its style and tiles have
+   * loaded. Must be stable, a new callback hands the map over again.
+   */
+  mapRef?: (ref: MapRef | null) => void;
   onLoad?: (event: MapLibreEvent) => void;
   onViewChange?: (event: ViewStateChangeEvent) => void;
   /**
@@ -30,6 +35,7 @@ export interface BaseMapProps {
 }
 
 export function BaseMap({
+  mapRef: externalMapRef,
   onLoad,
   onViewChange,
   initialCenter,
@@ -37,6 +43,14 @@ export function BaseMap({
 }: BaseMapProps) {
   const mapRef = useRef<MapRef>(null);
   const dispatch = useAppDispatch();
+
+  const handleMapRef = useCallback(
+    (ref: MapRef | null) => {
+      mapRef.current = ref;
+      externalMapRef?.(ref);
+    },
+    [externalMapRef],
+  );
   const t = useTranslations();
 
   const location = useAppSelector((state) => state.location.location);
@@ -138,7 +152,7 @@ export function BaseMap({
 
   return (
     <Map
-      ref={mapRef}
+      ref={handleMapRef}
       initialViewState={{
         longitude: (initialCenter ?? mapView.center).longitude,
         latitude: (initialCenter ?? mapView.center).latitude,
