@@ -1,7 +1,14 @@
 "use client";
 
+import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
 import { JumbotronCta } from "@/components/organisms/JumbotronCta";
+
+/*
+ * The rendered width of the wider mockup: 52 % of the stage, which is at most
+ * 22rem wide below `sm` and 26rem above.
+ */
+const MOCKUP_SIZES = "(min-width: 640px) 14rem, 12rem";
 
 type HomeHeroProps = {
   slogan: string;
@@ -28,18 +35,26 @@ function PhoneMockup({ lightSrc, darkSrc, className }: PhoneMockupProps) {
         <div className="flex h-[6.33%] shrink-0 items-center justify-center">
           <span className="h-[45%] w-[26%] rounded-full bg-slate-900/85" />
         </div>
+        {/*
+         * Both variants stay lazy: a lazy image that is hidden never enters the
+         * viewport, so only the one for the active theme is downloaded.
+         */}
         <div className="relative min-h-0 grow">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            className="absolute inset-0 h-full w-full object-cover dark:hidden"
+          <Image
+            className="object-cover dark:hidden"
             src={lightSrc}
             alt="Mockup"
+            fill
+            sizes={MOCKUP_SIZES}
+            loading="lazy"
           />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            className="absolute inset-0 hidden h-full w-full object-cover dark:block"
+          <Image
+            className="hidden object-cover dark:block"
             src={darkSrc}
             alt="Mockup"
+            fill
+            sizes={MOCKUP_SIZES}
+            loading="lazy"
           />
         </div>
         <div className="flex h-[3.65%] shrink-0 items-center justify-center">
