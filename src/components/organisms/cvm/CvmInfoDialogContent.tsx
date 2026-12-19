@@ -28,6 +28,7 @@ import { Cvm } from "@/lib/shared/types/cvm";
 import { GeoCoordinates } from "@/lib/shared/types/geo";
 import { useAppSelector } from "@/store";
 import { calculateDistanceInKm } from "@/lib/shared/geo";
+import { useCvmAddress } from "@/hooks/cvm/useCvmAddress";
 
 type Rating = "good" | "neutral" | "bad" | "deletion";
 
@@ -130,6 +131,7 @@ export function CvmInfoDialogContent(props: CvmInfoDialogContentProps) {
   const [copied, setCopied] = useState(false);
 
   const location = useAppSelector((state) => state.location.location);
+  const { address } = useCvmAddress(props.cvm.id);
 
   const cvmRating = toRating(props.cvm.score);
   const shareUrl = `${window.location.protocol}//${window.location.host}/map/share/${props.cvm.id}`;
@@ -253,8 +255,10 @@ export function CvmInfoDialogContent(props: CvmInfoDialogContentProps) {
             {t("title")}
           </Heading>
           <div className="flex flex-wrap items-center gap-x-3 text-sm text-slate-500 tabular-nums dark:text-slate-400">
+            {/* Resolving an address can take a while, the coordinates fill in. */}
             <span>
-              {props.cvm.latitude.toFixed(5)}, {props.cvm.longitude.toFixed(5)}
+              {address ||
+                `${props.cvm.latitude.toFixed(5)}, ${props.cvm.longitude.toFixed(5)}`}
             </span>
             {distanceToUser && (
               <span className="flex items-center gap-1">
