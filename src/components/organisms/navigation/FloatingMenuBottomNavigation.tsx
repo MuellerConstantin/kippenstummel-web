@@ -63,7 +63,8 @@ export function FloatingMenuBottomNavigation(
             aria-label={t("register")}
             title={t("register")}
             onClick={onRegisterCvm}
-            className="flex h-12 w-12 cursor-pointer items-center justify-center rounded-full bg-green-600 font-medium hover:bg-green-700 focus-visible:ring-4 focus-visible:ring-green-300 focus-visible:outline-none dark:focus-visible:ring-green-800"
+            disabled={registeringCvm}
+            className="flex h-12 w-12 cursor-pointer items-center justify-center rounded-full bg-green-600 font-medium hover:bg-green-700 focus-visible:ring-4 focus-visible:ring-green-300 focus-visible:outline-none disabled:cursor-wait dark:focus-visible:ring-green-800"
           >
             {registeringCvm ? (
               <LoaderCircle className="h-5 w-5 animate-spin text-white" />
