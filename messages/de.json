@@ -338,7 +338,7 @@
       "title": "Du bist offline"
     },
     "headline": "Du bist offline",
-    "description": "Die scheinst im Moment keine Internetverbindung zu haben. Die Seite konnte nicht geladen werden.",
+    "description": "Du scheinst im Moment keine Internetverbindung zu haben. Die Seite konnte nicht geladen werden.",
     "retry": "Erneut versuchen"
   },
   "TransferPage": {

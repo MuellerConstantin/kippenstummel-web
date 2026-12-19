@@ -18,9 +18,6 @@ export default function Offline() {
 
   useEffect(() => {
     document.title = t("meta.title");
-    document
-      .querySelector("meta[name='description']")
-      ?.setAttribute("content", t("meta.description"));
   }, [t]);
 
   useEffect(() => {
