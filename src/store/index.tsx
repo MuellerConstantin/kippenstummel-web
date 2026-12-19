@@ -130,15 +130,20 @@ function ThemeSwitcher({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const rehydrated = useRehydrated();
   const darkMode = useAppSelector((state) => state.usability.darkMode);
 
   useEffect(() => {
+    // Until the stored choice is back, the class set by the theme script in
+    // the root layout is more accurate than the default state.
+    if (!rehydrated) return;
+
     if (darkMode) {
       document.documentElement.classList.add("dark");
     } else {
       document.documentElement.classList.remove("dark");
     }
-  }, [darkMode]);
+  }, [darkMode, rehydrated]);
 
   return children;
 }

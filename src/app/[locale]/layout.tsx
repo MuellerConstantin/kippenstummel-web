@@ -38,6 +38,29 @@ const outfit = localFont({
   ],
 });
 
+/*
+ * Applies the stored theme before the first paint. The store only restores it
+ * after hydration, which would otherwise flash the light theme on every load.
+ * Mirrors the persisted `usability.darkMode` and its system default; errors
+ * are ignored because `ThemeSwitcher` corrects the class once rehydrated.
+ */
+const themeScript = `(function () {
+  try {
+    var dark;
+    var stored = localStorage.getItem("persist:kippenstummel");
+    if (stored) {
+      var usability = JSON.parse(JSON.parse(stored).usability || "null");
+      if (usability && typeof usability.darkMode === "boolean") {
+        dark = usability.darkMode;
+      }
+    }
+    if (dark === undefined) {
+      dark = matchMedia("(prefers-color-scheme: dark)").matches;
+    }
+    if (dark) document.documentElement.classList.add("dark");
+  } catch (e) {}
+})();`;
+
 export async function generateMetadata({
   params,
 }: {
@@ -113,8 +136,10 @@ export default async function RootLayout({
   setRequestLocale(locale);
 
   return (
-    <html lang={locale}>
+    // The theme script sets the `dark` class before React hydrates.
+    <html lang={locale} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <link rel="icon" href="/favicon.svg" sizes="any" type="image/svg+xml" />
         <link
           rel="icon"
