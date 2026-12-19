@@ -4,10 +4,11 @@
 // If a Storybook CLI command leaves this file unchanged, leave it as it is.
 {
   "schema": 1,
+  "projectVersion": "11.0.7",
   "firstSeen": {
     "version": "8.6.20",
     "at": "2026-12-18T07:53:57Z",
     "configSince": "2025-04-10T14:06:49Z"
   },
-  "checksum": "d374127985fcd33e42e7585f6a0c5a1c8a58cba8814789d4fc533f842919a3de"
+  "checksum": "36015bfdf7a9f9e21faae8f6393e160af5edd85803e495080cbb7ad715b427ea"
 }

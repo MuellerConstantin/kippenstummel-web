@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { ToastRegion, ToastQueue } from "@/components/atoms/Toast";
 import { Button } from "@/components/atoms/Button";
 

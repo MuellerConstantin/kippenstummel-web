@@ -4,7 +4,8 @@ import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
 
 import tsConfigPaths from "vite-tsconfig-paths";
-import { storybookTest } from "@storybook/experimental-addon-test/vitest-plugin";
+import { playwright } from "@vitest/browser-playwright";
+import { storybookTest } from "@storybook/addon-vitest/vitest-plugin";
 
 const dirname =
   typeof __dirname !== "undefined"
@@ -15,7 +16,7 @@ const dirname =
 export default defineConfig({
   plugins: [tsConfigPaths()],
   test: {
-    workspace: [
+    projects: [
       {
         extends: true,
         test: {
@@ -36,10 +37,9 @@ export default defineConfig({
           browser: {
             enabled: true,
             headless: true,
-            name: "chromium",
-            provider: "playwright",
+            provider: playwright(),
+            instances: [{ browser: "chromium" }],
           },
-          setupFiles: [".storybook/vitest.setup.ts"],
         },
       },
     ],

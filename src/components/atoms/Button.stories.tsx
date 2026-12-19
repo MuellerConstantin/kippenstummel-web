@@ -1,6 +1,6 @@
 import { Button } from "@/components/atoms/Button";
 import { Info } from "lucide-react";
-import type { Meta, StoryFn } from "@storybook/react";
+import type { Meta, StoryFn } from "@storybook/nextjs-vite";
 
 const meta: Meta<typeof Button> = {
   title: "Atoms/Button",

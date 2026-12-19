@@ -1,4 +1,4 @@
-import type { Meta, StoryFn } from "@storybook/react";
+import type { Meta, StoryFn } from "@storybook/nextjs-vite";
 import { HelpCircle } from "lucide-react";
 import React from "react";
 import { DialogTrigger, Heading } from "react-aria-components";

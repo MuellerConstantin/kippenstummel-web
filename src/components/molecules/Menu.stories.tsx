@@ -1,4 +1,4 @@
-import type { Meta, StoryFn } from "@storybook/react";
+import type { Meta, StoryFn } from "@storybook/nextjs-vite";
 import { MoreHorizontal } from "lucide-react";
 import React from "react";
 import { MenuTrigger, SubmenuTrigger } from "react-aria-components";

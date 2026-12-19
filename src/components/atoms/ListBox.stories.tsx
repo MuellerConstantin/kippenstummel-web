@@ -1,4 +1,4 @@
-import type { Meta, StoryFn } from "@storybook/react";
+import type { Meta, StoryFn } from "@storybook/nextjs-vite";
 import React from "react";
 import { ListBox, ListBoxItem } from "@/components/atoms/ListBox";
 

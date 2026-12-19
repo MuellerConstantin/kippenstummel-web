@@ -2,7 +2,7 @@ import React from "react";
 import { Form } from "react-aria-components";
 import { Button } from "./Button";
 import { Radio, RadioGroup } from "./RadioGroup";
-import { Meta, StoryFn } from "@storybook/react";
+import { Meta, StoryFn } from "@storybook/nextjs-vite";
 
 const meta: Meta<typeof RadioGroup> = {
   title: "Atoms/RadioGroup",

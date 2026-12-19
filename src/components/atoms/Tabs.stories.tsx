@@ -1,4 +1,4 @@
-import type { Meta, StoryFn } from "@storybook/react";
+import type { Meta, StoryFn } from "@storybook/nextjs-vite";
 import React from "react";
 import { Tab, TabList, TabPanel, Tabs } from "./Tabs";
 

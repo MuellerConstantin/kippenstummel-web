@@ -1,13 +1,16 @@
 import React from "react";
-import type { Preview } from "@storybook/react";
+import type { Preview } from "@storybook/nextjs-vite";
 import { withThemeByClassName } from "@storybook/addon-themes";
 import { NextIntlClientProvider } from "next-intl";
 import defaultMessages from "../messages/en.json";
 
-import "@/app/[locale]/globals.css";
+import "../src/app/[locale]/globals.css";
 
 const preview: Preview = {
   parameters: {
+    nextjs: {
+      appDirectory: true,
+    },
     controls: {
       matchers: {
         color: /(background|color)$/i,

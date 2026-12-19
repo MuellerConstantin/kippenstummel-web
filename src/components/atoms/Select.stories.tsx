@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import React from "react";
 import { Select, SelectItem, SelectSection } from "@/components/atoms/Select";
 
@@ -52,9 +52,9 @@ export const Sections: StoryObj<typeof Select> = {
         <SelectItem id="item-6">Item 6</SelectItem>
       </SelectSection>
       <SelectSection title="Item Group #3">
-        <SelectItem id="item-4">Item 7</SelectItem>
-        <SelectItem id="item-5">Item 8</SelectItem>
-        <SelectItem id="item-6">Item 9</SelectItem>
+        <SelectItem id="item-7">Item 7</SelectItem>
+        <SelectItem id="item-8">Item 8</SelectItem>
+        <SelectItem id="item-9">Item 9</SelectItem>
       </SelectSection>
     </Select>
   ),

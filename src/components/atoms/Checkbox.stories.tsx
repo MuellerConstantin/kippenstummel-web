@@ -1,5 +1,5 @@
 import { Checkbox } from "./Checkbox";
-import type { Meta } from "@storybook/react";
+import type { Meta } from "@storybook/nextjs-vite";
 
 const meta: Meta<typeof Checkbox> = {
   title: "Atoms/Checkbox",
