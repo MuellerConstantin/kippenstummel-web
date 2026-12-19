@@ -11,6 +11,11 @@ interface UseCvmMapSelectionProps {
    * after loading the page.
    */
   sharedCvmId: string | null;
+  /**
+   * The machines already on the map. A selected one is shown from here right
+   * away, until its own, current data has arrived.
+   */
+  markers?: Cvm[];
 }
 
 /**
@@ -19,7 +24,10 @@ interface UseCvmMapSelectionProps {
  * @param props The props passed to the hook.
  * @returns The CVM selection state.
  */
-export function useCvmMapSelection({ sharedCvmId }: UseCvmMapSelectionProps) {
+export function useCvmMapSelection({
+  sharedCvmId,
+  markers,
+}: UseCvmMapSelectionProps) {
   const api = useApi();
 
   const [selectedCvmId, setSelectedCvmId] = useState<string | null>(null);
@@ -38,10 +46,18 @@ export function useCvmMapSelection({ sharedCvmId }: UseCvmMapSelectionProps) {
     { shouldRetryOnError: false, revalidateOnFocus: false },
   );
 
+  const placeholder = useMemo(
+    () => markers?.find((marker) => marker.id === selectedCvmId),
+    [markers, selectedCvmId],
+  );
+
   const selectedCvm = useMemo(() => {
     if (!selectedCvmId) return null;
-    return data || null;
-  }, [selectedCvmId, data]);
+    if (data) return data;
+
+    // A machine that cannot be loaded is gone, its copy on the map is stale.
+    return (!error && placeholder) || null;
+  }, [selectedCvmId, data, error, placeholder]);
 
   const selectCvmId = useCallback((id: string | null) => {
     setSelectedCvmId(id);

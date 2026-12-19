@@ -65,18 +65,26 @@ export function CvmMapView({
     isSharedSelection,
   } = useCvmMapSelection({
     sharedCvmId: props.sharedCvmId,
+    markers,
   });
 
+  /*
+   * Keyed on the coordinates, not the machine: its map copy is replaced by the
+   * fetched one, which would otherwise restart the flight to a shared machine.
+   */
+  const selectedLatitude = selectedCvm?.latitude;
+  const selectedLongitude = selectedCvm?.longitude;
+
   const selectedCvmPosition = useMemo(() => {
-    if (!selectedCvm) {
+    if (selectedLatitude === undefined || selectedLongitude === undefined) {
       return null;
     }
 
     return {
-      latitude: selectedCvm.latitude,
-      longitude: selectedCvm.longitude,
+      latitude: selectedLatitude,
+      longitude: selectedLongitude,
     };
-  }, [selectedCvm]);
+  }, [selectedLatitude, selectedLongitude]);
 
   /**
    * Show a notification when the selected CVM is not found. This
