@@ -3,6 +3,9 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/components/atoms/Link";
 import { useRouter } from "@/i18n/navigation";
 
+const linkClass =
+  "!text-slate-600 hover:!text-slate-900 dark:!text-slate-300 dark:hover:!text-white";
+
 export function Footer() {
   const t = useTranslations("Footer");
   const router = useRouter();
@@ -16,33 +19,37 @@ export function Footer() {
   }, [t]);
 
   return (
-    <div className="border-t border-slate-200 bg-slate-50 text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
-      <div className="p-4 md:flex md:items-center md:justify-between">
-        <span className="inline-flex flex-wrap space-x-2 text-sm sm:text-center">
-          <span>
-            © {new Date().getFullYear()}{" "}
-            <Link href="https://github.com/MuellerConstantin">
-              Constantin Müller
-            </Link>
-            .
-          </span>
-          <span>{t("allRightsReserved")}</span>
-        </span>
-        <ul className="mt-3 flex flex-wrap items-center space-x-4 text-sm font-medium sm:mt-0">
+    <div className="border-t border-slate-200 bg-slate-50 text-sm text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
+      <div className="mx-auto flex max-w-[80rem] flex-col gap-3 px-6 py-6 sm:flex-row-reverse sm:items-center sm:justify-between">
+        <ul className="m-0 flex list-none flex-wrap items-center gap-x-5 gap-y-2 p-0">
           {navigation.map((item) => (
             <li key={item.name}>
-              <Link href={item.href}>{item.name}</Link>
+              <Link variant="secondary" href={item.href} className={linkClass}>
+                {item.name}
+              </Link>
             </li>
           ))}
           <li>
             <Link
-              className="rounded-xs text-green-600 decoration-green-600/60 transition hover:underline hover:decoration-green-600 disabled:pointer-events-none disabled:cursor-default aria-disabled:no-underline dark:text-green-500 dark:decoration-green-500/60 dark:hover:decoration-green-500 forced-colors:disabled:text-[GrayText]"
+              variant="secondary"
+              className={linkClass}
               onPress={() => router.push("/dialog/privacy")}
             >
               {t("privacySettings")}
             </Link>
           </li>
         </ul>
+        <p className="my-0">
+          © {new Date().getFullYear()}{" "}
+          <Link
+            variant="secondary"
+            href="https://github.com/MuellerConstantin"
+            className={linkClass}
+          >
+            Constantin Müller
+          </Link>
+          . {t("allRightsReserved")}
+        </p>
       </div>
     </div>
   );
