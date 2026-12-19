@@ -21,8 +21,6 @@ export function IdentIcon({ value, className }: IdentIconProps) {
     <svg
       data-jdenticon-value={value}
       ref={icon}
-      height="auto"
-      width="auto"
       className={`relative h-full w-full bg-gray-100 dark:bg-gray-800 ${className}`}
     />
   );
