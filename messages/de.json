@@ -701,19 +701,6 @@
       "3": "Bestätige mit „Hinzufügen“"
     }
   },
-  "MessageBannerCarousel": {
-    "messages": {
-      "testSystem": {
-        "title": "Hinweis:",
-        "description": "Dies ist eine Testumgebung. Änderungen oder Eingaben haben hier keine Auswirkungen auf das Live-System."
-      },
-      "preRelease": {
-        "title": "Pre-Release:",
-        "description": "Dies ist eine nicht offiziell freigegebene Version. Änderungen und Fehler sind möglich."
-      }
-    },
-    "hide": "Ausblenden"
-  },
   "MapLibreControls": {
     "AttributionControl": {
       "ToggleAttribution": "Attribution ein-/ausschalten",

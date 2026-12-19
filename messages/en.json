@@ -701,19 +701,6 @@
       "3": "Confirm with „Add“"
     }
   },
-  "MessageBannerCarousel": {
-    "messages": {
-      "testSystem": {
-        "title": "Notice:",
-        "description": "This is a test environment. Any changes or inputs here will not affect the live system."
-      },
-      "preRelease": {
-        "title": "Pre-Release:",
-        "description": "This is a not officially released version. Changes and errors may occur."
-      }
-    },
-    "hide": "Hide"
-  },
   "MapLibreControls": {
     "AttributionControl": {
       "ToggleAttribution": "Toggle attribution",

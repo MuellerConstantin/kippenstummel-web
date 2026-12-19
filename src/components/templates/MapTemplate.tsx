@@ -1,10 +1,7 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import { Navbar } from "@/components/organisms/Navbar";
-import { useEnv } from "@/contexts/RuntimeConfigProvider";
-import { MessageBannerCarousel } from "../organisms/MessageBannerCarousel";
-import { useTranslations } from "next-intl";
 
 export interface MapTemplateProps {
   /**
@@ -20,31 +17,10 @@ export function MapTemplate({
   floatingHeader = false,
   children,
 }: Readonly<MapTemplateProps>) {
-  const t = useTranslations();
   const headerRef = useRef<HTMLElement>(null);
 
-  const isTestSystem = useEnv("NEXT_PUBLIC_IS_TEST_SYSTEM") === "true";
-
-  const messages = useMemo(() => {
-    const messages: {
-      title: string;
-      description: string;
-      variant?: "default" | "success" | "error" | "info" | "warning";
-    }[] = [];
-
-    if (isTestSystem) {
-      messages.push({
-        title: t("MessageBannerCarousel.messages.testSystem.title"),
-        description: t("MessageBannerCarousel.messages.testSystem.description"),
-        variant: "warning",
-      });
-    }
-
-    return messages;
-  }, [isTestSystem, t]);
-
-  // Written straight to the DOM: the banner carousel changes the header's
-  // height while it cycles, and re-rendering the map for that is wasteful.
+  // Written straight to the DOM: re-rendering the map whenever the header's
+  // height changes would be wasteful.
   useEffect(() => {
     const root = document.documentElement;
     const header = headerRef.current;
@@ -70,7 +46,6 @@ export function MapTemplate({
         >
           <div className="shadow-float pointer-events-auto w-full overflow-hidden rounded-2xl">
             <Navbar variant="floating" />
-            <MessageBannerCarousel messages={messages} variant="floating" />
           </div>
         </header>
         <main className="flex h-full flex-col bg-white dark:bg-slate-800">
@@ -84,7 +59,6 @@ export function MapTemplate({
     <div className="flex h-[100dvh] flex-col">
       <header>
         <Navbar />
-        <MessageBannerCarousel messages={messages} />
       </header>
       <main className="flex grow flex-col bg-white dark:bg-slate-800">
         {children}
