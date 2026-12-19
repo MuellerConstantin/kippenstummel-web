@@ -390,7 +390,7 @@ export function CvmInfoDialogContent(props: CvmInfoDialogContentProps) {
             {t("copyLink")}
           </button>
           <Link
-            href={`https://www.google.com.sa/maps/search/?api=1&query=${props.cvm.latitude},${props.cvm.longitude}`}
+            href={`https://www.google.com/maps/search/?api=1&query=${props.cvm.latitude},${props.cvm.longitude}`}
             target="_blank"
             className={shareRow}
           >
