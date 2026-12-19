@@ -83,13 +83,17 @@ export function FieldGroup(props: GroupProps) {
   );
 }
 
+/*
+ * Phones get 16px text, since iOS zooms into smaller fields on focus. Locking
+ * the page's zoom would prevent that too, but takes away pinch zoom with it.
+ */
 export function Input(props: InputProps) {
   return (
     <RACInput
       {...props}
       className={composeTailwindRenderProps(
         props.className,
-        "min-w-0 flex-1 bg-white px-2 py-1.5 text-sm text-gray-800 outline outline-0 disabled:text-gray-200 dark:bg-slate-900 dark:text-slate-200 dark:disabled:text-slate-600",
+        "min-w-0 flex-1 bg-white px-2 py-1.5 text-base text-gray-800 outline outline-0 disabled:text-gray-200 sm:text-sm dark:bg-slate-900 dark:text-slate-200 dark:disabled:text-slate-600",
       )}
     />
   );
