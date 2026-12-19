@@ -1,5 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Info } from "lucide-react";
+import { LegalTemplate } from "@/components/templates/LegalTemplate";
 import { Link } from "@/components/atoms/Link";
 
 type Props = {
@@ -14,16 +14,9 @@ export default async function TermsOfService({ params }: Props) {
   const t = await getTranslations("TermsOfServicePage");
 
   return (
-    <div className="mx-auto my-8 flex w-full max-w-[80rem] flex-col gap-8 p-4 text-slate-800 dark:text-white">
-      <h1 className="text-3xl font-bold">{t("headline")}</h1>
-      <div className="flex items-center gap-4">
-        <Info className="h-6 w-6 shrink-0 text-green-600" />
-        <div>{t("disclaimer")}</div>
-      </div>
-      <section className="flex flex-col gap-4">
-        <h2 className="text-2xl font-bold text-green-600">
-          {t("scope.title")}
-        </h2>
+    <LegalTemplate title={t("headline")} disclaimer={t("disclaimer")}>
+      <section>
+        <h2>{t("scope.title")}</h2>
         <p>
           {t.rich("scope.description", {
             br: () => <br />,
@@ -33,44 +26,34 @@ export default async function TermsOfService({ params }: Props) {
           })}
         </p>
       </section>
-      <section className="flex flex-col gap-4">
-        <h2 className="text-2xl font-bold text-green-600">
-          {t("requirements.title")}
-        </h2>
+      <section>
+        <h2>{t("requirements.title")}</h2>
         <p>{t("requirements.description")}</p>
       </section>
-      <section className="flex flex-col gap-4">
-        <h2 className="text-2xl font-bold text-green-600">
-          {t("content.title")}
-        </h2>
+      <section>
+        <h2>{t("content.title")}</h2>
         <p>{t("content.description")}</p>
       </section>
-      <section className="flex flex-col gap-4">
-        <h2 className="text-2xl font-bold text-green-600">
-          {t("userDuties.title")}
-        </h2>
+      <section>
+        <h2>{t("userDuties.title")}</h2>
         <div>
           {t.rich("userDuties.description", {
             br: () => <br />,
-            ul: (chunks) => <ul className="list-disc">{chunks}</ul>,
-            li: (chunks) => <li className="ml-4">{chunks}</li>,
+            ul: (chunks) => <ul>{chunks}</ul>,
+            li: (chunks) => <li>{chunks}</li>,
           })}
         </div>
       </section>
-      <section className="flex flex-col gap-4">
-        <h2 className="text-2xl font-bold text-green-600">
-          {t("userContent.title")}
-        </h2>
+      <section>
+        <h2>{t("userContent.title")}</h2>
         <div>
           {t.rich("userContent.description", {
             br: () => <br />,
           })}
         </div>
       </section>
-      <section className="flex flex-col gap-4">
-        <h2 className="text-2xl font-bold text-green-600">
-          {t("dataRights.title")}
-        </h2>
+      <section>
+        <h2>{t("dataRights.title")}</h2>
         <div>
           {t.rich("dataRights.description", {
             br: () => <br />,
@@ -95,82 +78,70 @@ export default async function TermsOfService({ params }: Props) {
           })}
         </div>
       </section>
-      <section className="flex flex-col gap-4">
-        <h2 className="text-2xl font-bold text-green-600">
-          {t("facilitation.title")}
-        </h2>
+      <section>
+        <h2>{t("facilitation.title")}</h2>
         <div>
           {t.rich("facilitation.description", {
             br: () => <br />,
           })}
         </div>
       </section>
-      <section className="flex flex-col gap-4">
-        <h2 className="text-2xl font-bold text-green-600">
-          {t("liability.title")}
-        </h2>
+      <section>
+        <h2>{t("liability.title")}</h2>
         <div>
           {t.rich("liability.description", {
             br: () => <br />,
           })}
         </div>
       </section>
-      <section className="flex flex-col gap-4">
-        <h2 className="text-2xl font-bold text-green-600">{t("hint.title")}</h2>
+      <section>
+        <h2>{t("hint.title")}</h2>
         <div>
           {t.rich("hint.description", {
             br: () => <br />,
           })}
         </div>
       </section>
-      <section className="flex flex-col gap-4">
-        <h2 className="text-2xl font-bold text-green-600">
-          {t("availability.title")}
-        </h2>
+      <section>
+        <h2>{t("availability.title")}</h2>
         <div>
           {t.rich("availability.description", {
             br: () => <br />,
           })}
         </div>
       </section>
-      <section className="flex flex-col gap-4">
-        <h2 className="text-2xl font-bold text-green-600">
-          {t("identity.title")}
-        </h2>
+      <section>
+        <h2>{t("identity.title")}</h2>
         <div>
           {t.rich("identity.description", {
             br: () => <br />,
           })}
         </div>
       </section>
-      <section className="flex flex-col gap-4">
-        <h2 className="text-2xl font-bold text-green-600">{t("api.title")}</h2>
+      <section>
+        <h2>{t("api.title")}</h2>
         <div>
           {t.rich("api.description", {
             br: () => <br />,
           })}
         </div>
       </section>
-      <section className="flex flex-col gap-4">
-        <h2 className="text-2xl font-bold text-green-600">
-          {t("alteration.title")}
-        </h2>
+      <section>
+        <h2>{t("alteration.title")}</h2>
         <div>
           {t.rich("alteration.description", {
             br: () => <br />,
           })}
         </div>
       </section>
-      <section className="flex flex-col gap-4">
-        <h2 className="text-2xl font-bold text-green-600">
-          {t("closingProvisions.title")}
-        </h2>
+      <section>
+        <h2>{t("closingProvisions.title")}</h2>
         <div>
           {t.rich("closingProvisions.description", {
             br: () => <br />,
           })}
         </div>
       </section>
-    </div>
+    </LegalTemplate>
   );
 }

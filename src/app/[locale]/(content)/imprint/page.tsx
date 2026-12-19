@@ -1,6 +1,6 @@
 import { Link } from "@/components/atoms/Link";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Info } from "lucide-react";
+import { LegalTemplate } from "@/components/templates/LegalTemplate";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -14,43 +14,36 @@ export default async function Imprint({ params }: Props) {
   const t = await getTranslations("ImprintPage");
 
   return (
-    <div className="mx-auto my-8 flex w-full max-w-[80rem] flex-col gap-8 p-4 text-slate-800 dark:text-white">
-      <h1 className="text-3xl font-bold">{t("headline")}</h1>
-      <div className="space-y-2">
-        <div className="font-semibold">{t("declaration")}</div>
-        <div>
-          <div>Constantin Müller</div>
-          <div>Agathenstraße 46</div>
-          <div>76189 Karlsruhe, Deutschland</div>
+    <LegalTemplate title={t("headline")} disclaimer={t("disclaimer")}>
+      <div className="grid gap-4 pb-8 sm:grid-cols-2">
+        <div className="flex flex-col gap-2 rounded-xl border border-slate-200 p-5 dark:border-slate-700">
+          <h2 className="!text-base !font-semibold">{t("declaration")}</h2>
+          <address className="not-italic">
+            Constantin Müller
+            <br />
+            Agathenstraße 46
+            <br />
+            76189 Karlsruhe, Deutschland
+          </address>
         </div>
-      </div>
-      <div className="space-y-2">
-        <div className="font-semibold">{t("contact")}</div>
-        <div>
-          <div>
+        <div className="flex flex-col gap-2 rounded-xl border border-slate-200 p-5 dark:border-slate-700">
+          <h2 className="!text-base !font-semibold">{t("contact")}</h2>
+          <p>
             Email:{" "}
             <Link href="mailto:info@mueller-constantin.de">
               info@mueller-constantin.de
             </Link>
-          </div>
+          </p>
         </div>
       </div>
-      <div className="flex items-center gap-4">
-        <Info className="h-6 w-6 shrink-0 text-green-600" />
-        <div>{t("disclaimer")}</div>
-      </div>
-      <section className="flex flex-col gap-4">
-        <h2 className="text-2xl font-bold text-green-600">
-          {t("copyright.title")}
-        </h2>
+      <section>
+        <h2>{t("copyright.title")}</h2>
         <p>{t("copyright.description")}</p>
       </section>
-      <section className="flex flex-col gap-4">
-        <h2 className="text-2xl font-bold text-green-600">
-          {t("links.title")}
-        </h2>
+      <section>
+        <h2>{t("links.title")}</h2>
         <p>{t("links.description")}</p>
       </section>
-    </div>
+    </LegalTemplate>
   );
 }
