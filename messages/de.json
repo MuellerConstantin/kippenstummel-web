@@ -621,7 +621,8 @@
       "error": "Ein unerwarteter Fehler ist aufgetreten. Bitte versuche es erneut.",
       "usernameAlreadyInUse": "Der gewünschte Benutzername ist bereits vergeben.",
       "forbiddenUsername": "Der gewünschte Benutzername enthält unzulässige Begriffe.",
-      "noUsername": "Kein Benutzername angegeben."
+      "noUsername": "Kein Benutzername angegeben.",
+      "saveDisplayName": "Anzeigenamen speichern"
     },
     "signOut": {
       "title": "Abmelden",
@@ -788,6 +789,9 @@
   },
   "DialogHeader": {
     "close": "Schließen"
+  },
+  "Spinner": {
+    "loading": "Wird geladen …"
   },
   "ConfirmBottomNavigation": {
     "cancel": "Abbrechen"

@@ -1,11 +1,26 @@
+import { useTranslations } from "next-intl";
 import { useProgressBar } from "react-aria";
 
 export interface SpinnerProps {
   size?: number;
+  /** Announced to screen readers; defaults to a generic "loading" text. */
+  label?: string;
+  /**
+   * Hides the spinner from assistive technology. Use it where visible text
+   * next to the spinner already says what is happening.
+   */
+  decorative?: boolean;
 }
 
 export function Spinner(props: SpinnerProps) {
-  const { progressBarProps } = useProgressBar({ isIndeterminate: true });
+  const t = useTranslations("Spinner");
+  const { progressBarProps } = useProgressBar({
+    isIndeterminate: true,
+    "aria-label": props.label ?? t("loading"),
+  });
+  const a11yProps = props.decorative
+    ? { "aria-hidden": true }
+    : progressBarProps;
 
   const center = 16;
   const strokeWidth = 4;
@@ -16,7 +31,7 @@ export function Spinner(props: SpinnerProps) {
 
   return (
     <svg
-      {...progressBarProps}
+      {...a11yProps}
       width={props.size || 24}
       height={props.size || 24}
       viewBox="0 0 32 32"

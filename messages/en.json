@@ -621,7 +621,8 @@
       "error": "An unexpected error occurred. Please try again.",
       "usernameAlreadyInUse": "The desired username is already in use.",
       "forbiddenUsername": "The desired username contains forbidden terms.",
-      "noUsername": "No username given."
+      "noUsername": "No username given.",
+      "saveDisplayName": "Save display name"
     },
     "signOut": {
       "title": "Sign out",
@@ -788,6 +789,9 @@
   },
   "DialogHeader": {
     "close": "Close"
+  },
+  "Spinner": {
+    "loading": "Loading …"
   },
   "ConfirmBottomNavigation": {
     "cancel": "Cancel"

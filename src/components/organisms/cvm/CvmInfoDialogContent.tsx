@@ -296,7 +296,7 @@ export function CvmInfoDialogContent(props: CvmInfoDialogContentProps) {
                 disabled={votingDisabled}
               >
                 {voting === "up" ? (
-                  <Spinner size={16} />
+                  <Spinner size={16} decorative />
                 ) : (
                   <ThumbsUp className="h-4 w-4" />
                 )}
@@ -313,7 +313,7 @@ export function CvmInfoDialogContent(props: CvmInfoDialogContentProps) {
                 disabled={votingDisabled}
               >
                 {voting === "down" ? (
-                  <Spinner size={16} />
+                  <Spinner size={16} decorative />
                 ) : (
                   <ThumbsDown className="h-4 w-4" />
                 )}
@@ -344,7 +344,7 @@ export function CvmInfoDialogContent(props: CvmInfoDialogContentProps) {
           >
             <span className={secondaryAction.icon()}>
               {isRepositioning ? (
-                <Spinner size={18} />
+                <Spinner size={18} decorative />
               ) : (
                 <MapPinned className="h-5 w-5" />
               )}
@@ -359,7 +359,7 @@ export function CvmInfoDialogContent(props: CvmInfoDialogContentProps) {
           >
             <span className={secondaryAction.icon()}>
               {isReporting ? (
-                <Spinner size={18} />
+                <Spinner size={18} decorative />
               ) : (
                 <Flag className="h-5 w-5" />
               )}

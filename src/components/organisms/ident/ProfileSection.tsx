@@ -154,7 +154,12 @@ function DisplayNameInput() {
               )}
               {props.touched.currentUsername &&
                 props.values.currentUsername !== username && (
-                  <Button variant="icon" className="h-9" type="submit">
+                  <Button
+                    variant="icon"
+                    className="h-9"
+                    type="submit"
+                    aria-label={t("saveDisplayName")}
+                  >
                     {props.isSubmitting ? (
                       <Spinner size={16} />
                     ) : (
