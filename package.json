@@ -23,6 +23,7 @@
     "build-storybook": "storybook build",
     "generate:regions": "tsx scripts/generate-regions.ts",
     "test:unit": "vitest run --project unit",
+    "test:storybook": "vitest run --project storybook",
     "test:e2e": "cross-env NODE_ENV=test playwright test",
     "test:e2e:ui": "cross-env NODE_ENV=test playwright test --ui"
   },
