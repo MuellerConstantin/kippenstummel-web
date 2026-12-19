@@ -23,7 +23,7 @@ import { Menu, MenuItem } from "@/components/molecules/Menu";
 import { Popover } from "@/components/atoms/Popover";
 import { IdentIcon } from "@/components/atoms/IdentIcon";
 import { ListBox, ListBoxItem } from "@/components/atoms/ListBox";
-import { useAppSelector, useAppDispatch } from "@/store";
+import { useAppSelector, useAppDispatch, useRehydrated } from "@/store";
 import usabilitySlice from "@/store/slices/usability";
 import { useRouter, usePathname } from "@/i18n/navigation";
 import { IdentInfo } from "@/lib/shared/types/ident";
@@ -345,8 +345,11 @@ export function NavbarOptionsMenu({
 }: {
   buttonClassName?: string;
 }) {
-  const isAuthenticated =
-    useAppSelector((state) => state.ident.identity) !== null;
+  // Content pages render on the server, which knows no stored identity, so
+  // the menu stays the anonymous one until the persisted state is back.
+  const rehydrated = useRehydrated();
+  const hasIdentity = useAppSelector((state) => state.ident.identity) !== null;
+  const isAuthenticated = rehydrated && hasIdentity;
 
   return (
     <MenuTrigger>
