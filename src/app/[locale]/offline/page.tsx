@@ -30,30 +30,26 @@ export default function Offline() {
   }, []);
 
   return (
-    <div className="relative isolate flex grow items-center justify-center overflow-hidden px-4 py-12">
-      <section>
-        <div className="mx-auto max-w-screen-xl px-4 py-8 lg:px-6 lg:py-16">
-          <div className="flex max-w-screen-sm flex-col items-center">
-            <h1 className="mb-4 flex items-center gap-4 text-center text-7xl font-extrabold tracking-tight text-green-600 lg:text-9xl dark:text-green-600">
-              <WifiOffIcon className="h-16 w-16" />
-            </h1>
-            <p className="mb-4 text-center text-3xl font-bold tracking-tight text-gray-900 md:text-4xl dark:text-white">
-              {t("headline")}
-            </p>
-            <p className="mb-4 text-center text-lg font-light text-gray-500 dark:text-gray-400">
-              {t("description")}
-            </p>
-            <Button
-              variant="primary"
-              className="flex w-fit items-center justify-center gap-2"
-              onPress={() => router.refresh()}
-            >
-              <span>{t("retry")}</span>
-              <RotateCwIcon className="h-4 w-4" />
-            </Button>
-          </div>
+    <div className="flex grow flex-col items-center justify-center bg-slate-50 px-6 py-16 dark:bg-slate-800">
+      <div className="flex max-w-md flex-col items-center gap-4 text-center">
+        <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400">
+          <WifiOffIcon className="h-6 w-6" />
         </div>
-      </section>
+        <h1 className="my-0 text-2xl font-semibold text-slate-900 dark:text-white">
+          {t("headline")}
+        </h1>
+        <p className="my-0 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+          {t("description")}
+        </p>
+        <Button
+          variant="primary"
+          className="mt-2 flex h-11 items-center justify-center gap-2 rounded-xl px-5"
+          onPress={() => router.refresh()}
+        >
+          <RotateCwIcon className="h-4 w-4" />
+          <span>{t("retry")}</span>
+        </Button>
+      </div>
     </div>
   );
 }
