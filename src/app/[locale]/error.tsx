@@ -1,6 +1,7 @@
 "use client";
 
 import { StackTemplate } from "@/components/templates/StackTemplate";
+import { StatusTemplate } from "@/components/templates/StatusTemplate";
 import { Bug as BugIcon } from "lucide-react";
 import { Link } from "@/components/atoms/Link";
 import { useTranslations } from "next-intl";
@@ -17,36 +18,28 @@ export default function Error({
 
   return (
     <StackTemplate>
-      <div className="relative isolate flex grow items-center justify-center overflow-hidden px-4 py-12">
-        <section>
-          <div className="mx-auto max-w-screen px-4 py-8 lg:px-6 lg:py-16">
-            <div className="flex max-w-screen flex-col items-center gap-4">
-              <h1 className="flex items-center gap-4 text-center text-7xl font-extrabold tracking-tight text-green-600 lg:text-9xl dark:text-green-600">
-                <BugIcon className="h-16 w-16" />
-              </h1>
-              <p className="m-0 text-center text-3xl font-bold tracking-tight text-gray-900 md:text-4xl dark:text-white">
-                {t("headline")}
-              </p>
-              <p className="m-0 text-center text-lg font-light text-gray-500 dark:text-gray-400">
-                {t("description")}
-              </p>
-              {process.env.NODE_ENV !== "production" && (
-                <div className="mx-4 w-fit max-w-full md:max-w-lg">
-                  <pre className="mx-auto w-full overflow-auto rounded border-red-200 bg-red-50 p-3 text-left text-xs text-red-800 dark:border-red-800 dark:bg-red-950 dark:text-red-100">
-                    {error.message}
-                  </pre>
-                </div>
-              )}
-              <Button variant="primary" onClick={reset}>
-                {t("retry")}
-              </Button>
-              <Link variant="primary" href="/" className="block">
-                {t("backToHomepage")}
-              </Link>
-            </div>
-          </div>
-        </section>
-      </div>
+      <StatusTemplate
+        icon={BugIcon}
+        title={t("headline")}
+        description={t("description")}
+      >
+        {process.env.NODE_ENV !== "production" && (
+          <pre className="my-0 w-full overflow-auto rounded-xl border border-red-200 bg-red-50/60 px-3 py-2.5 text-left text-xs text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">
+            {error.message}
+          </pre>
+        )}
+        <div className="flex gap-2">
+          <Link
+            href="/"
+            className="flex h-11 items-center justify-center rounded-xl bg-gray-100 px-5 text-sm !text-gray-800 transition-colors hover:bg-gray-200 hover:no-underline dark:bg-slate-600 dark:!text-slate-100 dark:hover:bg-slate-500"
+          >
+            {t("backToHomepage")}
+          </Link>
+          <Button variant="primary" onPress={reset} className="h-11 rounded-xl">
+            {t("retry")}
+          </Button>
+        </div>
+      </StatusTemplate>
     </StackTemplate>
   );
 }
