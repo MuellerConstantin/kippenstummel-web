@@ -93,7 +93,11 @@ export function Navbar({ variant }: NavbarProps) {
       <div className={styles.inner()}>
         <div className="md:hidden">
           <MenuTrigger>
-            <Button variant="icon" className={styles.iconButton()}>
+            <Button
+              variant="icon"
+              aria-label={t("buttons.menu")}
+              className={styles.iconButton()}
+            >
               <MenuIcon className="h-5 w-5" />
             </Button>
             <Menu>
@@ -141,7 +145,11 @@ export function Navbar({ variant }: NavbarProps) {
           <div className={styles.divider()} />
           <div className="flex">
             <MenuTrigger>
-              <Button variant="icon" className={styles.iconButton()}>
+              <Button
+                variant="icon"
+                aria-label={t("buttons.language")}
+                className={styles.iconButton()}
+              >
                 <Languages className="h-5 w-5" />
               </Button>
               <NavbarLanguagesMenu />
@@ -350,10 +358,17 @@ export function NavbarOptionsMenu({
   const rehydrated = useRehydrated();
   const hasIdentity = useAppSelector((state) => state.ident.identity) !== null;
   const isAuthenticated = rehydrated && hasIdentity;
+  const t = useTranslations("Navbar");
 
   return (
     <MenuTrigger>
-      <Button variant="icon" className={buttonClassName}>
+      <Button
+        variant="icon"
+        aria-label={
+          isAuthenticated ? t("options.identity") : t("buttons.options")
+        }
+        className={buttonClassName}
+      >
         {isAuthenticated ? (
           <User className="h-5 w-5" />
         ) : (

@@ -375,6 +375,11 @@
     "languages": {
       "de": "German",
       "en": "English"
+    },
+    "buttons": {
+      "menu": "Menu",
+      "language": "Language",
+      "options": "More options"
     }
   },
   "Footer": {
