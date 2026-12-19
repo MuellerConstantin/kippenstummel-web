@@ -13,12 +13,6 @@ const PASSWORD = "transport-password";
 const CAPTCHA_IMAGE =
   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=";
 
-/*
- * Some German messages store umlauts decomposed, which a pattern typed with
- * "ä" does not match. The English ones have none.
- */
-test.use({ locale: "en" });
-
 interface StoredTransfer {
   identity: string;
   encryptedSecret: string;
@@ -72,16 +66,24 @@ async function startTransfer(browser: Browser) {
   const page = await context.newPage();
   await page.goto("/");
 
-  await page.getByRole("button", { name: /my identity/i }).click();
-  await page.getByRole("option", { name: /my identity/i }).click();
+  await page
+    .getByRole("button", { name: /meine identität|my identity/i })
+    .click();
+  await page
+    .getByRole("option", { name: /meine identität|my identity/i })
+    .click();
   await page.getByRole("tab", { name: /account/i }).click();
 
-  await page.getByRole("button", { name: /start transfer/i }).click();
+  await page
+    .getByRole("button", { name: /übertragung beginnen|start transfer/i })
+    .click();
   await expect(page.getByRole("img", { name: "Captcha" })).toBeVisible();
 
   await page.getByLabel(/^captcha$/i).fill("solution");
-  await page.getByLabel(/transport password/i).fill(PASSWORD);
-  await page.getByRole("button", { name: /transfer now/i }).click();
+  await page.getByLabel(/transportpasswort|transport password/i).fill(PASSWORD);
+  await page
+    .getByRole("button", { name: /jetzt übertragen|transfer now/i })
+    .click();
 
   const linkInput = page.locator(`input[value*="token=${TRANSFER_TOKEN}"]`);
   await expect(linkInput).toBeVisible();
@@ -119,8 +121,10 @@ test("Transfers the identity to a second device", async ({ browser }) => {
     [`GET /ident/transfer/${TRANSFER_TOKEN}`]: () => ({ body: stored }),
   });
 
-  await page.getByLabel(/transport password/i).fill(PASSWORD);
-  await page.getByRole("button", { name: /transfer now/i }).click();
+  await page.getByLabel(/transportpasswort|transport password/i).fill(PASSWORD);
+  await page
+    .getByRole("button", { name: /jetzt übertragen|transfer now/i })
+    .click();
 
   await expect(page).not.toHaveURL(/\/transfer/);
 
@@ -138,12 +142,15 @@ test("Keeps the identity out on a wrong transport password", async ({
     [`GET /ident/transfer/${TRANSFER_TOKEN}`]: () => ({ body: stored }),
   });
 
-  await page.getByLabel(/transport password/i).fill("wrong");
-  await page.getByRole("button", { name: /transfer now/i }).click();
+  await page.getByLabel(/transportpasswort|transport password/i).fill("wrong");
+  await page
+    .getByRole("button", { name: /jetzt übertragen|transfer now/i })
+    .click();
 
   await expect(
     page.getByRole("alert").filter({
-      hasText: /transport password you entered is incorrect/i,
+      hasText:
+        /transportpasswort ist falsch|transport password you entered is incorrect/i,
     }),
   ).toBeVisible();
 
@@ -162,6 +169,8 @@ test("Rejects an unknown transfer token", async ({ browser }) => {
   );
 
   await expect(
-    page.getByRole("alert").filter({ hasText: /invalid or expired/i }),
+    page
+      .getByRole("alert")
+      .filter({ hasText: /ungültig oder abgelaufen|invalid or expired/i }),
   ).toBeVisible();
 });

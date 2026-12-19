@@ -53,7 +53,7 @@
         },
         "2": {
           "question": "Woher kommen die Standortdaten?",
-          "answer": "Kippenstummel setzt auf Selbstregulierung durch die Community. Größtenteils werden die Standorte von Automaten daher durch die Community selbst eingepflegt und aktuell gehalten. Die Daten werden regelmäßig aktualisiert und auf Korrektheit geprüft. Zusätzlich wird unsere Datenbank durch öffentliche Daten aus Drittquellen angereichert."
+          "answer": "Kippenstummel setzt auf Selbstregulierung durch die Community. Größtenteils werden die Standorte von Automaten daher durch die Community selbst eingepflegt und aktuell gehalten. Die Daten werden regelmäßig aktualisiert und auf Korrektheit geprüft. Zusätzlich wird unsere Datenbank durch öffentliche Daten aus Drittquellen angereichert."
         },
         "3": {
           "question": "Ist Kippenstummel kostenlos?",
@@ -134,7 +134,7 @@
   },
   "PrivacyPolicyPage": {
     "meta": {
-      "title": "Datenschutzerklärung"
+      "title": "Datenschutzerklärung"
     },
     "headline": "Datenschutzerklärung",
     "disclaimer": "Aus Gründen der Rechtssicherheit liegt die rechtliche Auskunft bezüglich der Datenschutzerklärung nur in deutscher Fassung vor. Es ist uns derzeit leider nicht möglich Varianten in anderen Sprachen zur Verfügung zu stellen. Wir bitten um Entschuldigung.",
@@ -345,7 +345,7 @@
     "meta": {
       "title": "Identität übertragen"
     },
-    "headline": "Identität übertragen",
+    "headline": "Identität übertragen",
     "descriptionEmpty": "Du bist im Begriff eine Identität auf dieses Gerät zu übertragen. Falls du den Vorgang abbrechen willst, klicke <link>hier</link>. Möchtest du fortfahren?<br></br><br></br>Zu deiner Sicherheit wurden die zu übertragenden Informationen verschlüsselt. Du benötigst das Transportpasswort um die Übertragung abzuschließen.",
     "descriptionExisting": "Du bist im Begriff eine Identität auf dieses Gerät zu übertragen. Falls du den Vorgang abbrechen willst, klicke <link>hier</link>. <highlight>Achtung:</highlight> Auf diesem Gerät ist bereits eine Identität hinterlegt. Möchtest du die existierende Identität überschreiben und unwiderruflich fortfahren?<br></br><br></br>Zu deiner Sicherheit wurden die zu übertragenden Informationen verschlüsselt. Du benötigst das Transportpasswort um die Übertragung abzuschließen.",
     "form": {
@@ -367,10 +367,10 @@
     "noIdentity": "Noch keine Identität? Jetzt anlegen!",
     "noDisplayName": "Name festlegen",
     "options": {
-      "identity": "Meine Identität",
+      "identity": "Meine Identität",
       "new-identity": "Identität anlegen",
       "import-identity": "Identität importieren",
-      "about": "Über Kippenstummel"
+      "about": "Über Kippenstummel"
     },
     "languages": {
       "de": "Deutsch",
@@ -384,38 +384,38 @@
   },
   "Footer": {
     "imprint": "Impressum",
-    "privacyPolicy": "Datenschutzerklärung",
+    "privacyPolicy": "Datenschutzerklärung",
     "termsOfService": "Nutzungsbedingungen",
     "allRightsReserved": "Alle Rechte vorbehalten.",
     "privacySettings": "Privatsphäre-Einstellungen"
   },
   "RequestIdentDialog": {
-    "title": "Identität anlegen",
+    "title": "Identität anlegen",
     "description": "Um unsere Plattform sicher zu halten, ist für das aktive Mitwirken eine registrierte Identität erforderlich. Diese wird anonym und individuell je Benutzer ausgestellt. Mit deiner Identität sind deine Interaktionen, Errungenschaften und deine persönliche Einstellungen verknüpft. Bitte fülle das CAPTCHA unten aus um fortzufahren und deine Persönliche Identität zu erstellen.",
     "captchaPlaceholder": "CAPTCHA eingeben",
     "reload": "Captcha neu laden?",
     "formerIdentityRejected": "Deine bestehende Identität wurde abgelehnt. Beim Fortfahren wird eine neue erstellt – die bisherige wird unwiderruflich ersetzt.",
     "signOut": "Stattdessen abmelden",
-    "confirm": "Bestätigen",
+    "confirm": "Bestätigen",
     "cancel": "Abbrechen",
-    "disclaimer": "Durch die Bestätigung akzeptierst du unsere <tos>Nutzungsbedingungen</tos> und unsere <pp>Datenschutzerklärung</pp>.",
+    "disclaimer": "Durch die Bestätigung akzeptierst du unsere <tos>Nutzungsbedingungen</tos> und unsere <pp>Datenschutzerklärung</pp>.",
     "error": "Ein unerwarteter Fehler ist aufgetreten. Bitte versuche es erneut.",
     "wrongSolution": "Das CAPTCHA, das du eingegeben hast, ist falsch. Bitte versuche es erneut."
   },
   "ImportIdentDialog": {
-    "title": "Identität importieren",
+    "title": "Identität importieren",
     "description": "Wenn du bereits eine Identität hast kannst du diese hier manuell importieren. Gib hierzu einfach das Übertragungstoken ein, das dir beim Übertragen deiner Identität neben der URL und dem QR-Code ausgestellt wurde.",
-    "confirm": "Bestätigen",
+    "confirm": "Bestätigen",
     "cancel": "Abbrechen",
     "tokenPlaceholder": "Übertragungstoken eingeben",
-    "disclaimer": "Durch die Bestätigung akzeptierst du unsere <tos>Nutzungsbedingungen</tos> und unsere <pp>Datenschutzerklärung</pp>."
+    "disclaimer": "Durch die Bestätigung akzeptierst du unsere <tos>Nutzungsbedingungen</tos> und unsere <pp>Datenschutzerklärung</pp>."
   },
   "ConfirmCvmReportDialog": {
     "title": "Zigarettenautomat melden",
     "description": "Bist du sicher, dass du einen Zigarettenautomaten an deiner aktuellen Position melden willst?",
-    "confirm": "Bestätigen",
+    "confirm": "Bestätigen",
     "cancel": "Abbrechen",
-    "disclaimer": "Durch die Bestätigung akzeptierst du unsere <tos>Nutzungsbedingungen</tos> und unsere <pp>Datenschutzerklärung</pp>."
+    "disclaimer": "Durch die Bestätigung akzeptierst du unsere <tos>Nutzungsbedingungen</tos> und unsere <pp>Datenschutzerklärung</pp>."
   },
   "CvmOptInMap": {
     "title": "Hier sollte eigentlich die Karte sein...",
@@ -428,7 +428,7 @@
     "directions": "Routenplaner",
     "share": "Teilen",
     "copyLink": "Link kopieren",
-    "openInGoogleMaps": "In Google Maps öffnen",
+    "openInGoogleMaps": "In Google Maps öffnen",
     "reported": {
       "missing": "<b>Achtung:</b> Dieser Automat wurde in den letzten Tagen {count} Mal als nicht vorhanden gemeldet.",
       "spam": "<b>Hinweis:</b> Dieser Standort wurde in den letzten Tagen {count} Mal als Spam markiert.",
@@ -583,7 +583,7 @@
     }
   },
   "AboutDialog": {
-    "title": "Über Kippenstummel",
+    "title": "Über Kippenstummel",
     "description": "Diese Anwendung ist freie Software unter der <license-link>GNU Affero General Public License Version 3 (AGPL-3.0)</license-link> lizenziert. Sie darf frei genutzt, verändert und weitergegeben werden, sofern die Lizenzbedingungen der AGPL-3.0 eingehalten werden.<br></br><br></br>Der vollständige Quellcode ist öffentlich verfügbar unter:<br></br><ul><li><web-code-link>Kippenstummel Web (Frontend)</web-code-link></li><li><api-code-link>Kippenstummel API (Backend)</api-code-link></li><li><kmc-code-link>Kippenstummel KMC (Admin-Panel)</kmc-code-link></li></ul><br></br>Für die Nutzung dieser Anwendung als Online-Dienst (SaaS) gelten zusätzlich unsere <terms-link>Nutzungsbedingungen</terms-link> sowie die <privacy-link>Datenschutzerklärung</privacy-link>.",
     "dataLicense": {
       "title": "Datenlizenz",
@@ -669,12 +669,12 @@
   },
   "PrivacySettingsDialog": {
     "title": "Wir verwenden Cookies",
-    "description": "Wir nutzen Cookies und ähnliche Technologien, um Inhalte zu personalisieren, Medien einzubinden und den Website-Traffic zu analysieren. Dabei verarbeiten wir personenbezogene Daten (z. B. IP-Adresse) und geben diese, wie in den Datenschutzeinstellungen beschrieben, unter Umständen an Dritte weiter. Für Details siehe unsere <privacyHyperlink>Datenschutzerklärung</privacyHyperlink>.",
+    "description": "Wir nutzen Cookies und ähnliche Technologien, um Inhalte zu personalisieren, Medien einzubinden und den Website-Traffic zu analysieren. Dabei verarbeiten wir personenbezogene Daten (z. B. IP-Adresse) und geben diese, wie in den Datenschutzeinstellungen beschrieben, unter Umständen an Dritte weiter. Für Details siehe unsere <privacyHyperlink>Datenschutzerklärung</privacyHyperlink>.",
     "accept": "Alle akzeptieren",
     "decline": "Ablehnen",
     "adapt": "Anpassen",
     "save": "Einstellungen speichern",
-    "privacyPolicy": "Datenschutzerklärung",
+    "privacyPolicy": "Datenschutzerklärung",
     "imprint": "Impressum",
     "details": {
       "required": {
