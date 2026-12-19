@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import { Link } from "@/components/atoms/Link";
 import { Spinner } from "@/components/atoms/Spinner";
-import useLocate from "@/hooks/useLocate";
+import useLocate, { ignoreReportedLocationError } from "@/hooks/useLocate";
 import { Heading } from "react-aria-components";
 import Image from "next/image";
 import { tv } from "tailwind-variants";
@@ -171,7 +171,7 @@ export function CvmInfoDialogContent(props: CvmInfoDialogContentProps) {
     setVoting("up");
 
     locate()
-      .then((position) => onUpvote?.(position))
+      .then((position) => onUpvote?.(position), ignoreReportedLocationError)
       .finally(() => {
         setVoting(false);
       });
@@ -181,7 +181,7 @@ export function CvmInfoDialogContent(props: CvmInfoDialogContentProps) {
     setVoting("down");
 
     locate()
-      .then((position) => onDownvote?.(position))
+      .then((position) => onDownvote?.(position), ignoreReportedLocationError)
       .finally(() => {
         setVoting(false);
       });
@@ -193,7 +193,7 @@ export function CvmInfoDialogContent(props: CvmInfoDialogContentProps) {
     locate()
       .then((position) => {
         onReposition?.(position);
-      })
+      }, ignoreReportedLocationError)
       .finally(() => {
         setIsRepositioning(false);
       });
@@ -205,7 +205,7 @@ export function CvmInfoDialogContent(props: CvmInfoDialogContentProps) {
     locate()
       .then((position) => {
         onReport?.(position);
-      })
+      }, ignoreReportedLocationError)
       .finally(() => {
         setIsReporting(false);
       });

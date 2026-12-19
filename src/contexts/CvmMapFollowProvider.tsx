@@ -33,11 +33,15 @@ export function CvmMapFollowProvider({
     setLocating(true);
     try {
       await locate();
-      startWatching();
-      setIsFollowing(true);
+    } catch {
+      // Already reported by useLocate, there is no position to follow.
+      return;
     } finally {
       setLocating(false);
     }
+
+    startWatching();
+    setIsFollowing(true);
   }, [locate, startWatching, locating]);
 
   const stopTracking = useCallback(() => {

@@ -5,7 +5,7 @@ import {
   SlidersVertical,
   HelpCircle,
 } from "lucide-react";
-import useLocate from "@/hooks/useLocate";
+import useLocate, { ignoreReportedLocationError } from "@/hooks/useLocate";
 import { useAppSelector } from "@/store";
 import { GeoCoordinates } from "@/lib/shared/types/geo";
 import { useRouter } from "@/i18n/navigation";
@@ -36,7 +36,7 @@ export function FloatingMenuBottomNavigation(
     setRegisteringCvm(true);
 
     locate()
-      .then((position) => onRegister?.(position))
+      .then((position) => onRegister?.(position), ignoreReportedLocationError)
       .finally(() => {
         setRegisteringCvm(false);
       });

@@ -5,6 +5,13 @@ import useLocationErrorNotification from "@/hooks/useLocationErrorNotification";
 import { LOCATION_TTL, LOCATION_COOLDOWN } from "@/lib/shared/constants";
 import { GeoCoordinates } from "@/lib/shared/types/geo";
 
+/**
+ * Handles a rejected `locate()` that needs nothing more: the user has already
+ * been told why their location is unknown, the action simply does not happen.
+ * Leaving the rejection unhandled would only end up in the console.
+ */
+export function ignoreReportedLocationError() {}
+
 export default function useLocate() {
   const dispatch = useAppDispatch();
   const notifyLocationError = useLocationErrorNotification();
