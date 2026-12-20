@@ -2,7 +2,7 @@ import React, { useCallback } from "react";
 import { useTranslations } from "next-intl";
 import { RotateCcw } from "lucide-react";
 import { useAppDispatch, useAppSelector } from "@/store";
-import usabilitySlice from "@/store/slices/usability";
+import mapSlice from "@/store/slices/map";
 import { Slider } from "@/components/atoms/Slider";
 import { Switch } from "@/components/atoms/Switch";
 
@@ -15,20 +15,16 @@ export function MapSettingsDialogContent() {
   const dispatch = useAppDispatch();
   const t = useTranslations("MapSettingsDialog");
 
-  const autoLocation = useAppSelector((state) => state.usability.autoLocation);
+  const autoLocation = useAppSelector((state) => state.map.autoLocation);
 
   const isFiltered = useAppSelector(
-    (state) => state.usability.mapFilters !== undefined,
+    (state) => state.map.mapFilters !== undefined,
   );
-  const minScore = useAppSelector(
-    (state) => state.usability.mapFilters?.score?.min,
-  );
-  const maxScore = useAppSelector(
-    (state) => state.usability.mapFilters?.score?.max,
-  );
+  const minScore = useAppSelector((state) => state.map.mapFilters?.score?.min);
+  const maxScore = useAppSelector((state) => state.map.mapFilters?.score?.max);
 
   const reset = useCallback(() => {
-    dispatch(usabilitySlice.actions.setMapFilters(undefined));
+    dispatch(mapSlice.actions.setMapFilters(undefined));
   }, [dispatch]);
 
   return (
@@ -39,7 +35,7 @@ export function MapSettingsDialogContent() {
           <Switch
             isSelected={autoLocation}
             onChange={(newAutoLocation) =>
-              dispatch(usabilitySlice.actions.setAutoLocation(newAutoLocation))
+              dispatch(mapSlice.actions.setAutoLocation(newAutoLocation))
             }
             className="w-full flex-row-reverse justify-between gap-4 font-medium"
           >
@@ -76,7 +72,7 @@ export function MapSettingsDialogContent() {
             }
             onChange={(values) => {
               dispatch(
-                usabilitySlice.actions.setScoreMapFilters({
+                mapSlice.actions.setScoreMapFilters({
                   min: values[0],
                   max: values[1],
                 }),

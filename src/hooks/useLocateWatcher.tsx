@@ -10,7 +10,7 @@ export default function useLocateWatcher() {
   const watchIdRef = useRef<number | null>(null);
 
   const isWatching = useAppSelector((state) => !!state.location.isWatching);
-  const autoLocation = useAppSelector((state) => state.usability.autoLocation);
+  const autoLocation = useAppSelector((state) => state.map.autoLocation);
 
   const stopWatching = useCallback(() => {
     if (watchIdRef.current !== null) {

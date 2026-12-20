@@ -26,7 +26,7 @@ export function FloatingMenuBottomNavigation(
 
   const numberOfActiveFilters = useAppSelector((state) => {
     let count = 0;
-    if (state.usability.mapFilters?.score) count += 1;
+    if (state.map.mapFilters?.score) count += 1;
     return count;
   });
 

@@ -3,8 +3,7 @@ import { GeoCoordinates } from "@/lib/shared/types/geo";
 import Cookies from "js-cookie";
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
-interface UsabilityState {
-  recurringUser: boolean;
+interface MapState {
   mapView: {
     center: GeoCoordinates;
     zoom: number;
@@ -18,8 +17,7 @@ interface UsabilityState {
   autoLocation?: boolean;
 }
 
-const initialState: UsabilityState = {
-  recurringUser: false,
+const initialState: MapState = {
   mapView: {
     center: { latitude: 49.006889, longitude: 8.403653 },
     zoom: DEFAULT_MAP_ZOOM,
@@ -27,17 +25,11 @@ const initialState: UsabilityState = {
   mapFilters: {},
 };
 
-const usabilitySlice = createSlice({
-  name: "usability",
+const mapSlice = createSlice({
+  name: "map",
   initialState,
   reducers: {
-    setRecurringUser: (state, action: PayloadAction<boolean>) => {
-      state.recurringUser = action.payload;
-    },
-    setMapFilters: (
-      state,
-      action: PayloadAction<UsabilityState["mapFilters"]>,
-    ) => {
+    setMapFilters: (state, action: PayloadAction<MapState["mapFilters"]>) => {
       state.mapFilters = action.payload;
     },
     setScoreMapFilters: (
@@ -61,6 +53,10 @@ const usabilitySlice = createSlice({
   },
 });
 
+/**
+ * Keeps a cookie telling the server that the map may be shown right away, so
+ * the root page sends a returning visitor there instead of home.
+ */
 export const syncRecurringUserCookie = (recurringUser: boolean) => {
   if (recurringUser) {
     Cookies.set("kippenstummel-recurring-user", "1", {
@@ -73,4 +69,4 @@ export const syncRecurringUserCookie = (recurringUser: boolean) => {
   }
 };
 
-export default usabilitySlice;
+export default mapSlice;

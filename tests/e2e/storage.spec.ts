@@ -26,24 +26,31 @@ const TERMS = { accepted: true };
 
 const MAP_OPT_IN = /hier sollte eigentlich die karte sein/i;
 
-/** The usability slice of the legacy key, which held the dark mode, too. */
-const LEGACY_USABILITY = {
-  darkMode: true,
-  recurringUser: true,
+const MAP_SETTINGS = {
   mapView: { center: { latitude: 52.52, longitude: 13.405 }, zoom: 14 },
   mapFilters: { score: { min: 0, max: 10 } },
+};
+
+const DARK_MODE = true;
+
+/**
+ * The map settings as the legacy key kept them, called usability, with the
+ * dark mode and whether the user is recurring among them.
+ */
+const LEGACY_USABILITY = {
+  darkMode: DARK_MODE,
+  recurringUser: true,
+  ...MAP_SETTINGS,
 };
 
 const CAPTCHA_IMAGE =
   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=";
 
-const { darkMode: DARK_MODE, ...USABILITY } = LEGACY_USABILITY;
-
 const LEGACY_KEY = "persist:kippenstummel";
 const KEYS = {
   ident: "persist:kippenstummel-ident",
   privacy: "persist:kippenstummel-privacy",
-  usability: "persist:kippenstummel-usability",
+  map: "persist:kippenstummel-map",
   theme: "persist:kippenstummel-theme",
   terms: "persist:kippenstummel-terms",
 };
@@ -54,6 +61,14 @@ const legacyValue = serializePersisted({
   privacy: LEGACY_PRIVACY,
   usability: LEGACY_USABILITY,
 });
+
+const RECURRING_USER_COOKIE = "kippenstummel-recurring-user";
+
+async function hasRecurringUserCookie(context: BrowserContext) {
+  return (await context.cookies()).some(
+    (cookie) => cookie.name === RECURRING_USER_COOKIE && cookie.value === "1",
+  );
+}
 
 /** Puts entries into a fresh device's localStorage before the app starts. */
 async function seedLocalStorage(
@@ -110,8 +125,9 @@ function expectRestored(state: Awaited<ReturnType<typeof readStore>>) {
     "consents",
   ]);
   expect(state.terms).toMatchObject(TERMS);
-  expect(state.usability).toMatchObject(USABILITY);
-  expect(state.usability).not.toHaveProperty("darkMode");
+  expect(state.map).toMatchObject(MAP_SETTINGS);
+  expect(state.map).not.toHaveProperty("darkMode");
+  expect(state.map).not.toHaveProperty("recurringUser");
   expect(state.theme.darkMode).toBe(DARK_MODE);
 }
 
@@ -175,7 +191,7 @@ test.describe("a device that kept its slices under the legacy key", () => {
     expect(JSON.parse(stored[KEYS.theme]!)).toMatchObject({
       darkMode: "true",
     });
-    expect(JSON.parse(stored[KEYS.usability]!)).not.toHaveProperty("darkMode");
+    expect(JSON.parse(stored[KEYS.map]!)).not.toHaveProperty("darkMode");
   });
 
   test("applies the dark mode before the first paint once the legacy key is gone", async ({
@@ -214,18 +230,23 @@ test.describe("a device that kept its slices under the legacy key", () => {
     await expect(page.getByText(MAP_OPT_IN)).not.toBeVisible();
   });
 
+  test("keeps the map settings under the map key alone", async ({ page }) => {
+    await open(page);
+    await expectOwnKeys(page);
+
+    const stored = await readLocalStorage(page);
+    expect(JSON.parse(stored[KEYS.map]!)).toEqual({
+      mapView: JSON.stringify(MAP_SETTINGS.mapView),
+      mapFilters: JSON.stringify(MAP_SETTINGS.mapFilters),
+      _persist: JSON.stringify({ version: 1, rehydrated: false }),
+    });
+    expect(stored["persist:kippenstummel-usability"]).toBeUndefined();
+  });
+
   test("renews the recurring user cookie", async ({ context, page }) => {
     await open(page);
 
-    await expect
-      .poll(async () =>
-        (await context.cookies()).some(
-          (cookie) =>
-            cookie.name === "kippenstummel-recurring-user" &&
-            cookie.value === "1",
-        ),
-      )
-      .toBe(true);
+    await expect.poll(() => hasRecurringUserCookie(context)).toBe(true);
   });
 });
 
@@ -262,6 +283,21 @@ test.describe("a device that never opted in to the map under the legacy key", ()
 
     await expect(page.getByText(MAP_OPT_IN)).toBeVisible();
   });
+
+  test("removes a recurring user cookie the map does not allow", async ({
+    baseURL,
+    context,
+    page,
+  }) => {
+    // Given by URL, the cookie is bound to the host, as the app sets it.
+    await context.addCookies([
+      { name: RECURRING_USER_COOKIE, value: "1", url: baseURL! },
+    ]);
+
+    await open(page);
+
+    await expect.poll(() => hasRecurringUserCookie(context)).toBe(false);
+  });
 });
 
 test("goes on with a move that stopped halfway", async ({ context, page }) => {
@@ -277,7 +313,7 @@ test("goes on with a move that stopped halfway", async ({ context, page }) => {
   expect(state.ident).toMatchObject(newer);
   expect(state.privacy).toMatchObject(PRIVACY);
   expect(state.terms).toMatchObject(TERMS);
-  expect(state.usability).toMatchObject(USABILITY);
+  expect(state.map).toMatchObject(MAP_SETTINGS);
   await expectOwnKeys(page);
 });
 
@@ -349,6 +385,7 @@ test.describe("a fresh device", () => {
   });
 
   test("keeps the map opt-in as consent and accepted terms", async ({
+    context,
     page,
   }) => {
     await page.goto("/de/map");
@@ -365,6 +402,7 @@ test.describe("a fresh device", () => {
     await expect
       .poll(async () => (await readLocalStorage(page))[KEYS.terms] ?? "")
       .toContain('"accepted":"true"');
+    await expect.poll(() => hasRecurringUserCookie(context)).toBe(true);
     await reload(page);
 
     await expect(page.getByText(MAP_OPT_IN)).not.toBeVisible();

@@ -42,7 +42,7 @@ export function CvmMapView({
   const { enqueue } = useNotifications();
 
   const autoFollowRef = useRef(false);
-  const autoLocation = useAppSelector((state) => state.usability.autoLocation);
+  const autoLocation = useAppSelector((state) => state.map.autoLocation);
   const location = useAppSelector((state) => state.location.location);
   const { pauseFollowing, isFollowing, isWatching, startTrackingAndFollow } =
     useCvmMapFollow();

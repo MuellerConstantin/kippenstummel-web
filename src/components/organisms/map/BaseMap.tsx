@@ -12,7 +12,7 @@ import { LocateControl } from "@/components/organisms/map/LocateControl";
 import { LocateMarker } from "@/components/molecules/map/LocateMarker";
 import { LegalAndAttributionControl } from "./LegalAndAttributionControl";
 import { useAppDispatch, useAppSelector } from "@/store";
-import usabilitySlice from "@/store/slices/usability";
+import mapSlice from "@/store/slices/map";
 import { DEFAULT_MAP_ZOOM } from "@/lib/shared/constants";
 import { GeoCoordinates } from "@/lib/shared/types/geo";
 
@@ -55,7 +55,7 @@ export function BaseMap({
 
   const location = useAppSelector((state) => state.location.location);
   const locatedAt = useAppSelector((state) => state.location.locatedAt);
-  const mapView = useAppSelector((state) => state.usability.mapView);
+  const mapView = useAppSelector((state) => state.map.mapView);
 
   const mapLocale = useMemo(
     () => ({
@@ -118,7 +118,7 @@ export function BaseMap({
       // persisted here to survive the next visit.
       if (initialCenter) {
         dispatch(
-          usabilitySlice.actions.setMapView({
+          mapSlice.actions.setMapView({
             center: initialCenter,
             zoom: DEFAULT_MAP_ZOOM,
           }),
@@ -136,7 +136,7 @@ export function BaseMap({
       const mapZoom = event.target.getZoom();
 
       dispatch(
-        usabilitySlice.actions.setMapView({
+        mapSlice.actions.setMapView({
           center: {
             latitude: mapBounds.getCenter().lat,
             longitude: mapBounds.getCenter().lng,

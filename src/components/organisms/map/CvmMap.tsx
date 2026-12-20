@@ -10,7 +10,6 @@ import { useTranslations } from "next-intl";
 import { useAppDispatch, useAppSelector } from "@/store";
 import privacySlice from "@/store/slices/privacy";
 import termsSlice from "@/store/slices/terms";
-import usabilitySlice from "@/store/slices/usability";
 import { CvmMapFollowProvider } from "@/contexts/CvmMapFollowProvider";
 
 export interface CvmMapProps {
@@ -46,7 +45,6 @@ export function CvmMap(props: CvmMapProps) {
       privacySlice.actions.setConsent({ category: "map", granted: true }),
     );
     dispatch(termsSlice.actions.setAccepted(true));
-    dispatch(usabilitySlice.actions.setRecurringUser(true));
   };
 
   if (props.enableOptIn && (!mapConsent || !termsAccepted)) {

@@ -32,7 +32,7 @@ export function useCvmMapViewportData(
 
   const api = useApi();
 
-  const mapFilters = useAppSelector((state) => state.usability.mapFilters);
+  const mapFilters = useAppSelector((state) => state.map.mapFilters);
 
   const mapFilterQuery = useMemo(() => {
     if (!mapFilters) {

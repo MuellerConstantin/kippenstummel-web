@@ -33,9 +33,7 @@ import { PersistGate } from "redux-persist/integration/react";
 import localStorage from "redux-persist/lib/storage";
 import sessionStorage from "redux-persist/lib/storage/session";
 import { injectStore } from "@/lib/client/api";
-import usabilitySlice, {
-  syncRecurringUserCookie,
-} from "@/store/slices/usability";
+import mapSlice, { syncRecurringUserCookie } from "@/store/slices/map";
 import identSlice from "./slices/ident";
 import privacySlice from "./slices/privacy";
 import termsSlice from "./slices/terms";
@@ -46,24 +44,27 @@ import { getStoredStateWithLegacy } from "./legacyStorage";
 import { PrivacySettingsDialog } from "@/components/organisms/PrivacySettingsDialog";
 import { AnimatedDialogModal } from "@/components/molecules/AnimatedDialogModal";
 
-// Until each slice got a key of its own, usability, ident and privacy were
-// kept together under "kippenstummel", the dark mode within usability and the
-// accepted terms of service within privacy. Their
+// Until each slice got a key of its own, the map settings (then usability),
+// ident and privacy were kept together under "kippenstummel", the dark mode
+// within usability and the accepted terms of service within privacy. Their
 // `getStoredState` takes them from there; remove it from these configs after
 // June 2027.
-const usabilityPersist = persistReducer(
+const mapPersist = persistReducer(
   {
-    key: "kippenstummel-usability",
+    key: "kippenstummel-map",
     version: 1,
     storage: localStorage,
     migrate: createMigrate(
       {
-        // The dark mode moved to the theme slice.
+        // Taken from the legacy usability slice. The dark mode moved to the
+        // theme slice; whether the user is recurring follows from the consent
+        // to the map and the accepted terms of service.
         1: (state) => {
-          const usability = { ...state } as Record<string, unknown>;
-          delete usability.darkMode;
+          const map = { ...state } as Record<string, unknown>;
+          delete map.darkMode;
+          delete map.recurringUser;
 
-          return usability as PersistedState;
+          return map as PersistedState;
         },
       },
       { debug: false },
@@ -73,7 +74,7 @@ const usabilityPersist = persistReducer(
       field: "usability",
     }),
   },
-  usabilitySlice.reducer,
+  mapSlice.reducer,
 );
 
 const themePersist = persistReducer(
@@ -194,7 +195,7 @@ const sessionPersist = persistReducer(
 );
 
 export const rootReducer = combineReducers({
-  usability: usabilityPersist,
+  map: mapPersist,
   theme: themePersist,
   ident: identPersist,
   privacy: privacyPersist,
@@ -205,24 +206,21 @@ export const rootReducer = combineReducers({
 
 const listenerMiddleware = createListenerMiddleware();
 
-listenerMiddleware.startListening({
-  actionCreator: usabilitySlice.actions.setRecurringUser,
-  effect: async (action) => {
-    // Syncs the recurring user state to a cookie to make it accessible in server components and on the initial page load
-    syncRecurringUserCookie(action.payload);
-  },
-});
+/** The map is shown once it is consented to and the terms are accepted. */
+const isMapAllowed = (state: ReturnType<typeof rootReducer>) =>
+  state.privacy.consents.map && state.terms.accepted;
 
 listenerMiddleware.startListening({
-  predicate: (action) =>
-    action.type === REHYDRATE && action.key === "kippenstummel-usability",
+  // Syncs the cookie whenever that changes, and renews it on every start, so
+  // it does not expire while the user is active.
+  predicate: (action, current, previous) =>
+    action.type === REHYDRATE ||
+    isMapAllowed(current as ReturnType<typeof rootReducer>) !==
+      isMapAllowed(previous as ReturnType<typeof rootReducer>),
   effect: async (_action, listenerApi) => {
-    const state = listenerApi.getState() as {
-      usability?: { recurringUser?: boolean };
-    };
-
-    // Renews the recurring user cookie on app start if the user is recurring, to prevent it from expiring while the user is active
-    syncRecurringUserCookie(state.usability?.recurringUser === true);
+    syncRecurringUserCookie(
+      isMapAllowed(listenerApi.getState() as ReturnType<typeof rootReducer>),
+    );
   },
 });
 
