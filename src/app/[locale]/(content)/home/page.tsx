@@ -15,6 +15,7 @@ import { HomeHero } from "@/components/molecules/HomeHero";
 import { getTopRegionsGeoBalanced, REGIONS } from "@/lib/shared/regions";
 import { BASE_URL } from "@/lib/server/seo";
 import { DonateButton } from "@/components/molecules/DonateButton";
+import { PhoneMockup } from "@/components/molecules/PhoneMockup";
 
 interface FeatureItemProps {
   title: string;
@@ -64,6 +65,42 @@ function SectionHeader({ title, eyebrow, children }: SectionHeaderProps) {
   );
 }
 
+interface ShowcaseCardProps {
+  title: string;
+  description: string;
+  screenshot: string;
+}
+
+/**
+ * The stage is shorter than the phone, so the frame runs out at the bottom:
+ * a full portrait phone per card would make the section several screens tall.
+ */
+function ShowcaseCard({ title, description, screenshot }: ShowcaseCardProps) {
+  return (
+    <div className="flex w-[80%] max-w-sm shrink-0 snap-start flex-col overflow-hidden rounded-3xl border border-slate-200 md:w-auto md:max-w-none dark:border-slate-700">
+      <div
+        aria-hidden="true"
+        className="flex h-[20rem] justify-center overflow-hidden bg-green-50 px-6 pt-8 dark:bg-green-900/20"
+      >
+        <PhoneMockup
+          lightSrc={`/images/mockup/${screenshot}-light.png`}
+          darkSrc={`/images/mockup/${screenshot}-dark.png`}
+          sizes="11rem"
+          className="h-fit w-44 shrink-0"
+        />
+      </div>
+      <div className="flex flex-col gap-2 p-6">
+        <h3 className="my-0 text-lg font-semibold text-slate-900 dark:text-white">
+          {title}
+        </h3>
+        <p className="my-0 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+          {description}
+        </p>
+      </div>
+    </div>
+  );
+}
+
 const sectionInner = "mx-auto w-full max-w-[80rem] px-6 py-16 sm:py-20";
 
 function HomeContent() {
@@ -90,6 +127,26 @@ function HomeContent() {
         title: t("features.items.device.title"),
         description: t("features.items.device.description"),
         icon: MonitorSmartphone,
+      },
+    ];
+  }, [t]);
+
+  const showcase = useMemo(() => {
+    return [
+      {
+        title: t("showcase.items.rate.title"),
+        description: t("showcase.items.rate.description"),
+        screenshot: "cvm",
+      },
+      {
+        title: t("showcase.items.karma.title"),
+        description: t("showcase.items.karma.description"),
+        screenshot: "karma",
+      },
+      {
+        title: t("showcase.items.identity.title"),
+        description: t("showcase.items.identity.description"),
+        screenshot: "identity",
       },
     ];
   }, [t]);
@@ -181,6 +238,26 @@ function HomeContent() {
               ),
             })}
           </p>
+        </div>
+      </section>
+      <section>
+        <div className={`${sectionInner} pt-0 sm:pt-0`}>
+          <SectionHeader
+            eyebrow={t("showcase.slogan")}
+            title={t("showcase.title")}
+          >
+            {t("showcase.description")}
+          </SectionHeader>
+          <div className="scrollbar-hide -mx-6 mt-12 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0">
+            {showcase.map((item) => (
+              <ShowcaseCard
+                key={item.screenshot}
+                title={item.title}
+                description={item.description}
+                screenshot={item.screenshot}
+              />
+            ))}
+          </div>
         </div>
       </section>
       <section className="bg-slate-50 dark:bg-slate-900/50">

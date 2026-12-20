@@ -34,6 +34,25 @@
         }
       }
     },
+    "showcase": {
+      "slogan": "So funktioniert's",
+      "title": "Gemeinsam die Karte aktuell halten",
+      "description": "Jeder Automat auf der Karte wird von der Community gepflegt. So kannst du mitmachen.",
+      "items": {
+        "rate": {
+          "title": "Bewerten und korrigieren",
+          "description": "Du stehst vor einem Automaten? Bestätige mit einem Tipp, dass er da ist und funktioniert, oder melde, dass etwas nicht stimmt. Liegt er ein paar Meter daneben, verschiebst du ihn einfach an die richtige Stelle."
+        },
+        "karma": {
+          "title": "Karma sammeln",
+          "description": "Für jeden Beitrag, den die Community bestätigt, bekommst du Karma. Mit wachsendem Karma kannst du mehr auf der Plattform tun und steigst im Leaderboard auf."
+        },
+        "identity": {
+          "title": "Anonym mitmachen",
+          "description": "Du brauchst weder E-Mail noch Telefonnummer. Du bekommst eine anonyme Identität, die nur dir gehört und die du auf ein anderes Gerät übertragen kannst."
+        }
+      }
+    },
     "banner": {
       "title": "Rauchen kann tödlich sein! Probleme mit Rauchen?",
       "description": "Hilfe und Beratung bietet z.B. die Bundeszentrale für gesundheitliche Aufklärung: <link1>www.rauchfrei-info.de</link1> oder telefonisch unter <link2>0800 8 31 31 31</link2> (kostenfrei & anonym)."

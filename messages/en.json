@@ -34,6 +34,25 @@
         }
       }
     },
+    "showcase": {
+      "slogan": "How it works",
+      "title": "Keeping the map up to date, together",
+      "description": "Every machine on the map is maintained by the community. Here is how you can join in.",
+      "items": {
+        "rate": {
+          "title": "Rate and correct",
+          "description": "Standing in front of a machine? Confirm with one tap that it is there and working, or report that something is off. If it is a few metres out, simply move it to the right spot."
+        },
+        "karma": {
+          "title": "Earn karma",
+          "description": "Every contribution the community confirms earns you karma. As your karma grows, you can do more on the platform and climb the leaderboard."
+        },
+        "identity": {
+          "title": "Take part anonymously",
+          "description": "You need neither an email address nor a phone number. You get an anonymous identity that belongs to you alone and that you can transfer to another device."
+        }
+      }
+    },
     "banner": {
       "title": "Smoking can be fatal! Problems with smoking?",
       "description": "Help and advice is available, for example, from the Bundesinstitut für Öffentliche Gesundheit: <link1>www.rauchfrei-info.de</link1> or by phone at <link2>0800 8 31 31 31</link2> (free of charge and anonymously)."

@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
 import { JumbotronCta } from "@/components/organisms/JumbotronCta";
+import { PhoneMockup } from "@/components/molecules/PhoneMockup";
 
 /*
  * The rendered width of the wider mockup: 52 % of the stage, which is at most
@@ -14,56 +14,6 @@ type HomeHeroProps = {
   slogan: string;
   description: string;
 };
-
-interface PhoneMockupProps {
-  lightSrc: string;
-  darkSrc: string;
-  className?: string;
-}
-
-/**
- * The screenshots are taken at an iPhone's usable height (430 × 839 pt), so
- * the frame adds the status bar and home indicator around them instead of
- * letting the rounded screen corners clip the app.
- */
-function PhoneMockup({ lightSrc, darkSrc, className }: PhoneMockupProps) {
-  return (
-    <figure
-      className={`absolute rounded-[2.3rem] bg-slate-700 p-[2%] shadow-[0_1.5rem_3rem_-1.5rem_rgb(0_0_0/0.4)] dark:bg-slate-950 ${className ?? ""}`}
-    >
-      <div className="relative flex aspect-[430/932] w-full flex-col overflow-hidden rounded-[2.1rem] bg-white text-slate-900 dark:bg-slate-900 dark:text-white">
-        <div className="flex h-[6.33%] shrink-0 items-center justify-center">
-          <span className="h-[45%] w-[26%] rounded-full bg-slate-900/85" />
-        </div>
-        {/*
-         * Both variants stay lazy: a lazy image that is hidden never enters the
-         * viewport, so only the one for the active theme is downloaded.
-         */}
-        <div className="relative min-h-0 grow">
-          <Image
-            className="object-cover dark:hidden"
-            src={lightSrc}
-            alt="Mockup"
-            fill
-            sizes={MOCKUP_SIZES}
-            loading="lazy"
-          />
-          <Image
-            className="hidden object-cover dark:block"
-            src={darkSrc}
-            alt="Mockup"
-            fill
-            sizes={MOCKUP_SIZES}
-            loading="lazy"
-          />
-        </div>
-        <div className="flex h-[3.65%] shrink-0 items-center justify-center">
-          <span className="h-[0.15rem] w-[34%] rounded-full bg-current opacity-30" />
-        </div>
-      </div>
-    </figure>
-  );
-}
 
 export function HomeHero({ slogan, description }: HomeHeroProps) {
   const shouldReduceMotion = useReducedMotion();
@@ -94,12 +44,14 @@ export function HomeHero({ slogan, description }: HomeHeroProps) {
           <PhoneMockup
             lightSrc="/images/mockup/home-light.png"
             darkSrc="/images/mockup/home-dark.png"
-            className="top-10 left-0 w-[47%] -rotate-6 lg:top-12"
+            sizes={MOCKUP_SIZES}
+            className="absolute top-10 left-0 w-[47%] -rotate-6 lg:top-12"
           />
           <PhoneMockup
             lightSrc="/images/mockup/map-light.png"
             darkSrc="/images/mockup/map-dark.png"
-            className="top-0 right-0 w-[52%] rotate-3"
+            sizes={MOCKUP_SIZES}
+            className="absolute top-0 right-0 w-[52%] rotate-3"
           />
         </motion.div>
       </div>
