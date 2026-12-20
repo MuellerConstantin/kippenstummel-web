@@ -1,5 +1,6 @@
 import {
   createPersistoid,
+  DEFAULT_VERSION,
   getStoredState,
   type PersistConfig,
   type PersistedState,
@@ -25,6 +26,10 @@ interface LegacyLocation {
  * a device that has not written it there yet, from where it was kept before.
  * The legacy location stays as it is, so a rollback still finds it.
  *
+ * A moved slice runs through the migrations in its config before it is
+ * written, so they can also cut it out of what it was kept with. It is then
+ * written and returned in the version of its config.
+ *
  * Meant for a transition period only. Within it no slice may move again, or
  * the moves would have to be chained. Changes to what a slice holds are
  * migrations in its persist config, not this.
@@ -44,12 +49,22 @@ export function getStoredStateWithLegacy(legacy: LegacyLocation) {
     })) as Partial<Record<string, PersistedState>> | undefined;
 
     // Moved as a whole, the slice keeps the version it was stored with, so
-    // the migrations in its config go on from there.
+    // the migrations in its config go on from there. Taken out of a field, it
+    // has none and runs through all of them.
     const slice = legacy.field
       ? legacyState?.[legacy.field]
       : (legacyState as PersistedState);
 
     if (!slice) return undefined;
+
+    const version = config.version ?? DEFAULT_VERSION;
+    const migrated = config.migrate
+      ? await config.migrate(slice, version)
+      : slice;
+    const moved = {
+      ...migrated,
+      _persist: { version, rehydrated: false },
+    } as NonNullable<PersistedState>;
 
     // Persisting is paused while the store rehydrates, and afterwards a slice
     // is only written once it changes. One that never does would stay at the
@@ -57,9 +72,9 @@ export function getStoredStateWithLegacy(legacy: LegacyLocation) {
     // holds legacy state only once the cookie settings were made, so it may
     // be written right away.
     const persistoid = createPersistoid(config);
-    persistoid.update(slice);
+    persistoid.update(moved);
     await persistoid.flush();
 
-    return slice;
+    return moved;
   };
 }
