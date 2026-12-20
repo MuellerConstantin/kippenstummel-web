@@ -7,7 +7,7 @@ import {
 import { tv } from "tailwind-variants";
 import { motion, HTMLMotionProps } from "motion/react";
 
-const MotionModal = motion(RACModal);
+const MotionModal = motion.create(RACModal);
 
 export type ModalProps = HTMLMotionProps<"div"> &
   ModalOverlayProps & { placement?: "center" | "bottom" };
