@@ -16,7 +16,8 @@ const PRIVACY = {
   mapOptInAllowed: true,
 };
 
-const USABILITY = {
+/** The usability slice of the legacy key, which held the dark mode, too. */
+const LEGACY_USABILITY = {
   darkMode: true,
   recurringUser: true,
   mapView: { center: { latitude: 52.52, longitude: 13.405 }, zoom: 14 },
@@ -26,18 +27,21 @@ const USABILITY = {
 const CAPTCHA_IMAGE =
   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=";
 
+const { darkMode: DARK_MODE, ...USABILITY } = LEGACY_USABILITY;
+
 const LEGACY_KEY = "persist:kippenstummel";
 const KEYS = {
   ident: "persist:kippenstummel-ident",
   privacy: "persist:kippenstummel-privacy",
   usability: "persist:kippenstummel-usability",
+  theme: "persist:kippenstummel-theme",
 };
 
 /** A device the way the release before per-slice keys left it. */
 const legacyValue = serializePersisted({
   ident: IDENTITY,
   privacy: PRIVACY,
-  usability: USABILITY,
+  usability: LEGACY_USABILITY,
 });
 
 /** Puts entries into a fresh device's localStorage before the app starts. */
@@ -90,6 +94,8 @@ function expectRestored(state: Awaited<ReturnType<typeof readStore>>) {
   expect(state.ident).toMatchObject(IDENTITY);
   expect(state.privacy).toMatchObject(PRIVACY);
   expect(state.usability).toMatchObject(USABILITY);
+  expect(state.usability).not.toHaveProperty("darkMode");
+  expect(state.theme.darkMode).toBe(DARK_MODE);
 }
 
 test.beforeEach(async ({ context }) => {
@@ -140,6 +146,29 @@ test.describe("a device that kept its slices under the legacy key", () => {
 
   test("applies the dark mode before the first paint", async ({ page }) => {
     await page.goto("/de/imprint");
+
+    await expect(page.locator("html")).toHaveClass(/dark/);
+  });
+
+  test("keeps the dark mode under the theme key alone", async ({ page }) => {
+    await open(page);
+    await expectOwnKeys(page);
+
+    const stored = await readLocalStorage(page);
+    expect(JSON.parse(stored[KEYS.theme]!)).toMatchObject({
+      darkMode: "true",
+    });
+    expect(JSON.parse(stored[KEYS.usability]!)).not.toHaveProperty("darkMode");
+  });
+
+  test("applies the dark mode before the first paint once the legacy key is gone", async ({
+    page,
+  }) => {
+    await open(page);
+    await expectOwnKeys(page);
+
+    await page.evaluate((key) => localStorage.removeItem(key), LEGACY_KEY);
+    await page.reload();
 
     await expect(page.locator("html")).toHaveClass(/dark/);
   });
@@ -218,6 +247,21 @@ test.describe("a fresh device", () => {
     await expect
       .poll(async () => (await readStore(page)).ident)
       .toMatchObject(IDENTITY);
+  });
+
+  test("keeps a dark mode switched on", async ({ page }) => {
+    await page.emulateMedia({ colorScheme: "light" });
+    await page.goto("/de/imprint");
+    await page.getByRole("button", { name: /alle akzeptieren/i }).click();
+    await page.getByRole("button", { name: /weitere optionen/i }).click();
+    await page.getByText(/dunkler modus/i).click();
+
+    await expect
+      .poll(async () => (await readLocalStorage(page))[KEYS.theme] ?? "")
+      .toContain('"darkMode":"true"');
+    await page.reload();
+
+    await expect(page.locator("html")).toHaveClass(/dark/);
   });
 
   for (const choice of [/alle akzeptieren/i, /ablehnen/i]) {

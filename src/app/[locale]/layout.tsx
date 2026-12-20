@@ -41,26 +41,26 @@ const outfit = localFont({
 /*
  * Applies the stored theme before the first paint. The store only restores it
  * after hydration, which would otherwise flash the light theme on every load.
- * Mirrors the persisted `usability.darkMode` and its system default; errors
- * are ignored because `ThemeSwitcher` corrects the class once rehydrated.
+ * Mirrors the persisted `theme.darkMode` and its system default; errors are
+ * ignored because `ThemeSwitcher` corrects the class once rehydrated.
  * redux-persist serializes each field of a slice on its own. A device that
- * still holds the slices under the legacy key has its theme there until the
- * store writes the slice under its own key; drop that fallback together with
- * the store's, after June 2027.
+ * still holds the slices under the legacy key has the dark mode in its
+ * usability slice until the store writes the theme under its own key; drop
+ * that fallback together with the store's, after June 2027.
  */
 const themeScript = `(function () {
   try {
     var dark;
-    var usability;
-    var stored = localStorage.getItem("persist:kippenstummel-usability");
+    var theme;
+    var stored = localStorage.getItem("persist:kippenstummel-theme");
     if (stored) {
-      usability = { darkMode: JSON.parse(JSON.parse(stored).darkMode || "null") };
+      theme = { darkMode: JSON.parse(JSON.parse(stored).darkMode || "null") };
     } else {
       var legacy = localStorage.getItem("persist:kippenstummel");
-      usability = legacy && JSON.parse(JSON.parse(legacy).usability || "null");
+      theme = legacy && JSON.parse(JSON.parse(legacy).usability || "null");
     }
-    if (usability && typeof usability.darkMode === "boolean") {
-      dark = usability.darkMode;
+    if (theme && typeof theme.darkMode === "boolean") {
+      dark = theme.darkMode;
     }
     if (dark === undefined) {
       dark = matchMedia("(prefers-color-scheme: dark)").matches;

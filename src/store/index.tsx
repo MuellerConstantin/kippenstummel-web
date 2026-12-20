@@ -27,6 +27,7 @@ import {
   PURGE,
   REGISTER,
   type Persistor,
+  type PersistedState,
 } from "redux-persist";
 import { PersistGate } from "redux-persist/integration/react";
 import localStorage from "redux-persist/lib/storage";
@@ -39,25 +40,65 @@ import identSlice from "./slices/ident";
 import privacySlice from "./slices/privacy";
 import locationSlice from "./slices/location";
 import sessionSlice from "./slices/session";
+import themeSlice from "./slices/theme";
 import { getStoredStateWithLegacy } from "./legacyStorage";
 import { PrivacySettingsDialog } from "@/components/organisms/PrivacySettingsDialog";
 import { AnimatedDialogModal } from "@/components/molecules/AnimatedDialogModal";
 
 // Until each slice got a key of its own, usability, ident and privacy were
-// kept together under "kippenstummel". Their `getStoredState` takes them from
-// there; remove it from these configs after June 2027.
+// kept together under "kippenstummel", the dark mode within usability. Their
+// `getStoredState` takes them from there; remove it from these configs after
+// June 2027.
 const usabilityPersist = persistReducer(
   {
     key: "kippenstummel-usability",
-    version: 1,
+    version: 2,
     storage: localStorage,
-    migrate: createMigrate({}, { debug: false }),
+    migrate: createMigrate(
+      {
+        // The dark mode moved to the theme slice.
+        2: (state) => {
+          const usability = { ...state } as Record<string, unknown>;
+          delete usability.darkMode;
+
+          return usability as PersistedState;
+        },
+      },
+      { debug: false },
+    ),
     getStoredState: getStoredStateWithLegacy({
       key: "kippenstummel",
       field: "usability",
     }),
   },
   usabilitySlice.reducer,
+);
+
+const themePersist = persistReducer(
+  {
+    key: "kippenstummel-theme",
+    version: 1,
+    storage: localStorage,
+    migrate: createMigrate(
+      {
+        // Taken from the legacy usability slice, which held the dark mode
+        // among the map settings.
+        1: (state) => {
+          const { darkMode } = (state ?? {}) as { darkMode?: unknown };
+
+          return (
+            typeof darkMode === "boolean" ? { darkMode } : {}
+          ) as PersistedState;
+        },
+      },
+      { debug: false },
+    ),
+    getStoredState: getStoredStateWithLegacy({
+      key: "kippenstummel",
+      field: "usability",
+    }),
+  },
+  themeSlice.reducer,
 );
 
 const identPersist = persistReducer(
@@ -100,6 +141,7 @@ const sessionPersist = persistReducer(
 
 export const rootReducer = combineReducers({
   usability: usabilityPersist,
+  theme: themePersist,
   ident: identPersist,
   privacy: privacyPersist,
   location: locationSlice.reducer,
@@ -184,7 +226,7 @@ function ThemeSwitcher({
   children: React.ReactNode;
 }>) {
   const rehydrated = useRehydrated();
-  const darkMode = useAppSelector((state) => state.usability.darkMode);
+  const darkMode = useAppSelector((state) => state.theme.darkMode);
 
   useEffect(() => {
     // Until the stored choice is back, the class set by the theme script in

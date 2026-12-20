@@ -24,7 +24,7 @@ import { Popover } from "@/components/atoms/Popover";
 import { IdentIcon } from "@/components/atoms/IdentIcon";
 import { ListBox, ListBoxItem } from "@/components/atoms/ListBox";
 import { useAppSelector, useAppDispatch, useRehydrated } from "@/store";
-import usabilitySlice from "@/store/slices/usability";
+import themeSlice from "@/store/slices/theme";
 import { useRouter, usePathname } from "@/i18n/navigation";
 import { IdentInfo } from "@/lib/shared/types/ident";
 import { AxiosError } from "axios";
@@ -182,13 +182,13 @@ function OptionsEntry({ icon: Icon, label }: OptionsEntryProps) {
 function DarkModeSwitch() {
   const t = useTranslations("Navbar");
   const dispatch = useAppDispatch();
-  const darkMode = useAppSelector((state) => state.usability.darkMode);
+  const darkMode = useAppSelector((state) => state.theme.darkMode);
 
   return (
     <Switch
       isSelected={darkMode}
       onChange={(newDarkMode) =>
-        dispatch(usabilitySlice.actions.setDarkMode(newDarkMode))
+        dispatch(themeSlice.actions.setDarkMode(newDarkMode))
       }
       className="w-full flex-row-reverse justify-between gap-3 px-2.5 py-1.5"
     >
