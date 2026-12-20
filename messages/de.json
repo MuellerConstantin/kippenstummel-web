@@ -669,7 +669,7 @@
   },
   "PrivacySettingsDialog": {
     "title": "Wir verwenden Cookies",
-    "description": "Wir nutzen Cookies und ähnliche Technologien, um Inhalte zu personalisieren, Medien einzubinden und den Website-Traffic zu analysieren. Dabei verarbeiten wir personenbezogene Daten (z. B. IP-Adresse) und geben diese, wie in den Datenschutzeinstellungen beschrieben, unter Umständen an Dritte weiter. Für Details siehe unsere <privacyHyperlink>Datenschutzerklärung</privacyHyperlink>.",
+    "description": "Wir nutzen Cookies und ähnliche Technologien, um Medien einzubinden und den Website-Traffic zu analysieren. Dabei verarbeiten wir personenbezogene Daten (z. B. IP-Adresse) und geben diese, wie in den Datenschutzeinstellungen beschrieben, unter Umständen an Dritte weiter. Für Details siehe unsere <privacyHyperlink>Datenschutzerklärung</privacyHyperlink>.",
     "accept": "Alle akzeptieren",
     "decline": "Ablehnen",
     "adapt": "Anpassen",
