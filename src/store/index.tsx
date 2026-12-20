@@ -13,6 +13,8 @@ import {
   configureStore,
   combineReducers,
   createListenerMiddleware,
+  isAnyOf,
+  type Middleware,
 } from "@reduxjs/toolkit";
 import {
   persistStore,
@@ -128,7 +130,26 @@ listenerMiddleware.startListening({
   },
 });
 
+const isCookieChoice = isAnyOf(
+  privacySlice.actions.acceptAll,
+  privacySlice.actions.declineAll,
+  privacySlice.actions.saveCustom,
+);
+
 export const makeStore = () => {
+  // The middleware below is created before the persistor it resumes.
+  const persistorRef: { current?: Persistor } = {};
+
+  // The cookie settings are made while persisting is paused, and redux-persist
+  // only writes what changes once it resumes. Resuming right before the
+  // choice gets it written like any other change.
+  const resumePersistingOnCookieChoice: Middleware =
+    () => (next) => (action) => {
+      if (isCookieChoice(action)) persistorRef.current?.persist();
+
+      return next(action);
+    };
+
   const store = configureStore({
     reducer: rootReducer,
     middleware: (getDefaultMiddleware) =>
@@ -137,11 +158,12 @@ export const makeStore = () => {
           ignoredActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER],
         },
       })
-        .concat()
+        .concat(resumePersistingOnCookieChoice)
         .concat(listenerMiddleware.middleware),
   });
 
   const persistor = persistStore(store);
+  persistorRef.current = persistor;
 
   persistor.pause();
 

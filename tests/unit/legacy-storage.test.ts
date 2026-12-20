@@ -9,10 +9,10 @@ const ident = {
   secret: "secret",
 };
 
-function memoryStorage(entries: Record<string, string> = {}): WebStorage {
+function memoryStorage(entries: Record<string, string> = {}) {
   const items = new Map(Object.entries(entries));
 
-  return {
+  const storage: WebStorage = {
     getItem: async (key) => items.get(key) ?? null,
     setItem: async (key, value) => {
       items.set(key, value);
@@ -21,6 +21,17 @@ function memoryStorage(entries: Record<string, string> = {}): WebStorage {
       items.delete(key);
     },
   };
+
+  return Object.assign(storage, { keys: () => [...items.keys()] });
+}
+
+/** A storage that holds `entries` but fails every write, as a full one does. */
+function failingStorage(entries: Record<string, string>) {
+  const storage = memoryStorage(entries);
+
+  return Object.assign(storage, {
+    setItem: () => Promise.reject(new Error("QuotaExceededError")),
+  });
 }
 
 /** A value the way redux-persist writes it: every field serialized on its own. */
@@ -77,8 +88,53 @@ describe("getStoredStateWithLegacy", () => {
       expect(await read(storage)).toEqual(newer);
     });
 
-    it("finds nothing on a fresh device", async () => {
-      expect(await read(memoryStorage())).toBeUndefined();
+    it("finds nothing and writes nothing on a fresh device", async () => {
+      const storage = memoryStorage();
+
+      expect(await read(storage)).toBeUndefined();
+      expect(storage.keys()).toEqual([]);
+    });
+
+    it("finds nothing if the legacy key lacks the slice", async () => {
+      const legacy = serialize({ privacy: {} });
+      const storage = memoryStorage({ "persist:kippenstummel": legacy });
+
+      expect(await read(storage)).toBeUndefined();
+      expect(storage.keys()).toEqual(["persist:kippenstummel"]);
+    });
+
+    it("leaves an unreadable legacy key as it is", async () => {
+      const storage = memoryStorage({ "persist:kippenstummel": "{broken" });
+
+      await expect(read(storage)).rejects.toThrow();
+      expect(storage.keys()).toEqual(["persist:kippenstummel"]);
+      expect(await storage.getItem("persist:kippenstummel")).toBe("{broken");
+    });
+
+    it("still returns the slice if writing it fails, and tries again next time", async () => {
+      const legacy = serialize({ ident, privacy: {} });
+      const storage = failingStorage({ "persist:kippenstummel": legacy });
+
+      expect(await read(storage)).toEqual(ident);
+      expect(storage.keys()).toEqual(["persist:kippenstummel"]);
+      expect(await read(storage)).toEqual(ident);
+    });
+
+    it("takes each slice on its own, so a half finished move goes on", async () => {
+      const newer = { ...ident, identity: "another-identity" };
+      const privacy = { cookieSettingsSelected: true };
+      const storage = memoryStorage({
+        "persist:kippenstummel-ident": serialize(newer),
+        "persist:kippenstummel": serialize({ ident, privacy }),
+      });
+
+      expect(await read(storage)).toEqual(newer);
+      expect(
+        await getStoredStateWithLegacy({
+          key: "kippenstummel",
+          field: "privacy",
+        })({ key: "kippenstummel-privacy", storage }),
+      ).toEqual(privacy);
     });
   });
 

@@ -1,4 +1,4 @@
-import { expect, test } from "playwright/test";
+import { expect, test, type BrowserContext, type Page } from "playwright/test";
 import { mockBff } from "./support/bff";
 import { readStore, serializePersisted } from "./support/store";
 
@@ -8,67 +8,238 @@ const IDENTITY = {
   secret: "secret-of-the-device",
 };
 
+const PRIVACY = {
+  cookieSettingsSelected: true,
+  allowTechnicalCookies: true,
+  allowAnalyticsCookies: false,
+  allowPersonalizationCookies: true,
+  mapOptInAllowed: true,
+};
+
+const USABILITY = {
+  darkMode: true,
+  recurringUser: true,
+  mapView: { center: { latitude: 52.52, longitude: 13.405 }, zoom: 14 },
+  mapFilters: { score: { min: 0, max: 10 } },
+};
+
+const CAPTCHA_IMAGE =
+  "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=";
+
+const LEGACY_KEY = "persist:kippenstummel";
+const KEYS = {
+  ident: "persist:kippenstummel-ident",
+  privacy: "persist:kippenstummel-privacy",
+  usability: "persist:kippenstummel-usability",
+};
+
 /** A device the way the release before per-slice keys left it. */
 const legacyValue = serializePersisted({
   ident: IDENTITY,
-  privacy: {
-    cookieSettingsSelected: true,
-    allowTechnicalCookies: true,
-    allowAnalyticsCookies: false,
-    allowPersonalizationCookies: false,
-    mapOptInAllowed: false,
-  },
-  usability: {
-    darkMode: true,
-    recurringUser: false,
-    mapView: { center: { latitude: 52.52, longitude: 13.405 }, zoom: 14 },
-    mapFilters: {},
-  },
+  privacy: PRIVACY,
+  usability: USABILITY,
 });
 
-test("keeps what a device stored before each slice had its own key", async ({
-  context,
-  page,
-}) => {
-  await context.addInitScript(
-    ({ key, value }) => {
-      if (!localStorage.getItem(key)) localStorage.setItem(key, value);
-    },
-    { key: "persist:kippenstummel", value: legacyValue },
-  );
-  await mockBff(context, {});
+/** Puts entries into a fresh device's localStorage before the app starts. */
+async function seedLocalStorage(
+  context: BrowserContext,
+  entries: Record<string, string>,
+) {
+  await context.addInitScript((entries) => {
+    if (localStorage.length > 0) return;
 
-  await page.goto("/de/imprint");
+    for (const [key, value] of Object.entries(entries)) {
+      localStorage.setItem(key, value);
+    }
+  }, entries);
+}
+
+/** Opens a page and waits until the store has restored what is stored. */
+async function open(page: Page, path = "/de/imprint") {
+  await page.goto(path);
   await page.waitForFunction(() => "__getState__" in window);
-
   await expect
-    .poll(async () => (await readStore(page)).ident)
-    .toMatchObject(IDENTITY);
-  expect((await readStore(page)).usability.darkMode).toBe(true);
-  await expect(page.locator("html")).toHaveClass(/dark/);
-  await expect(
-    page.getByRole("heading", { name: /wir verwenden cookies/i }),
-  ).not.toBeVisible();
-
-  const readStorage = () =>
-    page.evaluate(() => ({
-      ident: localStorage.getItem("persist:kippenstummel-ident"),
-      usability: localStorage.getItem("persist:kippenstummel-usability"),
-      legacy: localStorage.getItem("persist:kippenstummel"),
-    }));
-
-  await expect
-    .poll(async () => {
-      const stored = await readStorage();
-      return stored.ident !== null && stored.usability !== null;
-    })
+    .poll(async () => (await readStore(page)).privacy.cookieSettingsSelected)
     .toBe(true);
-  expect((await readStorage()).legacy).toBe(legacyValue);
+}
 
+async function reload(page: Page) {
   await page.reload();
   await page.waitForFunction(() => "__getState__" in window);
+}
 
+function readLocalStorage(page: Page) {
+  return page.evaluate(() =>
+    Object.fromEntries(
+      Object.keys(localStorage).map((key) => [key, localStorage.getItem(key)]),
+    ),
+  );
+}
+
+/** Waits until every slice is kept under its own key. */
+async function expectOwnKeys(page: Page) {
   await expect
-    .poll(async () => (await readStore(page)).ident)
-    .toMatchObject(IDENTITY);
+    .poll(async () => {
+      const stored = await readLocalStorage(page);
+      return Object.values(KEYS).every((key) => stored[key] != null);
+    })
+    .toBe(true);
+}
+
+function expectRestored(state: Awaited<ReturnType<typeof readStore>>) {
+  expect(state.ident).toMatchObject(IDENTITY);
+  expect(state.privacy).toMatchObject(PRIVACY);
+  expect(state.usability).toMatchObject(USABILITY);
+}
+
+test.beforeEach(async ({ context }) => {
+  await mockBff(context, {});
+});
+
+test.describe("a device that kept its slices under the legacy key", () => {
+  test.beforeEach(async ({ context }) => {
+    await seedLocalStorage(context, { [LEGACY_KEY]: legacyValue });
+  });
+
+  test("restores every slice", async ({ page }) => {
+    await open(page);
+
+    expectRestored(await readStore(page));
+    await expect(
+      page.getByRole("heading", { name: /wir verwenden cookies/i }),
+    ).not.toBeVisible();
+  });
+
+  test("writes every slice under its own key without anything changing", async ({
+    page,
+  }) => {
+    await open(page);
+
+    await expectOwnKeys(page);
+  });
+
+  test("leaves the legacy key as it was, for a rollback", async ({ page }) => {
+    await open(page);
+    await expectOwnKeys(page);
+
+    expect((await readLocalStorage(page))[LEGACY_KEY]).toBe(legacyValue);
+  });
+
+  test("keeps everything once the legacy key is gone", async ({ page }) => {
+    await open(page);
+    await expectOwnKeys(page);
+
+    await page.evaluate((key) => localStorage.removeItem(key), LEGACY_KEY);
+    await reload(page);
+
+    await expect
+      .poll(async () => (await readStore(page)).ident)
+      .toMatchObject(IDENTITY);
+    expectRestored(await readStore(page));
+  });
+
+  test("applies the dark mode before the first paint", async ({ page }) => {
+    await page.goto("/de/imprint");
+
+    await expect(page.locator("html")).toHaveClass(/dark/);
+  });
+
+  test("renews the recurring user cookie", async ({ context, page }) => {
+    await open(page);
+
+    await expect
+      .poll(async () =>
+        (await context.cookies()).some(
+          (cookie) =>
+            cookie.name === "kippenstummel-recurring-user" &&
+            cookie.value === "1",
+        ),
+      )
+      .toBe(true);
+  });
+});
+
+test("goes on with a move that stopped halfway", async ({ context, page }) => {
+  const newer = { ...IDENTITY, identity: "another-identity" };
+  await seedLocalStorage(context, {
+    [KEYS.ident]: serializePersisted(newer),
+    [LEGACY_KEY]: legacyValue,
+  });
+
+  await open(page);
+
+  const state = await readStore(page);
+  expect(state.ident).toMatchObject(newer);
+  expect(state.privacy).toMatchObject(PRIVACY);
+  expect(state.usability).toMatchObject(USABILITY);
+  await expectOwnKeys(page);
+});
+
+test.describe("a fresh device", () => {
+  test("stores nothing before the cookie settings are made", async ({
+    page,
+  }) => {
+    await page.goto("/de/imprint");
+    await expect(
+      page.getByRole("heading", { name: /wir verwenden cookies/i }),
+    ).toBeVisible();
+
+    expect(await readLocalStorage(page)).toEqual({});
+  });
+
+  test("keeps an identity created after the cookie settings", async ({
+    context,
+    page,
+  }) => {
+    await mockBff(context, {
+      "GET /captcha": () => ({
+        body: { id: "captcha-id", content: CAPTCHA_IMAGE },
+      }),
+      "GET /auth/register": () => ({
+        body: { identity: IDENTITY.identity, secret: IDENTITY.secret },
+      }),
+      "POST /auth/login": () => ({
+        body: { identity: IDENTITY.identity, token: IDENTITY.token },
+      }),
+    });
+
+    await page.goto("/de/home");
+    await page.getByRole("button", { name: /alle akzeptieren/i }).click();
+    await page.getByRole("button", { name: /weitere optionen/i }).click();
+    await page.getByRole("button", { name: /identität anlegen/i }).click();
+    await page.getByPlaceholder(/captcha eingeben/i).fill("solution");
+    await page.getByRole("button", { name: /bestätigen/i }).click();
+
+    await expect
+      .poll(async () => (await readLocalStorage(page))[KEYS.ident] ?? "")
+      .toContain(IDENTITY.identity);
+    await reload(page);
+
+    await expect
+      .poll(async () => (await readStore(page)).ident)
+      .toMatchObject(IDENTITY);
+  });
+
+  for (const choice of [/alle akzeptieren/i, /ablehnen/i]) {
+    test(`keeps the cookie settings across a reload (${choice.source})`, async ({
+      page,
+    }) => {
+      await page.goto("/de/imprint");
+      await page.getByRole("button", { name: choice }).click();
+
+      await expect
+        .poll(async () => (await readLocalStorage(page))[KEYS.privacy] != null)
+        .toBe(true);
+      await reload(page);
+
+      await expect
+        .poll(
+          async () => (await readStore(page)).privacy.cookieSettingsSelected,
+        )
+        .toBe(true);
+      await expect(
+        page.getByRole("heading", { name: /wir verwenden cookies/i }),
+      ).not.toBeVisible();
+    });
+  }
 });
