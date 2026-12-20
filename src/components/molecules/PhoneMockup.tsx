@@ -25,7 +25,7 @@ export function PhoneMockup({
     >
       <div className="relative flex aspect-[430/932] w-full flex-col overflow-hidden rounded-[2.1rem] bg-white text-slate-900 dark:bg-slate-900 dark:text-white">
         <div className="flex h-[6.33%] shrink-0 items-center justify-center">
-          <span className="h-[45%] w-[26%] rounded-full bg-slate-900/85" />
+          <span className="h-[45%] w-[26%] rounded-full bg-slate-900/85 dark:bg-black" />
         </div>
         {/*
          * Both variants stay lazy: a lazy image that is hidden never enters the
