@@ -37,39 +37,71 @@ import identSlice from "./slices/ident";
 import privacySlice from "./slices/privacy";
 import locationSlice from "./slices/location";
 import sessionSlice from "./slices/session";
+import { getStoredStateWithLegacy } from "./legacyStorage";
 import { PrivacySettingsDialog } from "@/components/organisms/PrivacySettingsDialog";
 import { AnimatedDialogModal } from "@/components/molecules/AnimatedDialogModal";
 
-const migrations = {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  3: (state: any) => {
-    syncRecurringUserCookie(state?.usability?.recurringUser === true);
-
-    return state;
+// Until each slice got a key of its own, usability, ident and privacy were
+// kept together under "kippenstummel". Their `getStoredState` takes them from
+// there; remove it from these configs after June 2027.
+const usabilityPersist = persistReducer(
+  {
+    key: "kippenstummel-usability",
+    version: 1,
+    storage: localStorage,
+    migrate: createMigrate({}, { debug: false }),
+    getStoredState: getStoredStateWithLegacy({
+      key: "kippenstummel",
+      field: "usability",
+    }),
   },
-};
+  usabilitySlice.reducer,
+);
 
-const rootPersistConfig = {
-  key: "kippenstummel",
-  version: 3,
-  storage: localStorage,
-  whitelist: ["usability", "ident", "privacy"],
-  blacklist: ["session", "location"],
-  migrate: createMigrate(migrations, { debug: false }),
-};
+const identPersist = persistReducer(
+  {
+    key: "kippenstummel-ident",
+    version: 1,
+    storage: localStorage,
+    migrate: createMigrate({}, { debug: false }),
+    getStoredState: getStoredStateWithLegacy({
+      key: "kippenstummel",
+      field: "ident",
+    }),
+  },
+  identSlice.reducer,
+);
 
-const sessionPersistConfig = {
-  key: "kippenstummel-session",
-  version: 1,
-  storage: sessionStorage,
-};
+const privacyPersist = persistReducer(
+  {
+    key: "kippenstummel-privacy",
+    version: 1,
+    storage: localStorage,
+    migrate: createMigrate({}, { debug: false }),
+    getStoredState: getStoredStateWithLegacy({
+      key: "kippenstummel",
+      field: "privacy",
+    }),
+  },
+  privacySlice.reducer,
+);
+
+const sessionPersist = persistReducer(
+  {
+    key: "kippenstummel-session",
+    version: 1,
+    storage: sessionStorage,
+    migrate: createMigrate({}, { debug: false }),
+  },
+  sessionSlice.reducer,
+);
 
 export const rootReducer = combineReducers({
-  usability: usabilitySlice.reducer,
-  ident: identSlice.reducer,
-  privacy: privacySlice.reducer,
+  usability: usabilityPersist,
+  ident: identPersist,
+  privacy: privacyPersist,
   location: locationSlice.reducer,
-  session: persistReducer(sessionPersistConfig, sessionSlice.reducer),
+  session: sessionPersist,
 });
 
 const listenerMiddleware = createListenerMiddleware();
@@ -83,7 +115,8 @@ listenerMiddleware.startListening({
 });
 
 listenerMiddleware.startListening({
-  predicate: (action) => action.type === REHYDRATE,
+  predicate: (action) =>
+    action.type === REHYDRATE && action.key === "kippenstummel-usability",
   effect: async (_action, listenerApi) => {
     const state = listenerApi.getState() as {
       usability?: { recurringUser?: boolean };
@@ -95,11 +128,9 @@ listenerMiddleware.startListening({
   },
 });
 
-const persistedReducer = persistReducer(rootPersistConfig, rootReducer);
-
 export const makeStore = () => {
   const store = configureStore({
-    reducer: persistedReducer,
+    reducer: rootReducer,
     middleware: (getDefaultMiddleware) =>
       getDefaultMiddleware({
         serializableCheck: {
