@@ -3,8 +3,13 @@ import type { RootState } from "@/store";
 
 type Stored<S> = Omit<S, "_persist">;
 
-/** A value the way redux-persist writes it: every field serialized on its own. */
-export function serializePersisted(state: object): string {
+/**
+ * A value the way redux-persist writes it: every field serialized on its own.
+ * Without a version it counts as written before any migration, so all of the
+ * slice's migrations run on it; state in the current shape needs the version
+ * of its persist config.
+ */
+export function serializePersisted(state: object, version = -1): string {
   return JSON.stringify({
     ...Object.fromEntries(
       Object.entries(state).map(([field, value]) => [
@@ -12,7 +17,7 @@ export function serializePersisted(state: object): string {
         JSON.stringify(value),
       ]),
     ),
-    _persist: JSON.stringify({ version: -1, rehydrated: true }),
+    _persist: JSON.stringify({ version, rehydrated: true }),
   });
 }
 
@@ -27,15 +32,12 @@ export async function seedStore(
   state: { ident?: Stored<RootState["ident"]> } = {},
 ) {
   const privacy: Stored<RootState["privacy"]> = {
-    cookieSettingsSelected: true,
-    allowTechnicalCookies: true,
-    allowAnalyticsCookies: false,
-    allowPersonalizationCookies: false,
-    mapOptInAllowed: false,
+    consentSelected: true,
+    consents: { analytics: false, map: false },
   };
 
   const entries: Record<string, string> = {
-    ["persist:kippenstummel-privacy"]: serializePersisted(privacy),
+    ["persist:kippenstummel-privacy"]: serializePersisted(privacy, 1),
     ...(state.ident && {
       ["persist:kippenstummel-ident"]: serializePersisted(state.ident),
     }),

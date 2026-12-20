@@ -29,11 +29,10 @@ test("Checks for cookie dialog and allow all cookies", async ({ page }) => {
     return w.__getState__!().privacy;
   });
 
-  expect(privacyState.cookieSettingsSelected).toBe(true);
+  expect(privacyState.consentSelected).toBe(true);
 
-  expect(privacyState.allowAnalyticsCookies).toBe(true);
-  expect(privacyState.allowPersonalizationCookies).toBe(true);
-  expect(privacyState.allowTechnicalCookies).toBe(true);
+  // The map is consented to in its opt-in, not in this dialog yet.
+  expect(privacyState.consents).toEqual({ analytics: true, map: false });
 });
 
 test("Checks for cookie dialog and decline all cookies", async ({ page }) => {
@@ -65,9 +64,7 @@ test("Checks for cookie dialog and decline all cookies", async ({ page }) => {
     return w.__getState__!().privacy;
   });
 
-  expect(privacyState.cookieSettingsSelected).toBe(true);
+  expect(privacyState.consentSelected).toBe(true);
 
-  expect(privacyState.allowAnalyticsCookies).toBe(false);
-  expect(privacyState.allowPersonalizationCookies).toBe(false);
-  expect(privacyState.allowTechnicalCookies).toBe(true);
+  expect(privacyState.consents).toEqual({ analytics: false, map: false });
 });

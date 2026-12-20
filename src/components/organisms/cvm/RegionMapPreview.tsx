@@ -30,16 +30,15 @@ export function RegionMapPreview({ region, href }: RegionMapPreviewProps) {
   const t = useTranslations("CvmRegionPage");
 
   const rehydrated = useRehydrated();
-  const mapOptInAllowed = useAppSelector(
-    (state) => state.privacy.mapOptInAllowed,
-  );
+  const mapConsent = useAppSelector((state) => state.privacy.consents.map);
+  const termsAccepted = useAppSelector((state) => state.terms.accepted);
 
   // The consent is only known once the persisted state is back.
   if (!rehydrated) {
     return <div className={`${frame} bg-slate-50 dark:bg-slate-900`} />;
   }
 
-  if (!mapOptInAllowed) {
+  if (!mapConsent || !termsAccepted) {
     return (
       <div
         className={`${frame} flex flex-col items-center justify-center gap-3 bg-slate-50 p-6 text-center dark:bg-slate-900`}

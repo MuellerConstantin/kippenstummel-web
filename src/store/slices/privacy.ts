@@ -1,52 +1,39 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
-interface PrivacyState {
-  cookieSettingsSelected: boolean;
-  allowTechnicalCookies: boolean;
-  allowAnalyticsCookies: boolean;
-  allowPersonalizationCookies: boolean;
-  mapOptInAllowed: boolean;
+export interface ConsentFlags {
+  /** Extended analytics with Umami. */
+  analytics: boolean;
+  /** Loading the map, whose tiles come from a third party. */
+  map: boolean;
+}
+
+export interface PrivacyState {
+  consentSelected: boolean;
+  consents: ConsentFlags;
 }
 
 const initialState: PrivacyState = {
-  cookieSettingsSelected: false,
-  allowTechnicalCookies: true,
-  allowAnalyticsCookies: false,
-  allowPersonalizationCookies: false,
-  mapOptInAllowed: false,
+  consentSelected: false,
+  consents: {
+    analytics: false,
+    map: false,
+  },
 };
 
 const privacySlice = createSlice({
   name: "privacy",
   initialState,
   reducers: {
-    setCookieSettingsSet: (state, action: PayloadAction<boolean>) => {
-      state.cookieSettingsSelected = action.payload;
+    setConsents(state, action: PayloadAction<Partial<ConsentFlags>>) {
+      state.consentSelected = true;
+      state.consents = { ...state.consents, ...action.payload };
     },
-    acceptAll: (state) => {
-      state.cookieSettingsSelected = true;
-      state.allowAnalyticsCookies = true;
-      state.allowPersonalizationCookies = true;
-    },
-    declineAll: (state) => {
-      state.cookieSettingsSelected = true;
-      state.allowAnalyticsCookies = false;
-      state.allowPersonalizationCookies = false;
-    },
-    saveCustom: (
+    setConsent(
       state,
-      action: PayloadAction<{
-        allowAnalyticsCookies: boolean;
-        allowPersonalizationCookies: boolean;
-      }>,
-    ) => {
-      state.cookieSettingsSelected = true;
-      state.allowAnalyticsCookies = action.payload.allowAnalyticsCookies;
-      state.allowPersonalizationCookies =
-        action.payload.allowPersonalizationCookies;
-    },
-    setMapOptInAllowed: (state, action: PayloadAction<boolean>) => {
-      state.mapOptInAllowed = action.payload;
+      action: PayloadAction<{ category: keyof ConsentFlags; granted: boolean }>,
+    ) {
+      state.consentSelected = true;
+      state.consents[action.payload.category] = action.payload.granted;
     },
   },
 });

@@ -38,6 +38,7 @@ import usabilitySlice, {
 } from "@/store/slices/usability";
 import identSlice from "./slices/ident";
 import privacySlice from "./slices/privacy";
+import termsSlice from "./slices/terms";
 import locationSlice from "./slices/location";
 import sessionSlice from "./slices/session";
 import themeSlice from "./slices/theme";
@@ -46,18 +47,19 @@ import { PrivacySettingsDialog } from "@/components/organisms/PrivacySettingsDia
 import { AnimatedDialogModal } from "@/components/molecules/AnimatedDialogModal";
 
 // Until each slice got a key of its own, usability, ident and privacy were
-// kept together under "kippenstummel", the dark mode within usability. Their
+// kept together under "kippenstummel", the dark mode within usability and the
+// accepted terms of service within privacy. Their
 // `getStoredState` takes them from there; remove it from these configs after
 // June 2027.
 const usabilityPersist = persistReducer(
   {
     key: "kippenstummel-usability",
-    version: 2,
+    version: 1,
     storage: localStorage,
     migrate: createMigrate(
       {
         // The dark mode moved to the theme slice.
-        2: (state) => {
+        1: (state) => {
           const usability = { ...state } as Record<string, unknown>;
           delete usability.darkMode;
 
@@ -120,13 +122,65 @@ const privacyPersist = persistReducer(
     key: "kippenstummel-privacy",
     version: 1,
     storage: localStorage,
-    migrate: createMigrate({}, { debug: false }),
+    migrate: createMigrate(
+      {
+        // The cookie settings became consents. Technical cookies were always
+        // on and personalization gated nothing, so both are gone. The map
+        // opt-in was the consent to the map and the accepted terms of service
+        // in one; the terms slice takes the latter.
+        1: (state) => {
+          const privacy = (state ?? {}) as {
+            cookieSettingsSelected?: unknown;
+            allowAnalyticsCookies?: unknown;
+            mapOptInAllowed?: unknown;
+          };
+
+          return {
+            consentSelected: privacy.cookieSettingsSelected === true,
+            consents: {
+              analytics: privacy.allowAnalyticsCookies === true,
+              map: privacy.mapOptInAllowed === true,
+            },
+          } as unknown as PersistedState;
+        },
+      },
+      { debug: false },
+    ),
     getStoredState: getStoredStateWithLegacy({
       key: "kippenstummel",
       field: "privacy",
     }),
   },
   privacySlice.reducer,
+);
+
+const termsPersist = persistReducer(
+  {
+    key: "kippenstummel-terms",
+    version: 1,
+    storage: localStorage,
+    migrate: createMigrate(
+      {
+        // Taken from the legacy privacy slice, whose map opt-in accepted the
+        // terms of service along with the consent to the map.
+        1: (state) => {
+          const { mapOptInAllowed } = (state ?? {}) as {
+            mapOptInAllowed?: unknown;
+          };
+
+          return {
+            accepted: mapOptInAllowed === true,
+          } as unknown as PersistedState;
+        },
+      },
+      { debug: false },
+    ),
+    getStoredState: getStoredStateWithLegacy({
+      key: "kippenstummel",
+      field: "privacy",
+    }),
+  },
+  termsSlice.reducer,
 );
 
 const sessionPersist = persistReducer(
@@ -144,6 +198,7 @@ export const rootReducer = combineReducers({
   theme: themePersist,
   ident: identPersist,
   privacy: privacyPersist,
+  terms: termsPersist,
   location: locationSlice.reducer,
   session: sessionPersist,
 });
@@ -164,7 +219,6 @@ listenerMiddleware.startListening({
   effect: async (_action, listenerApi) => {
     const state = listenerApi.getState() as {
       usability?: { recurringUser?: boolean };
-      privacy?: { cookieSettingsSelected?: boolean };
     };
 
     // Renews the recurring user cookie on app start if the user is recurring, to prevent it from expiring while the user is active
@@ -173,9 +227,8 @@ listenerMiddleware.startListening({
 });
 
 const isCookieChoice = isAnyOf(
-  privacySlice.actions.acceptAll,
-  privacySlice.actions.declineAll,
-  privacySlice.actions.saveCustom,
+  privacySlice.actions.setConsents,
+  privacySlice.actions.setConsent,
 );
 
 export const makeStore = () => {
@@ -305,22 +358,22 @@ function PrivacySettingsGuard({
   const persistor = usePersistor();
   const rehydrated = useRehydrated();
 
-  const cookieSettingsSelected = useAppSelector(
-    (state) => state.privacy.cookieSettingsSelected,
+  const consentSelected = useAppSelector(
+    (state) => state.privacy.consentSelected,
   );
 
   useEffect(() => {
-    if (cookieSettingsSelected) {
+    if (consentSelected) {
       persistor.persist();
       persistor.flush();
     }
-  }, [cookieSettingsSelected, persistor]);
+  }, [consentSelected, persistor]);
 
   return (
     <>
       {children}
       <AnimatedDialogModal
-        isOpen={rehydrated && !cookieSettingsSelected}
+        isOpen={rehydrated && !consentSelected}
         className="max-w-xl"
       >
         <PrivacySettingsDialog />

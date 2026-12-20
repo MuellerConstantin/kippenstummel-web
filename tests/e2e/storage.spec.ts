@@ -8,13 +8,23 @@ const IDENTITY = {
   secret: "secret-of-the-device",
 };
 
-const PRIVACY = {
+/** The privacy slice of the legacy key, before it held consents. */
+const LEGACY_PRIVACY = {
   cookieSettingsSelected: true,
   allowTechnicalCookies: true,
   allowAnalyticsCookies: false,
   allowPersonalizationCookies: true,
   mapOptInAllowed: true,
 };
+
+const PRIVACY = {
+  consentSelected: true,
+  consents: { analytics: false, map: true },
+};
+
+const TERMS = { accepted: true };
+
+const MAP_OPT_IN = /hier sollte eigentlich die karte sein/i;
 
 /** The usability slice of the legacy key, which held the dark mode, too. */
 const LEGACY_USABILITY = {
@@ -35,12 +45,13 @@ const KEYS = {
   privacy: "persist:kippenstummel-privacy",
   usability: "persist:kippenstummel-usability",
   theme: "persist:kippenstummel-theme",
+  terms: "persist:kippenstummel-terms",
 };
 
 /** A device the way the release before per-slice keys left it. */
 const legacyValue = serializePersisted({
   ident: IDENTITY,
-  privacy: PRIVACY,
+  privacy: LEGACY_PRIVACY,
   usability: LEGACY_USABILITY,
 });
 
@@ -63,7 +74,7 @@ async function open(page: Page, path = "/de/imprint") {
   await page.goto(path);
   await page.waitForFunction(() => "__getState__" in window);
   await expect
-    .poll(async () => (await readStore(page)).privacy.cookieSettingsSelected)
+    .poll(async () => (await readStore(page)).privacy.consentSelected)
     .toBe(true);
 }
 
@@ -93,6 +104,12 @@ async function expectOwnKeys(page: Page) {
 function expectRestored(state: Awaited<ReturnType<typeof readStore>>) {
   expect(state.ident).toMatchObject(IDENTITY);
   expect(state.privacy).toMatchObject(PRIVACY);
+  expect(Object.keys(state.privacy).sort()).toEqual([
+    "_persist",
+    "consentSelected",
+    "consents",
+  ]);
+  expect(state.terms).toMatchObject(TERMS);
   expect(state.usability).toMatchObject(USABILITY);
   expect(state.usability).not.toHaveProperty("darkMode");
   expect(state.theme.darkMode).toBe(DARK_MODE);
@@ -173,6 +190,30 @@ test.describe("a device that kept its slices under the legacy key", () => {
     await expect(page.locator("html")).toHaveClass(/dark/);
   });
 
+  test("keeps the consents and terms under their own keys", async ({
+    page,
+  }) => {
+    await open(page);
+    await expectOwnKeys(page);
+
+    const stored = await readLocalStorage(page);
+    expect(JSON.parse(stored[KEYS.privacy]!)).toEqual({
+      consentSelected: "true",
+      consents: JSON.stringify(PRIVACY.consents),
+      _persist: JSON.stringify({ version: 1, rehydrated: false }),
+    });
+    expect(JSON.parse(stored[KEYS.terms]!)).toEqual({
+      accepted: "true",
+      _persist: JSON.stringify({ version: 1, rehydrated: false }),
+    });
+  });
+
+  test("shows the map without asking again", async ({ page }) => {
+    await open(page, "/de/map");
+
+    await expect(page.getByText(MAP_OPT_IN)).not.toBeVisible();
+  });
+
   test("renews the recurring user cookie", async ({ context, page }) => {
     await open(page);
 
@@ -188,6 +229,41 @@ test.describe("a device that kept its slices under the legacy key", () => {
   });
 });
 
+test.describe("a device that never opted in to the map under the legacy key", () => {
+  test.beforeEach(async ({ context }) => {
+    await seedLocalStorage(context, {
+      [LEGACY_KEY]: serializePersisted({
+        ident: IDENTITY,
+        privacy: {
+          ...LEGACY_PRIVACY,
+          allowAnalyticsCookies: true,
+          mapOptInAllowed: false,
+        },
+        usability: LEGACY_USABILITY,
+      }),
+    });
+  });
+
+  test("keeps the map unconsented and the terms unaccepted", async ({
+    page,
+  }) => {
+    await open(page);
+
+    const state = await readStore(page);
+    expect(state.privacy).toMatchObject({
+      consentSelected: true,
+      consents: { analytics: true, map: false },
+    });
+    expect(state.terms).toMatchObject({ accepted: false });
+  });
+
+  test("asks for the map", async ({ page }) => {
+    await open(page, "/de/map");
+
+    await expect(page.getByText(MAP_OPT_IN)).toBeVisible();
+  });
+});
+
 test("goes on with a move that stopped halfway", async ({ context, page }) => {
   const newer = { ...IDENTITY, identity: "another-identity" };
   await seedLocalStorage(context, {
@@ -200,6 +276,7 @@ test("goes on with a move that stopped halfway", async ({ context, page }) => {
   const state = await readStore(page);
   expect(state.ident).toMatchObject(newer);
   expect(state.privacy).toMatchObject(PRIVACY);
+  expect(state.terms).toMatchObject(TERMS);
   expect(state.usability).toMatchObject(USABILITY);
   await expectOwnKeys(page);
 });
@@ -264,6 +341,51 @@ test.describe("a fresh device", () => {
     await expect(page.locator("html")).toHaveClass(/dark/);
   });
 
+  test("asks for the map after accepting all cookies", async ({ page }) => {
+    await page.goto("/de/map");
+    await page.getByRole("button", { name: /alle akzeptieren/i }).click();
+
+    await expect(page.getByText(MAP_OPT_IN)).toBeVisible();
+  });
+
+  test("keeps the map opt-in as consent and accepted terms", async ({
+    page,
+  }) => {
+    await page.goto("/de/map");
+    await page.getByRole("button", { name: /alle akzeptieren/i }).click();
+    await page
+      .getByRole("button", { name: /akzeptieren & fortfahren/i })
+      .click();
+
+    await expect(page.getByText(MAP_OPT_IN)).not.toBeVisible();
+    const state = await readStore(page);
+    expect(state.privacy.consents.map).toBe(true);
+    expect(state.terms.accepted).toBe(true);
+
+    await expect
+      .poll(async () => (await readLocalStorage(page))[KEYS.terms] ?? "")
+      .toContain('"accepted":"true"');
+    await reload(page);
+
+    await expect(page.getByText(MAP_OPT_IN)).not.toBeVisible();
+    await expect
+      .poll(async () => (await readStore(page)).privacy.consents.map)
+      .toBe(true);
+  });
+
+  test("asks for the map again while the terms are not accepted", async ({
+    context,
+    page,
+  }) => {
+    await seedLocalStorage(context, {
+      [KEYS.privacy]: serializePersisted(PRIVACY, 1),
+    });
+
+    await open(page, "/de/map");
+
+    await expect(page.getByText(MAP_OPT_IN)).toBeVisible();
+  });
+
   for (const choice of [/alle akzeptieren/i, /ablehnen/i]) {
     test(`keeps the cookie settings across a reload (${choice.source})`, async ({
       page,
@@ -277,9 +399,7 @@ test.describe("a fresh device", () => {
       await reload(page);
 
       await expect
-        .poll(
-          async () => (await readStore(page)).privacy.cookieSettingsSelected,
-        )
+        .poll(async () => (await readStore(page)).privacy.consentSelected)
         .toBe(true);
       await expect(
         page.getByRole("heading", { name: /wir verwenden cookies/i }),

@@ -15,8 +15,8 @@ export function PrivacySettingsDialog({
 }: PrivacySettingsDialogProps) {
   // Until a choice was made the dialog acts as a consent gate and must not be
   // dismissable.
-  const cookieSettingsSelected = useAppSelector(
-    (state) => state.privacy.cookieSettingsSelected,
+  const consentSelected = useAppSelector(
+    (state) => state.privacy.consentSelected,
   );
 
   return (
@@ -25,7 +25,7 @@ export function PrivacySettingsDialog({
         <PrivacySettingsDialogContent
           variant={variant}
           onClose={close}
-          onDismiss={cookieSettingsSelected ? close : undefined}
+          onDismiss={consentSelected ? close : undefined}
         />
       )}
     </Dialog>

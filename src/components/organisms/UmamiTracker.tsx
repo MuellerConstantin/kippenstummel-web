@@ -23,7 +23,7 @@ export function UmamiTracker() {
   const umamiWebsiteId = useEnv("NEXT_PUBLIC_UMAMI_WEBSITE_ID");
 
   const allowAnalyticsCookies = useAppSelector(
-    (state) => state.privacy.allowAnalyticsCookies,
+    (state) => state.privacy.consents.analytics,
   );
 
   const allowAnalyticsRef = useRef(allowAnalyticsCookies);

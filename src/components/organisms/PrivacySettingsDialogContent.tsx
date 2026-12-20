@@ -56,38 +56,29 @@ export function PrivacySettingsDialogContent({
   const t = useTranslations("PrivacySettingsDialog");
   const dispatch = useAppDispatch();
 
-  const allowAnalyticsCookies = useAppSelector(
-    (state) => state.privacy.allowAnalyticsCookies,
-  );
-  const allowPersonalizationCookies = useAppSelector(
-    (state) => state.privacy.allowPersonalizationCookies,
+  const analyticsConsent = useAppSelector(
+    (state) => state.privacy.consents.analytics,
   );
   const [mode, setMode] = useState<"details" | "simple">(variant);
 
-  const [enablePersonalization, setEnablePersonalization] = useState(
-    allowPersonalizationCookies,
-  );
-  const [enableAnalytics, setEnableAnalytics] = useState(allowAnalyticsCookies);
+  const [enableAnalytics, setEnableAnalytics] = useState(analyticsConsent);
 
+  // Only analytics is asked here so far. The map is consented to in its
+  // opt-in until it gets a category of its own in this dialog.
   const acceptAll = useCallback(() => {
-    dispatch(privacySlice.actions.acceptAll());
+    dispatch(privacySlice.actions.setConsents({ analytics: true }));
     onClose();
   }, [dispatch, onClose]);
 
   const declineAll = useCallback(() => {
-    dispatch(privacySlice.actions.declineAll());
+    dispatch(privacySlice.actions.setConsents({ analytics: false }));
     onClose();
   }, [dispatch, onClose]);
 
   const saveCustom = useCallback(() => {
-    dispatch(
-      privacySlice.actions.saveCustom({
-        allowAnalyticsCookies: enableAnalytics,
-        allowPersonalizationCookies: enablePersonalization,
-      }),
-    );
+    dispatch(privacySlice.actions.setConsents({ analytics: enableAnalytics }));
     onClose();
-  }, [dispatch, enablePersonalization, enableAnalytics, onClose]);
+  }, [dispatch, enableAnalytics, onClose]);
 
   return (
     <div className="flex flex-col gap-5">
@@ -149,12 +140,6 @@ export function PrivacySettingsDialogContent({
                 {t("details.required.description")}
               </p>
             </div>
-            <Category
-              title={t("details.personalization.title")}
-              description={t("details.personalization.description")}
-              isSelected={enablePersonalization}
-              onChange={setEnablePersonalization}
-            />
             <Category
               title={t("details.analytics.title")}
               description={t("details.analytics.description")}

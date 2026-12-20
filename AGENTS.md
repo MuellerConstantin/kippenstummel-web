@@ -118,7 +118,7 @@ fall outside what swarm intelligence alone can resolve reliably.
 │   ├── contexts/                     # React context providers
 │   ├── hooks/                        # Custom React hooks
 │   ├── store/                        # Redux store and slices
-│   │   └── slices/                   # ident, session, location, privacy, theme, usability
+│   │   └── slices/                   # ident, session, location, privacy, terms, theme, usability
 │   ├── lib/                          # Utilities and shared logic
 │   │   ├── server/                   # Server-only (guarded by `server-only`)
 │   │   │   ├── api/                  # Kippenstummel API client for server rendering

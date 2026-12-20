@@ -681,10 +681,6 @@
         "title": "Technically necessary",
         "description": "These cookies are required for the basic functionality of the website and therefore cannot be disabled."
       },
-      "personalization": {
-        "title": "Personalization",
-        "description": "These cookies are used to personalize the website and its content based on user behavior. Enabling them allows us, for example, to save map settings."
-      },
       "analytics": {
         "title": "Extended analytics",
         "description": "We record page views without cookies and without recognising you beyond the current day, to see how our website is used. Browser, operating system, device type and approximate location are derived from the details your browser sends anyway. Enabling this additionally records your screen size, language and the page you came from."

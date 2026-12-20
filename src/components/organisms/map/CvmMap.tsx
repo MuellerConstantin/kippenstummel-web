@@ -9,6 +9,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useAppDispatch, useAppSelector } from "@/store";
 import privacySlice from "@/store/slices/privacy";
+import termsSlice from "@/store/slices/terms";
 import usabilitySlice from "@/store/slices/usability";
 import { CvmMapFollowProvider } from "@/contexts/CvmMapFollowProvider";
 
@@ -35,16 +36,20 @@ export function CvmMap(props: CvmMapProps) {
   const t = useTranslations("CvmOptInMap");
   const dispatch = useAppDispatch();
 
-  const mapOptInAllowed = useAppSelector(
-    (state) => state.privacy.mapOptInAllowed,
-  );
+  const mapConsent = useAppSelector((state) => state.privacy.consents.map);
+  const termsAccepted = useAppSelector((state) => state.terms.accepted);
 
+  // The opt-in asks for both at once: the consent to load the map from a
+  // third party and the accepted terms of service.
   const allowOptIn = () => {
-    dispatch(privacySlice.actions.setMapOptInAllowed(true));
+    dispatch(
+      privacySlice.actions.setConsent({ category: "map", granted: true }),
+    );
+    dispatch(termsSlice.actions.setAccepted(true));
     dispatch(usabilitySlice.actions.setRecurringUser(true));
   };
 
-  if (props.enableOptIn && !mapOptInAllowed) {
+  if (props.enableOptIn && (!mapConsent || !termsAccepted)) {
     return (
       <div className="relative flex h-full grow overflow-auto py-12">
         <Image
